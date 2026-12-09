@@ -7,3 +7,8 @@ negocios/*/proyectos/*/exportados/*
 # Claves: nunca dentro del proyecto
 .env
 .env.*
+
+# Archivos internos y renders de HyperFrames
+**/.hyperframes/
+**/renders/
+**/node_modules/
