@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Outro DH: plano arquitectónico que se dibuja → barrido rojo → el logo se arma por piezas → CTA. 9:16, 10 s. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --rojo: #c62026; --gris: #5a5957; --fondo: #f5f3f0; --linea: rgba(90, 89, 87, 0.13); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--fondo); font-family: "Outfit"; color: var(--gris); }
+      .capa { position: absolute; inset: 0; }
+
+      /* Cuadrícula de plano */
+      #malla { background-image:
+          linear-gradient(var(--linea) 2px, transparent 2px),
+          linear-gradient(90deg, var(--linea) 2px, transparent 2px);
+        background-size: 60px 60px; background-position: 30px 0; }
+      #ejes line { stroke: rgba(90, 89, 87, 0.28); stroke-width: 2; }
+
+      /* Marcas técnicas en las esquinas */
+      .marca-esq { position: absolute; width: 56px; height: 56px; border-color: var(--gris); border-style: solid; border-width: 0; }
+      #e1 { left: 120px; top: 300px; border-left-width: 4px; border-top-width: 4px; }
+      #e2 { right: 120px; top: 300px; border-right-width: 4px; border-top-width: 4px; }
+      #e3 { left: 120px; bottom: 560px; border-left-width: 4px; border-bottom-width: 4px; }
+      #e4 { right: 120px; bottom: 560px; border-right-width: 4px; border-bottom-width: 4px; }
+      .tec { position: absolute; font-size: 24px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gris); }
+      #t1 { left: 196px; top: 312px; }
+      #t2 { right: 196px; top: 312px; }
+      .tec b { color: var(--rojo); font-weight: 700; }
+
+      /* Plano */
+      #camara { position: absolute; left: 130px; top: 500px; width: 760px; height: 960px; transform-origin: 50% 50%; }
+      #plano { position: absolute; inset: 0; overflow: visible; }
+      .muro { fill: none; stroke: var(--gris); stroke-width: 12; stroke-linecap: square; }
+      .puerta { fill: none; stroke: var(--rojo); stroke-width: 3; }
+      .cota { fill: none; stroke: var(--gris); stroke-width: 2; }
+      .piso { fill: #e8e4df; }
+      .acento { fill: var(--rojo); }
+      .rot { position: absolute; font-size: 28px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); white-space: nowrap; transform: translate(-50%, -50%); }
+      .rot.blanco { color: #fff; }
+      #crece { position: absolute; left: 26px; top: 26px; width: 428px; height: 368px; background: var(--rojo); transform-origin: 50% 50%; }
+
+      #cortina { background: var(--rojo); }
+
+      /* Logo por piezas (recortes de marca/logos/logo-color.png, a 0.5212) */
+      #logo { position: absolute; left: 110px; top: 560px; width: 860px; height: 353px; transform-origin: 50% 50%; }
+      #logo img, #brillo { position: absolute; display: block; }
+      #p-icono { left: 6px; top: 8px; width: 402px; }
+      #p-d { left: 425px; top: 8px; width: 215px; }
+      #p-h { left: 640px; top: 8px; width: 205px; }
+      #p-texto { left: 425px; top: 228px; width: 420px; }
+      #brillo { inset: 0; -webkit-mask-image: url(assets/logo/completo.png); mask-image: url(assets/logo/completo.png);
+        -webkit-mask-size: 100% 100%; mask-size: 100% 100%; overflow: hidden; }
+      #banda { position: absolute; top: -40px; left: 0; width: 220px; height: 440px;
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0) 100%); transform: skewX(-20deg); }
+      #raya { position: absolute; left: 110px; top: 950px; width: 860px; height: 8px; background: var(--rojo); transform-origin: 0% 50%; }
+
+      /* Cierre */
+      #cta { position: absolute; left: 0; right: 0; top: 1020px; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+      #pill { position: relative; overflow: hidden; background: var(--rojo); color: #fff; font-family: "Lato"; font-weight: 900;
+        font-size: 48px; letter-spacing: 0.02em; text-transform: uppercase; padding: 18px 44px 22px; border-radius: 80px; }
+      #pill span { display: inline-block; }
+      #ciudades { display: flex; align-items: center; gap: 22px; font-size: 34px; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gris); }
+      #ciudades span:first-child { margin-right: -0.34em; }
+      #ciudades span { display: inline-block; }
+      #ciudades i { width: 12px; height: 12px; border-radius: 50%; background: var(--rojo); display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+
+      <!-- Fondo técnico: todo el video -->
+      <div id="fondo" class="capa clip" data-start="0" data-duration="10" data-track-index="0">
+        <div id="malla" class="capa"></div>
+        <svg id="ejes" class="capa" viewBox="0 0 1080 1920">
+          <line x1="150" y1="0" x2="150" y2="1920" />
+          <line x1="930" y1="0" x2="930" y2="1920" />
+          <line x1="0" y1="420" x2="1080" y2="420" />
+          <line x1="0" y1="1420" x2="1080" y2="1420" />
+        </svg>
+      </div>
+
+      <!-- Escena 1: el plano se dibuja -->
+      <div id="esc-plano" class="capa clip" data-start="0" data-duration="4.7" data-track-index="1">
+        <div class="marca-esq" id="e1"></div><div class="marca-esq" id="e2"></div>
+        <div class="marca-esq" id="e3"></div><div class="marca-esq" id="e4"></div>
+        <div data-layout-ignore class="tec" id="t1">Plano <b>01</b></div>
+        <div data-layout-ignore class="tec" id="t2">Esc 1:50</div>
+
+        <div id="camara">
+          <svg id="plano" viewBox="0 0 760 960" width="760" height="960">
+            <g id="pisos">
+              <rect class="piso" x="26" y="26" width="428" height="368" />
+              <rect class="piso" x="466" y="26" width="268" height="268" />
+              <rect class="piso" x="466" y="306" width="268" height="88" />
+              <rect class="piso" x="26" y="406" width="208" height="208" />
+              <rect class="piso" x="246" y="406" width="208" height="208" />
+              <rect class="piso" x="466" y="406" width="268" height="208" />
+              <rect class="piso" x="26" y="626" width="368" height="308" />
+              <rect class="piso" x="406" y="626" width="328" height="308" />
+            </g>
+            <g id="acentos">
+              <rect class="acento" id="a1" x="466" y="406" width="268" height="208" />
+              <rect class="acento" id="a2" x="406" y="626" width="328" height="308" />
+            </g>
+            <g id="muros">
+              <path class="muro" d="M20 20 H740 V940 H20 Z" />
+              <path class="muro" d="M20 400 H150 M210 400 H400" />
+              <path class="muro" d="M460 400 H560 M620 400 H740" />
+              <path class="muro" d="M460 20 V160 M460 220 V400" />
+              <path class="muro" d="M460 300 H600 M660 300 H740" />
+              <path class="muro" d="M240 400 V620 M460 400 V620" />
+              <path class="muro" d="M20 620 H120 M180 620 H480 M540 620 H740" />
+              <path class="muro" d="M400 620 V940" />
+            </g>
+            <g id="puertas">
+              <path class="puerta" d="M150 400 L150 460 A60 60 0 0 0 210 400" />
+              <path class="puerta" d="M560 400 L560 460 A60 60 0 0 0 620 400" />
+              <path class="puerta" d="M600 300 L600 360 A60 60 0 0 0 660 300" />
+              <path class="puerta" d="M120 620 L120 680 A60 60 0 0 0 180 620" />
+              <path class="puerta" d="M480 620 L480 680 A60 60 0 0 0 540 620" />
+              <path class="puerta" d="M460 160 L400 160 A60 60 0 0 0 460 220" />
+            </g>
+            <g id="cotas">
+              <path class="cota" d="M20 -40 H740 M20 -54 V-26 M740 -54 V-26 M460 -50 V-30" />
+              <path class="cota" d="M-40 20 V940 M-54 20 H-26 M-54 940 H-26 M-50 400 H-30 M-50 620 H-30" />
+            </g>
+          </svg>
+          <div id="crece"></div>
+          <div data-layout-ignore class="rot" id="r-sala" style="left: 240px; top: 210px">Sala · Comedor</div>
+          <div data-layout-ignore class="rot" style="left: 600px; top: 160px">Cocina</div>
+          <div data-layout-ignore class="rot" style="left: 600px; top: 350px">Ropas</div>
+          <div data-layout-ignore class="rot" style="left: 130px; top: 510px">Baño</div>
+          <div data-layout-ignore class="rot blanco" style="left: 600px; top: 510px">Estudio</div>
+          <div data-layout-ignore class="rot" style="left: 210px; top: 780px">Habitación</div>
+          <div data-layout-ignore class="rot blanco" style="left: 570px; top: 780px">Principal</div>
+        </div>
+      </div>
+
+      <!-- Cortina roja: transición plano → logo -->
+      <div id="cortina" class="capa clip" data-start="4.35" data-duration="1.05" data-track-index="2"></div>
+
+      <!-- Escena 2: logo + cierre -->
+      <div id="esc-logo" class="capa clip" data-start="4.55" data-duration="5.45" data-track-index="3">
+        <div id="logo">
+          <img id="p-icono" src="assets/logo/icono.png" alt="" />
+          <img id="p-d" src="assets/logo/d.png" alt="" />
+          <img id="p-h" src="assets/logo/h.png" alt="" />
+          <img id="p-texto" src="assets/logo/texto.png" alt="" />
+          <div id="brillo"><div id="banda" data-layout-allow-overflow></div></div>
+        </div>
+        <div id="raya"></div>
+        <div id="cta">
+          <div id="pill"><span>Agenda tu visita</span></div>
+          <div id="ciudades"><span>Bogotá</span><i></i><span>Ibagué</span></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out", IO = "power3.inOut";
+
+      // Trazos que se dibujan: longitud medida una vez (determinista)
+      function dibujar(sel, t, dur, stagger) {
+        const els = gsap.utils.toArray(sel);
+        els.forEach((el) => {
+          const L = el.getTotalLength ? el.getTotalLength() : 1000;
+          gsap.set(el, { strokeDasharray: L, strokeDashoffset: L });
+        });
+        tl.to(els, { strokeDashoffset: 0, duration: dur, ease: "power2.inOut", stagger }, t);
+      }
+
+      // --- Fondo ---
+      tl.fromTo("#malla", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.out" }, 0);
+      dibujar("#ejes line", 0, 1.0, 0.08);
+
+      // --- Escena 1: plano ---
+      tl.fromTo("#camara", { scale: 1.22, rotation: -5, y: 40 }, { scale: 0.86, rotation: 0, y: 0, duration: 3.5, ease: "power2.out" }, 0);
+      tl.from(".marca-esq", { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2)", stagger: 0.06 }, 0.15);
+      tl.from(".tec", { opacity: 0, x: (i) => (i ? 30 : -30), duration: 0.6, ease: E }, 0.35);
+      dibujar("#muros path", 0.25, 1.1, 0.09);
+      tl.from("#pisos rect", { opacity: 0, duration: 0.5, ease: "power1.out", stagger: 0.05 }, 0.9);
+      dibujar("#puertas path", 1.35, 0.55, 0.07);
+      dibujar("#cotas path", 1.2, 0.8, 0.15);
+      tl.from(".rot", { opacity: 0, y: 14, duration: 0.45, ease: E, stagger: 0.07 }, 2.05);
+      tl.from("#a1", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.6, ease: "expo.inOut" }, 1.55);
+      tl.from("#a2", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.6, ease: "expo.inOut" }, 1.75);
+      // La sala se llena de rojo y crece hasta cubrir el cuadro
+      tl.from("#crece", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.55, ease: "expo.inOut" }, 3.0);
+      tl.to("#r-sala", { color: "#ffffff", duration: 0.3, ease: "power1.out" }, 3.2);
+      tl.to("#crece", { scale: 7, duration: 0.8, ease: "expo.in" }, 3.55);
+      tl.to("#camara", { rotation: 3, duration: 0.8, ease: "expo.in" }, 3.55);
+
+      // --- Cortina: ya cubre todo; sube y descubre el logo ---
+      tl.fromTo("#cortina", { yPercent: 0 }, { yPercent: -100, duration: 0.85, ease: "expo.inOut" }, 4.5);
+
+      // --- Escena 2: logo por piezas ---
+      tl.fromTo("#p-icono", { clipPath: "inset(100% 0% 0% 0%)", y: 50 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.9, ease: E }, 4.95);
+      tl.fromTo("#p-d", { clipPath: "inset(0% 100% 0% 0%)", x: -30 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.7, ease: E }, 5.3);
+      tl.fromTo("#p-h", { clipPath: "inset(0% 100% 0% 0%)", x: -30 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.7, ease: E }, 5.45);
+      tl.fromTo("#p-texto", { clipPath: "inset(0% 0% 100% 0%)", y: 26 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.7, ease: E }, 5.75);
+      tl.fromTo("#raya", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.inOut" }, 5.9);
+      tl.fromTo("#banda", { x: -300 }, { x: 1000, duration: 0.9, ease: "power2.inOut" }, 6.45);
+      // Respiración lenta del logo hasta el final
+      tl.fromTo("#logo", { scale: 0.97 }, { scale: 1.03, duration: 5.0, ease: "none" }, 4.95);
+
+      // --- CTA ---
+      tl.fromTo("#pill", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.8)" }, 6.9);
+      tl.fromTo("#pill span", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: E }, 7.05);
+      tl.fromTo("#ciudades", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: E }, 7.35);
+      tl.fromTo("#ciudades span", { x: (i) => (i ? 60 : -60) }, { x: 0, duration: 0.9, ease: E }, 7.35);
+      tl.fromTo("#ciudades i", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(3)" }, 7.6);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
