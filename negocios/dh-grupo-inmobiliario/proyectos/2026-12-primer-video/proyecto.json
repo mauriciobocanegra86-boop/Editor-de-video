@@ -1,0 +1,11 @@
+{
+  "nombre": "Primer video · Apartamento Ciudad La Salle",
+  "fecha": "2026-12-09",
+  "formato": "9:16 vertical 1080x1920, 30 fps",
+  "duracion_segundos": 50.5,
+  "herramientas": [
+    "HyperFrames",
+    "Parakeet (transcripción local)"
+  ],
+  "notas": "Edición en edicion/: se edita plantilla.tpl y se genera index.html con 'python3 -I generar.py'. Los clips originales están en material/ (no se suben a GitHub). Exportado: exportados/dh-primer-video-v1.mp4."
+}

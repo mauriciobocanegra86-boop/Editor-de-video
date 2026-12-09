@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- ARCHIVO GENERADO por generar.py desde plantilla.tpl: editar plantilla.tpl y volver a generar. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Marca DH (marca/estilo.json): rojo + blanco, gris de apoyo; Lato títulos, Outfit textos. */
+      :root { --rojo: #c62026; --gris: #5a5957; --blanco: #ffffff; --font-titulos: "Lato"; --font-texto: "Outfit"; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--blanco); font-family: var(--font-texto); }
+      .toma { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.50) 75%, rgba(0,0,0,0.60) 100%); }
+      #logo { position: absolute; top: 300px; right: 192px; width: 230px; }
+      .sombra { text-shadow: 0 4px 18px rgba(0,0,0,0.55); }
+
+      /* Gancho */
+      #gancho { position: absolute; left: 120px; right: 260px; top: 400px; }
+      #g-l1 { font-family: var(--font-titulos); font-weight: 900; font-size: 76px; line-height: 0.95; text-transform: uppercase; }
+      #g-chips { margin-top: 18px; display: flex; gap: 14px; }
+      .chip { padding: 8px 18px 10px; border: 3px solid var(--blanco); border-radius: 40px; font-size: 38px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(0,0,0,0.25); }
+      #g-caja { display: inline-block; margin-top: 16px; padding: 6px 18px 10px; background: var(--rojo); transform-origin: 0% 50%; }
+      #g-l2 { display: block; white-space: nowrap; font-family: var(--font-titulos); font-weight: 900; font-size: 64px; line-height: 1; text-transform: uppercase; }
+
+      /* Subtítulos palabra por palabra: blancos; la palabra que se dice, sobre bloque rojo */
+      .sub { position: absolute; left: 120px; right: 300px; bottom: 690px; align-content: flex-end; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; }
+      .w { position: relative; display: inline-block; padding: 4px 12px 8px; font-weight: 700; font-size: 62px; line-height: 1; text-transform: uppercase; text-shadow: 0 4px 16px rgba(0,0,0,0.55); }
+      .w i { position: absolute; inset: 0; z-index: 0; background: var(--rojo); border-radius: 6px; transform-origin: 0% 50%; }
+      .w span { position: relative; z-index: 1; }
+
+      /* Datos del recorrido (arriba del cuerpo) */
+      .dato { position: absolute; left: 120px; right: 300px; top: 640px; }
+      #salle { display: flex; align-items: center; gap: 18px; }
+      #salle svg { width: 84px; height: 84px; flex: none; }
+      #salle b { display: block; font-family: var(--font-titulos); font-weight: 900; font-size: 64px; line-height: 1; text-transform: uppercase; }
+      #salle span { display: block; margin-top: 6px; font-size: 40px; }
+      #m2-num { font-family: var(--font-titulos); font-weight: 900; font-size: 170px; line-height: 0.9; letter-spacing: -0.02em; }
+      #m2-num sup { font-size: 80px; vertical-align: top; position: relative; top: 14px; }
+      #m2-raya { margin-top: 14px; width: 260px; height: 12px; background: var(--rojo); transform-origin: 0% 50%; }
+      #cort { display: flex; align-items: center; gap: 18px; padding: 14px 26px 16px 16px; background: var(--rojo); border-radius: 60px; width: fit-content; }
+      #cort svg { width: 72px; height: 72px; flex: none; }
+      #cort span { font-size: 46px; font-weight: 700; }
+      #cort-kicker { font-family: var(--font-titulos); font-weight: 900; font-size: 64px; text-transform: uppercase; margin-bottom: 16px; }
+
+      /* Etiqueta de ambiente: ícono blanco + punto y línea roja (manual: "Espacios") */
+      .amb { position: absolute; left: 120px; top: 930px; display: flex; align-items: center; gap: 22px; padding: 14px 30px 14px 18px; background: rgba(90,89,87,0.78); border-radius: 18px; }
+      .amb svg { width: 96px; height: 96px; flex: none; }
+      .amb-linea { position: absolute; left: 70px; top: -40px; width: 2px; height: 40px; background: var(--rojo); transform-origin: 50% 100%; }
+      .amb-punto { position: absolute; left: 62px; top: -58px; width: 18px; height: 18px; border-radius: 50%; background: var(--rojo); }
+      .amb-txt { font-weight: 700; font-size: 54px; line-height: 1.05; text-shadow: 0 4px 16px rgba(0,0,0,0.55); }
+      .amb-txt small { display: block; font-weight: 400; font-size: 36px; }
+
+      /* Listas (zonas comunes, ubicación): crecen hacia arriba desde el borde de la zona segura */
+      .lista { position: absolute; left: 120px; right: 300px; bottom: 680px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+      .l-tit { display: inline-block; padding: 6px 20px 10px; background: var(--rojo); transform-origin: 0% 50%; margin-bottom: 6px; }
+      .l-tit span { display: block; font-family: var(--font-titulos); font-weight: 900; font-size: 60px; text-transform: uppercase; line-height: 1; }
+      .item { display: flex; align-items: center; gap: 18px; font-size: 46px; font-weight: 700; text-shadow: 0 4px 16px rgba(0,0,0,0.6); }
+      .item svg { width: 58px; height: 58px; flex: none; }
+
+      /* Cierre */
+      #cierre { position: absolute; inset: 0; background: var(--rojo); }
+      #c-logo { position: absolute; left: 150px; top: 660px; width: 600px; }
+      #c-cta { position: absolute; left: 120px; right: 300px; top: 990px; text-align: center; font-family: var(--font-titulos); font-weight: 900; font-size: 66px; text-transform: uppercase; line-height: 1; }
+      #c-dato { position: absolute; left: 120px; right: 300px; top: 1090px; text-align: center; font-size: 42px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="50.5" data-width="1080" data-height="1920" data-fps="30">
+
+      <!-- Clips originales en orden (con su sonido) -->
+      <video id="c1" class="clip toma" src="assets/clips/1_inicio_hook.mp4" data-has-audio="true" playsinline data-start="0.0" data-duration="6.38" data-track-index="0"></video>
+      <video id="c2" class="clip toma" src="assets/clips/2_recorrido.mp4" data-has-audio="true" playsinline data-start="6.38" data-duration="17.5" data-track-index="1"></video>
+      <video id="c3" class="clip toma" src="assets/clips/3_zonas_comunes.mp4" data-has-audio="true" playsinline data-start="23.88" data-duration="8.4" data-track-index="0"></video>
+      <video id="c4" class="clip toma" src="assets/clips/4_ubicacion.mp4" data-has-audio="true" playsinline data-start="32.28" data-duration="9.98" data-track-index="1"></video>
+      <video id="c5" class="clip toma" src="assets/clips/5_cierre_cta.mp4" data-has-audio="true" playsinline data-start="42.26" data-duration="5.24" data-track-index="0"></video>
+
+      <div id="velo" class="clip" data-start="0" data-duration="47.5" data-track-index="2"></div>
+      <img id="logo" class="clip" src="assets/logo-blanco.png" alt="DH Grupo Inmobiliario" data-start="0" data-duration="47.5" data-track-index="3" />
+
+      <!-- 1. Gancho -->
+      <div id="gancho" class="clip sombra" data-start="0" data-duration="4.3" data-track-index="4" data-track-kind="graphics">
+        <div id="g-l1">¿Buscas<br />apartamento</div>
+        <div id="g-chips"><div class="chip" id="g-ch1">Moderno</div><div class="chip" id="g-ch2">Funcional</div></div>
+        <div id="g-caja"><span id="g-l2">cerca de la 170?</span></div>
+      </div>
+
+      <!-- 2. Recorrido: datos destacados -->
+      <div id="salle" class="clip dato sombra" data-start="6.46" data-duration="2.9" data-track-index="4" data-track-kind="graphics">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C62026"/><path d="M32 50S20 37 20 28a12 12 0 0 1 24 0c0 9-12 22-12 22z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#C62026"/></svg>
+        <div><b>Ciudad La Salle</b><span>Bogotá</span></div>
+      </div>
+      <div id="m2" class="clip dato sombra" data-start="9.42" data-duration="2.46" data-track-index="4" data-track-kind="graphics">
+        <div id="m2-num">41 m<sup>2</sup></div>
+        <div id="m2-raya"></div>
+      </div>
+      <div id="cortinado" class="clip dato sombra" style="top: 1000px" data-start="19.58" data-duration="4.3" data-track-index="4" data-track-kind="graphics">
+        <div id="cort-kicker">Lo mejor</div>
+        <div id="cort"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="M19 33l9 9 17-19" fill="none" stroke="#C62026" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Se entrega encortinado</span></div>
+      </div>
+
+      <!-- 2. Recorrido: etiquetas de ambiente -->
+      <div id="amb1" class="clip amb" data-start="11.98" data-duration="1.76" data-track-index="6" data-track-kind="graphics"><div class="amb-punto"></div><div class="amb-linea"></div><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 44V20"/><path d="M8 34h48v10"/><path d="M56 44v-6"/><path d="M14 34v-7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7"/><path d="M30 34v-5a3 3 0 0 1 3-3h18a5 5 0 0 1 5 5v3"/></svg><div class="amb-txt">2 habitaciones</div></div>
+      <div id="amb2" class="clip amb" data-start="13.74" data-duration="1.44" data-track-index="6" data-track-kind="graphics"><div class="amb-punto"></div><div class="amb-linea"></div><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54V14a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/><path d="M22 20h16"/><path d="M26 26v4M30 26v6M34 26v4M28 34v4M32 34v4"/><path d="M8 54h48"/></svg><div class="amb-txt">Baño completo</div></div>
+      <div id="amb3" class="clip amb" data-start="15.18" data-duration="1.5" data-track-index="6" data-track-kind="graphics"><div class="amb-punto"></div><div class="amb-linea"></div><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="44" height="40" rx="3"/><path d="M10 24h44"/><circle cx="20" cy="19" r="1.5"/><circle cx="28" cy="19" r="1.5"/><circle cx="36" cy="19" r="1.5"/><rect x="18" y="31" width="28" height="16" rx="2"/></svg><div class="amb-txt">Cocina moderna</div></div>
+      <div id="amb4" class="clip amb" data-start="17.1" data-duration="2.18" data-track-index="6" data-track-kind="graphics"><div class="amb-punto"></div><div class="amb-linea"></div><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="40" height="48" rx="4"/><path d="M12 18h40"/><circle cx="20" cy="13" r="1.5"/><circle cx="32" cy="37" r="11"/><path d="M25 39c4-3 10 1 14-2"/></svg><div class="amb-txt">Zona de lavado<small>independiente</small></div></div>
+
+      <!-- 3 y 4. Listas -->
+      <div id="lista-c3" class="clip lista" data-start="23.88" data-duration="8.4" data-track-index="6" data-track-kind="graphics"><div class="l-tit"><span>Zonas comunes</span></div><div class="item" id="lista-c3-1"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C62026"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zona de juegos</span></div><div class="item" id="lista-c3-2"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C62026"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gimnasio</span></div><div class="item" id="lista-c3-3"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C62026"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Coworking</span></div><div class="item" id="lista-c3-4"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C62026"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2 ascensores por torre</span></div></div>
+      <div id="lista-c4" class="clip lista" data-start="32.28" data-duration="9.98" data-track-index="6" data-track-kind="graphics"><div class="l-tit"><span>Ubicación</span></div><div class="item" id="lista-c4-1"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C62026"/><path d="M32 50S20 37 20 28a12 12 0 0 1 24 0c0 9-12 22-12 22z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#C62026"/></svg><span>Carrera 9ª</span></div><div class="item" id="lista-c4-2"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C62026"/><path d="M32 50S20 37 20 28a12 12 0 0 1 24 0c0 9-12 22-12 22z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#C62026"/></svg><span>Calle 170</span></div><div class="item" id="lista-c4-3"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C62026"/><path d="M32 50S20 37 20 28a12 12 0 0 1 24 0c0 9-12 22-12 22z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#C62026"/></svg><span>Colegios y universidades</span></div><div class="item" id="lista-c4-4"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C62026"/><path d="M32 50S20 37 20 28a12 12 0 0 1 24 0c0 9-12 22-12 22z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#C62026"/></svg><span>PriceSmart y Éxito</span></div></div>
+
+      <!-- Subtítulos -->
+      <div id="sub1" class="clip sub" data-start="4.32" data-duration="1.78" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>Mira</span></div><div class="w"><i></i><span>este.</span></div></div>
+      <div id="sub2" class="clip sub" data-start="6.38" data-duration="1.28" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>En</span></div><div class="w"><i></i><span>Ciudad</span></div><div class="w"><i></i><span>La Salle</span></div></div>
+      <div id="sub3" class="clip sub" data-start="7.66" data-duration="0.96" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>tenemos</span></div><div class="w"><i></i><span>este</span></div><div class="w"><i></i><span>hermoso</span></div></div>
+      <div id="sub4" class="clip sub" data-start="8.62" data-duration="1.36" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>apartamento</span></div><div class="w"><i></i><span>de</span></div><div class="w"><i></i><span>41</span></div></div>
+      <div id="sub5" class="clip sub" data-start="9.98" data-duration="0.88" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>metros</span></div><div class="w"><i></i><span>cuadrados</span></div></div>
+      <div id="sub6" class="clip sub" data-start="10.86" data-duration="1.12" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>que</span></div><div class="w"><i></i><span>cuenta</span></div><div class="w"><i></i><span>con</span></div></div>
+      <div id="sub7" class="clip sub" data-start="11.98" data-duration="1.76" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>dos</span></div><div class="w"><i></i><span>habitaciones,</span></div></div>
+      <div id="sub8" class="clip sub" data-start="13.74" data-duration="1.44" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>baño</span></div><div class="w"><i></i><span>completo,</span></div></div>
+      <div id="sub9" class="clip sub" data-start="15.18" data-duration="1.28" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>cocina</span></div><div class="w"><i></i><span>moderna</span></div></div>
+      <div id="sub10" class="clip sub" data-start="16.46" data-duration="0.64" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>y</span></div><div class="w"><i></i><span>además</span></div></div>
+      <div id="sub11" class="clip sub" data-start="17.1" data-duration="0.96" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>zona</span></div><div class="w"><i></i><span>de</span></div><div class="w"><i></i><span>lavado</span></div></div>
+      <div id="sub12" class="clip sub" data-start="18.06" data-duration="0.88" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>independiente.</span></div></div>
+      <div id="sub13" class="clip sub" data-start="18.94" data-duration="0.82" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>Lo</span></div><div class="w"><i></i><span>mejor:</span></div></div>
+      <div id="sub14" class="clip sub" data-start="42.42" data-duration="0.88" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>Todo</span></div><div class="w"><i></i><span>lo</span></div><div class="w"><i></i><span>que</span></div><div class="w"><i></i><span>necesitas</span></div></div>
+      <div id="sub15" class="clip sub" data-start="43.3" data-duration="1.04" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>para</span></div><div class="w"><i></i><span>vivir</span></div><div class="w"><i></i><span>cómodo</span></div></div>
+      <div id="sub16" class="clip sub" data-start="44.34" data-duration="0.72" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>y</span></div><div class="w"><i></i><span>conectado</span></div></div>
+      <div id="sub17" class="clip sub" data-start="45.06" data-duration="0.8" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>en</span></div><div class="w"><i></i><span>un</span></div><div class="w"><i></i><span>solo</span></div><div class="w"><i></i><span>lugar.</span></div></div>
+      <div id="sub18" class="clip sub" data-start="45.86" data-duration="0.88" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>Agenda</span></div><div class="w"><i></i><span>tu</span></div><div class="w"><i></i><span>visita</span></div></div>
+      <div id="sub19" class="clip sub" data-start="46.74" data-duration="1.22" data-track-index="5" data-track-kind="captions"><div class="w"><i></i><span>ya</span></div><div class="w"><i></i><span>con</span></div><div class="w"><i></i><span>DH.</span></div></div>
+
+      <!-- Cierre -->
+      <div id="cierre" class="clip" data-start="47.5" data-duration="3.0" data-track-index="7" data-track-kind="graphics">
+        <img id="c-logo" src="assets/logo-blanco.png" alt="DH Grupo Inmobiliario" />
+        <div id="c-cta">Agenda tu visita</div>
+        <div id="c-dato">Ciudad La Salle · Bogotá</div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+
+      // Cortes: cada clip entra con un zoom rápido que se asienta (inspirado en las referencias).
+      tl.fromTo("#c1", { scale: 1.06 }, { scale: 1.0, duration: 6, ease: "none" }, 0);
+      [["#c2", 6.38], ["#c3", 23.88], ["#c4", 32.28], ["#c5", 42.26]].forEach(([sel, t]) => {
+        tl.fromTo(sel, { scale: 1.3 }, { scale: 1.03, duration: 0.45, ease: "expo.out" }, t);
+        tl.to(sel, { scale: 1.0, duration: 2.5, ease: "none" }, t + 0.45);
+      });
+
+      tl.fromTo("#logo", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease }, 0.2);
+
+      // 1. Gancho: la pregunta ya está en pantalla en el cuadro 0; cada parte entra cuando se dice.
+      tl.fromTo("#g-l1", { y: 24, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.45, ease }, 0);
+      tl.fromTo("#g-ch1", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.5)" }, 1.28);
+      tl.fromTo("#g-ch2", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.5)" }, 1.92);
+      tl.fromTo("#g-caja", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 2.72);
+      tl.fromTo("#g-l2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease }, 2.85);
+      tl.to("#gancho", { y: -30, opacity: 0, duration: 0.25, ease: "power2.in" }, 4.05);
+
+      // 2. Datos del recorrido
+      tl.fromTo("#salle svg", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "bounce.out" }, 6.46);
+      tl.fromTo("#salle div", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease }, 6.46 + 0.15);
+      tl.fromTo("#m2-num", { y: 40, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 9.42);
+      tl.fromTo("#m2-raya", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 9.42 + 0.25);
+      tl.fromTo("#cort-kicker", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease }, 19.58);
+      tl.fromTo("#cort", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 19.58 + 0.7);
+
+      // Etiquetas de ambiente: punto, línea que crece, ícono y texto.
+      function ambiente(sel, t) {
+        tl.fromTo(sel + " .amb-punto", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, t);
+        tl.fromTo(sel + " .amb-linea", { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease }, t + 0.1);
+        tl.fromTo(sel + " svg", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease }, t + 0.15);
+        tl.fromTo(sel + " .amb-txt", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease }, t + 0.22);
+      }
+      ambiente("#amb1", 12.03);
+      ambiente("#amb2", 13.79);
+      ambiente("#amb3", 15.23);
+      ambiente("#amb4", 17.15);
+
+      // Listas
+      tl.fromTo("#lista-c3 .l-tit", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 24.52);
+      tl.fromTo("#lista-c3 .l-tit span", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease }, 24.67);
+      tl.fromTo("#lista-c3-1", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 25.64);
+      tl.fromTo("#lista-c3-1 svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 25.69);
+      tl.fromTo("#lista-c3-2", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 26.84);
+      tl.fromTo("#lista-c3-2 svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 26.89);
+      tl.fromTo("#lista-c3-3", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 27.72);
+      tl.fromTo("#lista-c3-3 svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 27.77);
+      tl.fromTo("#lista-c3-4", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 29.56);
+      tl.fromTo("#lista-c3-4 svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 29.61);
+      tl.fromTo("#lista-c4 .l-tit", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 32.6);
+      tl.fromTo("#lista-c4 .l-tit span", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease }, 32.75);
+      tl.fromTo("#lista-c4-1", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 34.2);
+      tl.fromTo("#lista-c4-1 svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 34.25);
+      tl.fromTo("#lista-c4-2", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 35.32);
+      tl.fromTo("#lista-c4-2 svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 35.37);
+      tl.fromTo("#lista-c4-3", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 37.48);
+      tl.fromTo("#lista-c4-3 svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 37.53);
+      tl.fromTo("#lista-c4-4", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 40.04);
+      tl.fromTo("#lista-c4-4 svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 40.09);
+
+      // Subtítulos: cada palabra entra cuando se dice y su bloque rojo se enciende mientras dura.
+      function subtitulo(sel, tiempos) {
+        gsap.utils.toArray(sel + " .w").forEach((w, k) => {
+          const [a, b] = tiempos[k];
+          tl.fromTo(w, { y: 22, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.15, ease: "back.out(2)" }, a);
+          const bg = w.querySelector("i");
+          tl.fromTo(bg, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.1, ease: "power2.out" }, a);
+          tl.to(bg, { opacity: 0, duration: 0.08 }, Math.max(a + 0.12, b));
+        });
+      }
+      subtitulo("#sub1", [[4.32, 4.72], [4.72, 5.6]]);
+      subtitulo("#sub2", [[6.38, 6.46], [6.46, 6.86], [6.94, 7.5]]);
+      subtitulo("#sub3", [[7.66, 7.98], [7.98, 8.22], [8.22, 8.62]]);
+      subtitulo("#sub4", [[8.62, 9.26], [9.26, 9.42], [9.42, 9.98]]);
+      subtitulo("#sub5", [[9.98, 10.3], [10.3, 10.78]]);
+      subtitulo("#sub6", [[10.86, 11.02], [11.02, 11.5], [11.5, 11.82]]);
+      subtitulo("#sub7", [[11.98, 12.3], [12.3, 13.74]]);
+      subtitulo("#sub8", [[13.74, 14.3], [14.3, 15.18]]);
+      subtitulo("#sub9", [[15.18, 15.82], [15.82, 16.22]]);
+      subtitulo("#sub10", [[16.46, 16.62], [16.62, 17.1]]);
+      subtitulo("#sub11", [[17.1, 17.5], [17.5, 17.58], [17.58, 17.9]]);
+      subtitulo("#sub12", [[18.06, 18.86]]);
+      subtitulo("#sub13", [[18.94, 19.1], [19.1, 19.26]]);
+      subtitulo("#sub14", [[42.42, 42.66], [42.66, 42.74], [42.74, 42.9], [42.9, 43.22]]);
+      subtitulo("#sub15", [[43.3, 43.46], [43.46, 43.7], [43.86, 44.34]]);
+      subtitulo("#sub16", [[44.34, 44.5], [44.5, 44.98]]);
+      subtitulo("#sub17", [[45.06, 45.22], [45.22, 45.38], [45.38, 45.46], [45.62, 45.78]]);
+      subtitulo("#sub18", [[45.86, 46.18], [46.18, 46.26], [46.34, 46.66]]);
+      subtitulo("#sub19", [[46.74, 46.82], [46.9, 47.06], [47.06, 47.46]]);
+
+      // Cierre: fondo rojo que barre de abajo hacia arriba, logo y llamado a la acción.
+      tl.fromTo("#cierre", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.45, ease: "expo.inOut" }, 47.5);
+      tl.fromTo("#c-logo", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease }, 47.5 + 0.25);
+      tl.fromTo("#c-cta", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease }, 47.5 + 0.4);
+      tl.fromTo("#c-dato", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease }, 47.5 + 0.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
