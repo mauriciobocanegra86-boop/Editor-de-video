@@ -1,0 +1,9 @@
+# Material pesado: no se versiona
+negocios/*/proyectos/*/material/*
+negocios/*/proyectos/*/trabajo/*
+negocios/*/proyectos/*/exportados/*
+!negocios/*/proyectos/*/*/.gitkeep
+
+# Claves: nunca dentro del proyecto
+.env
+.env.*
