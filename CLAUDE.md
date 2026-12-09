@@ -47,6 +47,11 @@ En particular, la skill `media-use` indica generar sin informar precios y puede 
 - Si Parakeet no está instalado, instalalo con `npx -y hyperframes models install parakeet`; no cambies de motor sin preguntar.
 - Revisá los subtítulos antes de exportar: puede confundir palabras (por ejemplo "horneado" → "ordeado").
 
+## GitHub
+
+- Los cambios se guardan y se suben directo a la rama `main`, sin ramas aparte ni pull requests.
+- Los videos (`material/`, `trabajo/`, `exportados/`) no se suben: el `.gitignore` los deja afuera.
+
 ## Estructura
 
 ```
