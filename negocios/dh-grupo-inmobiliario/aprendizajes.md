@@ -15,3 +15,15 @@ Solo vale para este negocio.
   pero vestir todo con la marca DH: rojo `#C62026` + blanco, Lato y Outfit, logo blanco arriba a la derecha.
   Detalle en `marca/estilo-de-edicion.md`.
 
+
+## 2026-12-09 · Primer video (Ciudad La Salle), correcciones sobre la v1
+- Corrección: cuando la presentadora nombra los ambientes, mostrar tomas rápidas de cada ambiente (B-roll) en vez de quedarse en ella.
+  Aprendizaje: si hay tomas de los espacios, cortar a ellas mientras se nombran, con la voz de fondo.
+- Corrección: los textos tienen que cambiar más y ser más dinámicos.
+  Aprendizaje: textos cortos que se reemplazan seguido, con entradas variadas; no dejar un mismo texto quieto varios segundos.
+- Corrección: agregar música y transiciones creativas en cada corte.
+  Aprendizaje: siempre música de fondo bajo la voz; cada corte con una transición distinta, no el mismo zoom en todos.
+- Corrección: el logo de DH va más pegado a la esquina.
+  Aprendizaje: logo blanco en la esquina superior derecha, cerca del borde y más chico.
+- Corrección: respetar la zona del rostro de la presentadora.
+  Aprendizaje: ningún texto ni logo cerca de su cara; verificar en cada toma dónde está la cara y ubicar los textos lejos de ella.
