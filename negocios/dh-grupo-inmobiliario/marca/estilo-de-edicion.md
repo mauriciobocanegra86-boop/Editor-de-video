@@ -43,7 +43,14 @@ solo se toma el estilo de edición, no su contenido.
 ## Sonido
 - Voz de la persona a cámara como guía; música suave de fondo.
 
-## Adaptación a la marca DH (pendiente de confirmar con el usuario)
-- El dorado/amarillo de las referencias no está en la paleta de DH (`#C62026`, `#5A5957`, `#FFFFFF`).
-- Las referencias usan una cursiva caligráfica; DH usa Lato (títulos) y Outfit (textos).
-- Ver las decisiones en `aprendizajes.md` cuando el usuario las confirme.
+## Adaptación a la marca DH (decidido por el usuario, 2026-12-09)
+Las referencias solo inspiran **la edición**: ritmo, estructura, cómo entran los textos, subtítulos y transiciones.
+**El look es 100 % DH, según el manual de marca** (`manual.md`):
+- **Colores:** solo rojo DH `#C62026` y blanco `#FFFFFF` (gris `#5A5957` como apoyo). Nada de dorado ni amarillo.
+- **Tipografías:** solo Lato (títulos) y Outfit (textos). Nada de cursivas caligráficas.
+- **Títulos de dos estilos:** se mantiene la idea de destacar la palabra clave, pero con recursos DH:
+  la palabra clave en rojo DH (o en blanco sobre bloque rojo) y el resto en blanco.
+- **Precio grande:** Lato Black en blanco, con un detalle rojo (subrayado, bloque o punto).
+- **Pros y contras:** el ícono de cada línea va en rojo DH en lugar del ✅ verde.
+- **Gráficos de apoyo del manual:** íconos blancos por ambiente, pin de ubicación, y puntos y líneas finas rojas.
+- **Logo blanco arriba a la derecha.**
