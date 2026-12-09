@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Miniatura (portada) del primer video DH · Ciudad La Salle. 9:16; lo importante cabe en el recorte 3:4 del perfil (y 240–1680). -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --rojo: #c62026; --blanco: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--blanco); font-family: "Outfit"; }
+      #foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #velo { position: absolute; inset: 0; background: linear-gradient(180deg,
+        rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0.85) 88%, rgba(0,0,0,0.9) 100%); }
+      #logo { position: absolute; top: 280px; right: 56px; width: 230px; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.7)) drop-shadow(0 0 30px rgba(0,0,0,0.45)); }
+
+      #textos { position: absolute; left: 64px; right: 64px; top: 1330px; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+      #l1 { font-weight: 400; font-size: 68px; line-height: 1; letter-spacing: -0.01em; }
+      #caja { display: inline-block; margin-top: 18px; margin-left: -6px; padding: 10px 30px 18px; background: var(--rojo);
+        transform: rotate(-3deg) skewX(-8deg); transform-origin: 0% 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+      #caja span { display: block; transform: skewX(8deg); font-family: "Lato"; font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-shadow: none; }
+      #datos { margin-top: 30px; display: flex; align-items: center; gap: 18px; font-size: 40px; font-weight: 600; letter-spacing: 0.02em; }
+      #datos i { width: 10px; height: 10px; border-radius: 50%; background: var(--rojo); display: block; }
+      #raya { width: 70px; height: 6px; background: var(--rojo); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <img id="foto" class="clip" src="assets/foto.png" alt="" data-start="0" data-duration="1" data-track-index="0" />
+      <div id="velo" class="clip" data-start="0" data-duration="1" data-track-index="1"></div>
+      <img id="logo" class="clip" src="assets/logo-blanco.png" alt="DH" data-start="0" data-duration="1" data-track-index="2" />
+      <div id="textos" class="clip" data-start="0" data-duration="1" data-track-index="3">
+        <div id="l1">Así es vivir en</div>
+        <div id="caja"><span>Ciudad La Salle</span></div>
+        <div id="datos"><div id="raya"></div><span>41 m²</span><i></i><span>2 habitaciones</span><i></i><span>Bogotá</span></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
