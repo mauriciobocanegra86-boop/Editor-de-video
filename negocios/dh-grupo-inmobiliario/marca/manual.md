@@ -24,7 +24,7 @@ Copia liviana para consultar: `manual-de-marca-liviano.pdf`. El original pesa 25
 ## Tipografías
 - **Primaria: Astoria** (Medium, Bold, Extra Bold) → títulos.
 - **Secundaria: Century Gothic** (Regular, Bold) → textos y datos.
-- Faltan los archivos de las fuentes (`fuentes/`).
+- En los videos se usan las gratuitas parecidas: **Lato** en lugar de Astoria y **Outfit** en lugar de Century Gothic (decisión del usuario, 2026-12-09). Si llegan los archivos originales, van en `fuentes/`.
 
 ## Uso en videos de venta y arriendo (p. ej. Finca Raíz)
 - **Logo:** blanco, arriba a la derecha, sobre el video.

@@ -8,12 +8,21 @@
     "fondo": "#5A5957"
   },
   "tipografias": {
-    "titulos": "Astoria",
-    "titulos_pesos": ["Medium", "Bold", "Extra Bold"],
-    "texto": "Century Gothic",
-    "texto_pesos": ["Regular", "Bold"],
-    "archivos_disponibles": false,
-    "nota": "Las dos son fuentes comerciales: faltan los archivos en fuentes/. Hasta tenerlos, preguntar qué fuente usar en su lugar."
+    "titulos": "Lato",
+    "titulos_pesos": [
+      "Bold",
+      "Black"
+    ],
+    "texto": "Outfit",
+    "texto_pesos": [
+      "Regular",
+      "Bold"
+    ],
+    "originales": {
+      "titulos": "Astoria",
+      "texto": "Century Gothic"
+    },
+    "nota": "Se usan Lato (por Astoria) y Outfit (por Century Gothic), gratuitas e incluidas en HyperFrames, por decisión del usuario (2026-12-09). Si llegan los archivos originales, ponerlos en fuentes/ y volver a Astoria y Century Gothic."
   },
   "logo": {
     "archivo": "logos/logo-color.png",
