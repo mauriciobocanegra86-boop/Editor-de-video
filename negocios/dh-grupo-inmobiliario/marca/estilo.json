@@ -1,0 +1,21 @@
+{
+  "negocio": "DH _ Grupo inmobiliario",
+  "colores": {
+    "primario": "",
+    "secundario": "",
+    "texto": "",
+    "fondo": ""
+  },
+  "tipografias": {
+    "titulos": "",
+    "texto": ""
+  },
+  "logo": {
+    "archivo": "logos/",
+    "posicion": "",
+    "tamano_porcentaje": null
+  },
+  "musica_por_defecto": null,
+  "formato_por_defecto": null,
+  "notas": ""
+}
