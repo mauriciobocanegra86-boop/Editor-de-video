@@ -120,7 +120,7 @@ def palabras(cid):
 
 
 # Correcciones de Parakeet: (clip, índice) -> texto
-CORR = {("c1", 0): "¿Todavía", ("c1", 1): "estás", ("c1", 3): "qué", ("c1", 4): "regalar", ("c1", 5): "en",
+CORR = {("c1", 0): "¿Todavía", ("c1", 1): "estás", ("c1", 2): "pensando", ("c1", 3): "qué", ("c1", 4): "regalar", ("c1", 5): "en",
         ("c1", 6): "Navidad?", ("c2", 13): "Comunicacell", ("c2", 14): None}
 # Grupos de subtítulos: (clip, [índices]) ; palabras clave en MAYÚSCULA con caja: índices en CLAVE
 GRUPOS = [
@@ -134,8 +134,8 @@ CLAVE = {"c1": {4, 6}, "c2": {3, 11, 13, 17}, "c3": {2, 3, 6, 9, 12, 15, 19}, "c
 
 # ---------------- Salida ----------------
 el, an, sonidos = [], [], []
-VOL = {"whoosh": 0.35, "pop": 0.3, "click": 0.35, "riser": 0.3, "campana": 0.25, "glitch": 0.3, "impacto": 0.45}
-DUR_SFX = {"whoosh": 0.6, "pop": 0.14, "click": 0.05, "riser": 1.6, "campana": 1.2, "glitch": 0.35, "impacto": 0.5}
+VOL = {"whoosh-texto": 0.4, "swish": 0.45, "whoosh": 0.35, "pop": 0.3, "click": 0.35, "riser": 0.3, "campana": 0.25, "glitch": 0.3, "impacto": 0.45}
+DUR_SFX = {"whoosh-texto": 0.38, "swish": 0.3, "whoosh": 0.6, "pop": 0.14, "click": 0.05, "riser": 1.6, "campana": 1.2, "glitch": 0.35, "impacto": 0.5}
 
 
 def sfx(nombre, t, vol=None):
@@ -186,7 +186,8 @@ for gi, (cid, idx) in enumerate(GRUPOS):
         if clave:
             an.append(f'tl.fromTo("#g{gi}w{i}", {{ scale: 0.4, rotation: -6, opacity: 0 }}, '
                       f'{{ scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }}, {ta});')
-            sfx("pop", ta - 0.02)
+            sfx("whoosh-texto", ta - 0.16)
+            sfx("pop", ta, 0.18)
         else:
             an.append(f'tl.fromTo("#g{gi}w{i}", {{ opacity: 0.0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {ta});')
     el.append(f'<div id="g{gi}" class="sub clip" data-start="{round(t_ini, 3)}" data-duration="{round(t_fin - t_ini, 3)}" '
@@ -286,7 +287,7 @@ an.append(f'tl.to("#m-c1", {{ scale: 1.6, filter: "blur(18px)", duration: 0.18, 
 an.append(f'tl.fromTo("#m-c2", {{ scale: 1.6, filter: "blur(18px)" }}, {{ scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }}, {t});')
 an.append(f'tl.fromTo("#cromo", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut" }}, {round(t - 0.1, 3)});')
 el.append(f'<div id="cromo" class="capa clip" data-start="{round(t - 0.15, 3)}" data-duration="0.4" data-track-index="40"></div>')
-sfx("whoosh", t - 0.3)
+sfx("swish", t - 0.15)
 # 2 · glitch digital
 t = T[1]
 barras = "".join(f'<div class="barra" id="ba{i}" style="top:{i * 160 + (i * 37) % 60}px;height:{30 + (i * 23) % 90}px"></div>' for i in range(12))
@@ -302,7 +303,7 @@ el.append(f'<div id="liquido" class="capa clip" data-start="{round(t - 0.32, 3)}
 an.append(f'tl.fromTo("#liquido", {{ clipPath: "circle(0% at 50% 43%)" }}, {{ clipPath: "circle(120% at 50% 43%)", duration: 0.32, ease: "power3.in" }}, {round(t - 0.32, 3)});')
 an.append(f'tl.to("#liquido", {{ clipPath: "circle(0% at 50% 100%)", duration: 0.36, ease: "power3.out" }}, {t});')
 an.append(f'tl.fromTo("#m-c4", {{ scale: 1.25 }}, {{ scale: 1, duration: 0.6, ease: "expo.out" }}, {t});')
-sfx("whoosh", t - 0.35)
+sfx("swish", t - 0.18)
 sfx("pop", t, 0.3)
 # 4 · barrido de luz con paneo rápido
 t = T[3]
@@ -310,7 +311,7 @@ el.append(f'<div id="barrido" class="capa clip" data-start="{round(t - 0.25, 3)}
 an.append(f'tl.fromTo("#barrido", {{ x: -1400 }}, {{ x: 1400, duration: 0.5, ease: "power2.inOut" }}, {round(t - 0.25, 3)});')
 an.append(f'tl.to("#m-c4", {{ x: -380, filter: "blur(16px)", duration: 0.2, ease: "power2.in" }}, {round(t - 0.2, 3)});')
 an.append(f'tl.fromTo("#m-c5", {{ x: 380, filter: "blur(16px)" }}, {{ x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }}, {t});')
-sfx("whoosh", t - 0.3)
+sfx("swish", t - 0.15)
 # 5 · cuadrícula de píxeles hacia el cierre
 t = T[4]
 cel = []
@@ -321,7 +322,7 @@ el.append(f'<div id="pixeles" class="capa clip" data-start="{round(t - 0.4, 3)}"
 an.append(f'tl.fromTo("#pixeles .px", {{ scale: 0 }}, {{ scale: 1.02, duration: 0.25, ease: "power2.out", stagger: {{ each: 0.006, from: "center", grid: [10, 6] }} }}, {round(t - 0.4, 3)});')
 an.append(f'tl.to("#pixeles .px", {{ scale: 0, duration: 0.28, ease: "power2.in", stagger: {{ each: 0.006, from: "edges", grid: [10, 6] }} }}, {round(t + 0.05, 3)});')
 sfx("riser", t - 1.5)
-sfx("whoosh", t - 0.35)
+sfx("swish", t - 0.18)
 
 # ---------------- Cierre ----------------
 def c(x): return round(FIN_TOMAS + x, 3)
@@ -339,7 +340,7 @@ an += [
     f'tl.fromTo("#k-brillo", {{ x: -900 }}, {{ x: 900, duration: 0.9, ease: "power2.inOut" }}, {c(0.9)});',
 ]
 sfx("impacto", c(0.15))
-sfx("whoosh", c(0.4))
+sfx("swish", c(0.4))
 for i in range(3):
     sfx("click", c(1.1 + i * 0.18))
 sfx("pop", c(1.8))

@@ -8,3 +8,12 @@ Solo vale para este negocio.
 - Corrección: qué se pidió cambiar.
 - Aprendizaje: qué hacer distinto la próxima vez.
 -->
+
+## 2026-12-15 · Video 1 Navidad (v1 → v2)
+- Corrección: el gancho dice "¿Todavía estás **pensando** qué regalar…?" (Parakeet escribió "esperando"); "para el mozo" sí es correcto.
+  Aprendizaje: si una palabra del transcript es dudosa, preguntarla antes de exportar.
+- Corrección: pidió más efectos de sonido: whoosh en cada palabra clave resaltada y swish en las transiciones.
+  Aprendizaje: en Comunicacell, cada texto resaltado lleva `whoosh-texto` (+ pop suave) y cada transición lleva `swish`
+  (los dos en `marca/sonidos/`).
+- Base que se usó (sin manual ni logo): azul eléctrico/lila del feed, Anton + Poppins, nombre COMUNICACELL con carrito dibujado,
+  seguimiento de rostro, subtítulos karaoke con palabras clave en caja amarilla, motion graphics y una transición distinta por corte.
