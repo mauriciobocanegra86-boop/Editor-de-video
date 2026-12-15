@@ -26,3 +26,6 @@ Solo vale para este negocio.
   en lugar del cuadro sacado del video, y pidió la miniatura en 1080x1920.
   Aprendizaje: para miniaturas, preguntar o pedir primero qué foto quiere usar; si no la da, ofrecer 2-3 opciones.
   Formato de miniatura: 1080x1920, con lo importante dentro del recorte 3:4 de la cuadrícula (y 240 a 1680).
+- Aprobada la miniatura con esa foto: presentadora recortada y grande, TRIBUTO arriba sobre el sombrero,
+  polaroids de los artistas a los lados, placa roja con borde dorado para la fecha y fondo de apoyo oscurecido en vino.
+  Usarla como base para las próximas miniaturas de La Plena (fuente: `proyectos/2026-12-tributo-firme-frontera/miniatura/`).
