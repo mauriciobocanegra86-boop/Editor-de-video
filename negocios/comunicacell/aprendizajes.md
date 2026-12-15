@@ -18,3 +18,10 @@ Solo vale para este negocio.
 - Base que se usó (sin manual ni logo): azul eléctrico/lila del feed, Anton + Poppins, nombre COMUNICACELL con carrito dibujado,
   seguimiento de rostro, subtítulos karaoke con palabras clave en caja amarilla, motion graphics y una transición distinta por corte.
 - Aprobado: `exportados/comunicacell-navidad-v2.mp4`. Usar esta edición (`edicion/generar.py`) como base para los próximos videos de Comunicacell.
+
+## 2026-12-15 · Video 1 Navidad, miniatura y copy
+- Aprobados sin cambios: `exportados/comunicacell-navidad-miniatura.jpg` (fuente en `miniatura/`) y `copy.md`.
+  Aprendizaje: miniatura 1080x1920 con la foto que manda el usuario a pantalla completa, degradado azul arriba con
+  el nombre + gancho grande (blanco y amarillo), sello amarillo de beneficio, píldora blanca con WhatsApp abajo,
+  todo dentro del recorte 3:4. Copy: gancho con la duda del cliente, identificación, beneficios con ✅, CTA único a WhatsApp,
+  pedido de etiquetar/comentar, comentario fijado, historias y horarios.
