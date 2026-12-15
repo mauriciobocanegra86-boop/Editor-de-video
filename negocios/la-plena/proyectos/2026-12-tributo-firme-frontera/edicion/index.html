@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- ARCHIVO GENERADO por generar.py desde plantilla.tpl: editar esos dos y volver a generar. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url(assets/fuentes/BarlowCondensed-ExtraBold.ttf); }
+      /* La Plena (marca/estilo.json): rojo #920A06, vino #4E1428, fondo #220C16, crema #FFF2D0, dorado #F8BD66 */
+      :root { --rojo: #920a06; --rojo-vivo: #b1150e; --vino: #4e1428; --fondo: #220c16; --crema: #fff2d0; --oro: #f8bd66; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--crema); font-family: "Montserrat"; }
+      .capa { position: absolute; inset: 0; }
+      .marco { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 40%; }
+      .toma { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 35%; }
+      #velo { z-index: 10; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 42%, rgba(34,12,22,0) 45%, rgba(34,12,22,0.55) 100%),
+          linear-gradient(180deg, rgba(34,12,22,0.35) 0%, rgba(34,12,22,0) 22%, rgba(34,12,22,0) 55%, rgba(34,12,22,0.55) 80%, rgba(34,12,22,0.7) 100%); }
+
+      /* Palabras clave */
+      .frase { position: absolute; left: 120px; right: 192px; z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+      .frase.abajo { bottom: 730px; }
+      .frase.arriba { top: 330px; }
+      .kw { white-space: nowrap; text-shadow: 0 4px 10px rgba(0,0,0,0.6), 0 8px 30px rgba(0,0,0,0.5); }
+      .kw.peq { font-weight: 700; font-size: 40px; letter-spacing: 0.28em; text-transform: uppercase; }
+      .kw.golpe, .kw.golpe-m, .kw.caja span { font-family: "Barlow Condensed"; font-weight: 800; text-transform: uppercase; line-height: 0.92; }
+      .kw.golpe { font-size: 130px; }
+      .kw.golpe-m { font-size: 100px; }
+      .kw.caja { transform-origin: 0% 50%; }
+      .kw.caja span { display: inline-block; font-size: 90px; background: var(--rojo-vivo); padding: 6px 28px 12px; transform: rotate(-3deg); box-shadow: 0 10px 30px rgba(0,0,0,0.4); text-shadow: none; }
+      .kw.serif { font-family: "Playfair Display"; font-style: italic; font-weight: 600; font-size: 96px; color: var(--oro); line-height: 1.05; }
+      .figura { position: absolute; z-index: 35; overflow: visible; }
+
+      /* Transiciones */
+      #flash { background: #fff; z-index: 50; opacity: 0; }
+      #luz { z-index: 50; opacity: 0; background: radial-gradient(circle at 60% 40%, rgba(255,226,160,0.95) 0%, rgba(248,189,102,0.75) 30%, rgba(177,21,14,0.35) 60%, rgba(177,21,14,0) 80%); }
+      #cortina { z-index: 45; clip-path: inset(0% 100% 0% 0%); background: radial-gradient(ellipse at 50% 45%, #b1150e 0%, var(--rojo) 50%, #5e0a08 100%); }
+      #paso { z-index: 48; }
+      #jinete { position: absolute; left: 0; top: 820px; width: 820px; }
+
+      /* Cierre */
+      #cierre { z-index: 60; background: radial-gradient(ellipse at 50% 35%, var(--vino) 0%, var(--fondo) 75%); }
+      .k-haz { position: absolute; top: -200px; width: 520px; height: 1700px; transform-origin: 50% 0%;
+        background: linear-gradient(180deg, rgba(248,189,102,0.32) 0%, rgba(248,189,102,0.07) 60%, rgba(248,189,102,0) 100%);
+        clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); }
+      #k-haz1 { left: 20px; } #k-haz2 { right: 20px; }
+      .kc { position: absolute; left: 120px; right: 192px; text-align: center; white-space: nowrap; }
+      .cond { font-family: "Barlow Condensed"; font-weight: 800; text-transform: uppercase; line-height: 0.92; }
+      .esp { font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; }
+      #k-logo { position: absolute; left: 409px; top: 250px; width: 190px; }
+      #k-trib { top: 548px; font-size: 34px; color: var(--oro); }
+      #k-firme { top: 595px; font-size: 84px; }
+      #k-y { top: 672px; font-family: "Playfair Display"; font-style: italic; font-size: 52px; color: var(--oro); }
+      .k-linea { position: absolute; top: 704px; height: 4px; width: 230px; background: var(--oro); }
+      #k-l1 { left: 150px; transform-origin: 100% 50%; } #k-l2 { right: 222px; transform-origin: 0% 50%; }
+      #k-front { top: 735px; font-size: 84px; left: 150px; right: 222px; }
+      #k-fecha { top: 850px; font-size: 120px; }
+      #k-dic { top: 960px; font-family: "Playfair Display"; font-style: italic; font-weight: 600; font-size: 64px; color: var(--oro); }
+      #k-herr { position: absolute; left: 160px; top: 850px; width: 100px; overflow: visible; }
+      #k-lugar { top: 1050px; font-size: 28px; line-height: 1.5; letter-spacing: 0.16em; left: 140px; right: 212px; }
+      #k-res { top: 1150px; left: 180px; right: 252px; }
+      #k-res span { display: inline-block; background: var(--rojo-vivo); border-radius: 60px; padding: 10px 36px 14px; font-family: "Barlow Condensed"; font-weight: 800; font-size: 52px; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+      #k-somb { position: absolute; left: 0; top: 0; width: 230px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.0" data-width="1080" data-height="1920">
+      <div id="m-c1" class="marco"><video id="c1" class="toma" src="assets/clips/1_intro.mp4" data-start="0.0" data-duration="4.086" data-media-start="0.0" data-track-index="0" data-has-audio="true" playsinline></video></div>
+      <div id="m-c2" class="marco"><video id="c2" class="toma" src="assets/clips/2_desarrollo.mp4" data-start="4.086" data-duration="8.65" data-media-start="0.0" data-track-index="0" data-has-audio="true" playsinline></video></div>
+      <div id="m-c3" class="marco"><video id="c3" class="toma" src="assets/clips/3_pregunta.mp4" data-start="12.736" data-duration="6.92" data-media-start="0.04" data-track-index="0" data-has-audio="true" playsinline></video></div>
+      <div id="m-c4" class="marco"><video id="c4" class="toma" src="assets/clips/4_cta.mp4" data-start="19.656" data-duration="4.62" data-media-start="0.0" data-track-index="0" data-has-audio="true" playsinline></video></div>
+      <div id="f0" class="frase abajo clip" data-start="0.64" data-duration="1.16" data-track-index="5"><div id="f0-0" class="kw serif">las penas</div><div id="f0-1" class="kw golpe">¿se lloran?</div></div>
+      <div id="f1" class="frase abajo clip" data-start="1.92" data-duration="0.53" data-track-index="5"><div id="f1-0" class="kw caja"><span>este sábado</span></div></div>
+      <div id="f2" class="frase arriba clip" data-start="2.48" data-duration="1.57" data-track-index="5"><div id="f2-0" class="kw golpe">se canta</div><div id="f2-1" class="kw serif">a grito herido</div></div>
+      <div id="f3" class="frase arriba clip" data-start="5.446" data-duration="1.39" data-track-index="5"><div id="f3-0" class="kw peq">una noche de</div><div id="f3-1" class="kw golpe">despecho</div></div>
+      <div id="f4" class="frase arriba clip" data-start="6.886" data-duration="1.95" data-track-index="5"><div id="f4-0" class="kw caja"><span>fiesta</span></div><div id="f4-1" class="kw peq">y mucho</div><div id="f4-2" class="kw serif">sentimiento</div></div>
+      <div id="f5" class="frase arriba clip" data-start="8.886" data-duration="3.8" data-track-index="5"><div id="f5-0" class="kw peq">tributo a</div><div id="f5-1" class="kw golpe-m">grupo firme</div><div id="f5-2" class="kw serif">y</div><div id="f5-3" class="kw golpe-m">grupo frontera</div></div>
+      <div id="f6" class="frase abajo clip" data-start="13.016" data-duration="1.78" data-track-index="5"><div id="f6-0" class="kw peq">¿te imaginas</div><div id="f6-1" class="kw golpe">cantando</div></div>
+      <div id="f7" class="frase abajo clip" data-start="14.856" data-duration="2.54" data-track-index="5"><div id="f7-0" class="kw caja"><span>las que dedicas</span></div><div id="f7-1" class="kw serif">al corazón</div></div>
+      <div id="f8" class="frase abajo clip" data-start="17.416" data-duration="2.18" data-track-index="5"><div id="f8-0" class="kw peq">aquí en</div><div id="f8-1" class="kw golpe">la plena</div></div>
+      <div id="f9" class="frase arriba clip" data-start="19.736" data-duration="1.02" data-track-index="5"><div id="f9-0" class="kw golpe">etiqueta</div><div id="f9-1" class="kw caja"><span>a tu combo</span></div></div>
+      <div id="f10" class="frase arriba clip" data-start="20.776" data-duration="1.53" data-track-index="5"><div id="f10-0" class="kw peq">alista tu</div><div id="f10-1" class="kw golpe">outfit</div></div>
+      <div id="f11" class="frase arriba clip" data-start="22.376" data-duration="1.83" data-track-index="5"><div id="f11-0" class="kw caja"><span>el sábado</span></div><div id="f11-1" class="kw golpe-m">en la plena</div></div>
+      <svg id="fig0" class="figura clip" viewBox="0 0 400 440" style="left:770px;top:1060px;width:120px" data-start="1.92" data-duration="0.53" data-track-index="6">
+  <defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="440">
+    <path d="M95 400 C70 300 60 220 80 160 C100 95 145 58 200 58 C255 58 300 95 320 160 C340 220 330 300 305 400" fill="none" stroke="#fff" stroke-width="54"/>
+    <rect x="62" y="392" width="62" height="22" rx="4" fill="#fff"/><rect x="276" y="392" width="62" height="22" rx="4" fill="#fff"/>
+    <path d="M95 400 C70 300 60 220 80 160 C100 95 145 58 200 58 C255 58 300 95 320 160 C340 220 330 300 305 400" fill="none" stroke="#000" stroke-width="5" stroke-dasharray="2000" />
+    <rect x="65.7" y="266.2" width="12" height="22" rx="4" fill="#000"/><rect x="67.0" y="177.4" width="12" height="22" rx="4" fill="#000"/><rect x="103.5" y="91.4" width="12" height="22" rx="4" fill="#000"/><rect x="162.3" y="51.4" width="12" height="22" rx="4" fill="#000"/><rect x="225.7" y="51.4" width="12" height="22" rx="4" fill="#000"/><rect x="284.5" y="91.4" width="12" height="22" rx="4" fill="#000"/><rect x="321.0" y="177.3" width="12" height="22" rx="4" fill="#000"/><rect x="322.3" y="266.2" width="12" height="22" rx="4" fill="#000"/>
+  </mask></defs>
+  <rect width="400" height="440" fill="#F8BD66" mask="url(#m)"/>
+</svg>
+      <svg id="fig1" class="figura clip" viewBox="0 0 100 92" style="left:770px;top:1100px;width:110px" data-start="16.696" data-duration="0.7" data-track-index="6"><path fill="#B1150E" d="M50 88 C20 66 2 50 2 28 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 28 C98 50 80 66 50 88 Z"/></svg>
+      <svg id="fig2" class="figura clip" viewBox="0 0 600 340" fill="#FFF2D0" style="left:0;top:0;width:260px" data-start="21.336" data-duration="0.95" data-track-index="6">
+  <!-- copa con hendidura -->
+  <path d="M190 210 C186 160 190 110 205 75 C214 55 232 48 250 58 C268 68 285 70 300 62 C315 70 332 68 350 58 C368 48 386 55 395 75 C410 110 414 160 410 210 Z"/>
+  <!-- cinta -->
+  <path d="M190 172 C262 186 338 186 410 172 L411 196 C338 210 262 210 189 196 Z" fill="#C9963F"/>
+  <!-- ala curvada -->
+  <path d="M40 170 C60 205 110 235 180 245 C250 255 350 255 420 245 C490 235 540 205 560 170 C568 158 560 150 548 158 C520 180 480 196 420 204 C350 213 250 213 180 204 C120 196 80 180 52 158 C40 150 32 158 40 170 Z"/>
+</svg>
+      <div id="velo" class="capa clip" data-start="0" data-duration="24.276" data-track-index="2"></div>
+      <div id="flash" class="capa clip" data-start="3.9" data-duration="0.6" data-track-index="7"></div>
+      <div id="luz" class="capa clip" data-start="19.4" data-duration="0.8" data-track-index="7"></div>
+      <div id="cortina" class="capa clip" data-start="12.2" data-duration="1.2" data-track-index="8"></div>
+      <div id="paso" class="capa clip" data-start="12.136" data-duration="1.15" data-track-index="9">
+        <svg id="jinete" viewBox="150 40 700 560" fill="#FFF2D0">
+  <!-- caballo al galope -->
+  <path d="M560 250 C530 262 500 268 470 266 C430 262 395 248 360 250 C335 252 318 262 306 285
+    C296 310 298 340 310 365 C318 380 326 392 336 404
+    C320 430 300 448 282 452 C262 458 240 468 218 478 C206 484 194 488 190 496 C192 504 204 504 216 498
+    C238 488 262 478 290 470 C318 462 345 445 372 425
+    C380 416 392 414 400 414
+    C398 440 392 466 392 486 C398 508 412 528 428 548 C432 556 436 562 446 562 C454 560 454 552 448 546
+    C434 528 420 508 414 488 C416 462 424 440 436 416
+    C470 414 505 414 535 418
+    C560 432 585 440 610 448 C650 452 690 452 720 448 C740 448 758 454 772 466 C780 474 788 482 796 480 C800 474 796 466 788 458
+    C772 444 752 436 728 434 C690 432 652 436 620 430
+    C612 420 610 408 616 398
+    C626 420 636 440 640 462 C636 486 624 504 606 516 C598 522 590 528 592 536 C600 540 610 534 618 526 C638 508 654 488 658 462 C656 438 648 414 640 392
+    C652 370 666 345 680 318 C692 296 706 272 722 254 C730 246 738 240 746 242
+    C762 248 778 256 790 262 C800 266 808 260 806 250 C802 238 790 228 778 218
+    C764 204 754 188 744 172 C738 160 734 148 732 136 C726 146 722 154 718 160 C714 150 710 142 706 138 C704 150 702 162 700 170
+    C688 188 670 206 650 224 C622 242 592 252 560 254 Z"/>
+  <!-- cola -->
+  <path d="M312 270 C285 262 255 268 232 284 C212 298 196 318 172 330 C196 334 220 326 240 312 C226 330 214 352 212 376 C230 362 246 342 262 324 C276 308 292 296 312 292 Z"/>
+  <!-- crin al viento -->
+  <path d="M702 172 C684 170 664 178 650 192 C664 190 676 192 686 196 C668 204 652 216 640 232 C656 226 672 224 686 226 C700 210 708 192 702 172 Z"/>
+  <!-- jinete: pierna con bota -->
+  <path d="M492 238 C510 250 530 262 548 280 C556 290 556 304 548 316 C542 326 536 336 534 346 C546 350 560 352 566 358 C562 366 546 366 530 362 C518 358 512 350 514 340 C518 324 526 310 530 298 C512 286 492 276 476 262 Z"/>
+  <!-- torso -->
+  <path d="M470 258 C462 228 462 196 470 168 C476 150 492 144 506 150 C518 158 520 176 516 196 C512 218 506 240 498 260 Z"/>
+  <!-- brazo con riendas -->
+  <path d="M508 176 C526 192 548 204 576 212 C592 216 606 218 618 220 C624 222 622 230 616 230 C596 232 572 228 550 220 C528 212 510 202 496 190 Z"/>
+  <!-- brazo arriba saludando con el sombrero -->
+  <path d="M478 166 C462 150 448 130 440 108 C436 96 432 84 432 74 C438 70 446 74 448 82 C452 104 462 124 478 142 C484 148 490 154 492 160 Z"/>
+  <path d="M384 74 C396 66 410 62 422 62 C424 50 432 40 442 42 C448 38 458 40 462 48 C468 56 468 64 466 70 C480 70 492 74 496 80 C486 86 468 88 448 86 C424 84 400 82 384 74 Z"/>
+  <!-- cabeza -->
+  <circle cx="500" cy="132" r="17"/>
+  <!-- pañuelo/cuello -->
+  <path d="M488 146 L514 146 L510 160 L492 160 Z"/>
+</svg>
+      </div>
+      <div id="cierre" class="capa clip" data-start="24.276" data-duration="5.724" data-track-index="10">
+        <div class="k-haz" id="k-haz1"></div><div class="k-haz" id="k-haz2"></div>
+        <img id="k-logo" src="assets/logo-blanco.png" alt="La Plena" />
+        <div class="kc esp" id="k-trib">Tributo a</div>
+        <div class="kc cond" id="k-firme">Grupo Firme</div>
+        <div class="k-linea" id="k-l1"></div><div class="k-linea" id="k-l2"></div>
+        <div class="kc" id="k-y">y</div>
+        <div class="kc cond" id="k-front">Grupo Frontera</div>
+        <div class="kc cond" id="k-fecha">Sábado 19</div>
+        <div class="kc" id="k-dic">de diciembre</div>
+        <svg id="k-herr" viewBox="0 0 400 440">
+  <defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="440">
+    <path d="M95 400 C70 300 60 220 80 160 C100 95 145 58 200 58 C255 58 300 95 320 160 C340 220 330 300 305 400" fill="none" stroke="#fff" stroke-width="54"/>
+    <rect x="62" y="392" width="62" height="22" rx="4" fill="#fff"/><rect x="276" y="392" width="62" height="22" rx="4" fill="#fff"/>
+    <path d="M95 400 C70 300 60 220 80 160 C100 95 145 58 200 58 C255 58 300 95 320 160 C340 220 330 300 305 400" fill="none" stroke="#000" stroke-width="5" stroke-dasharray="2000" />
+    <rect x="65.7" y="266.2" width="12" height="22" rx="4" fill="#000"/><rect x="67.0" y="177.4" width="12" height="22" rx="4" fill="#000"/><rect x="103.5" y="91.4" width="12" height="22" rx="4" fill="#000"/><rect x="162.3" y="51.4" width="12" height="22" rx="4" fill="#000"/><rect x="225.7" y="51.4" width="12" height="22" rx="4" fill="#000"/><rect x="284.5" y="91.4" width="12" height="22" rx="4" fill="#000"/><rect x="321.0" y="177.3" width="12" height="22" rx="4" fill="#000"/><rect x="322.3" y="266.2" width="12" height="22" rx="4" fill="#000"/>
+  </mask></defs>
+  <rect width="400" height="440" fill="#F8BD66" mask="url(#m)"/>
+</svg>
+        <div class="kc esp" id="k-lugar">La Plena · Fontibón, Bogotá<br />Cra. 99 #20-53</div>
+        <div class="kc" id="k-res"><span>Reservas 310 496 5065</span></div>
+        <svg id="k-somb" viewBox="0 0 600 340" fill="#FFF2D0">
+  <!-- copa con hendidura -->
+  <path d="M190 210 C186 160 190 110 205 75 C214 55 232 48 250 58 C268 68 285 70 300 62 C315 70 332 68 350 58 C368 48 386 55 395 75 C410 110 414 160 410 210 Z"/>
+  <!-- cinta -->
+  <path d="M190 172 C262 186 338 186 410 172 L411 196 C338 210 262 210 189 196 Z" fill="#C9963F"/>
+  <!-- ala curvada -->
+  <path d="M40 170 C60 205 110 235 180 245 C250 255 350 255 420 245 C490 235 540 205 560 170 C568 158 560 150 548 158 C520 180 480 196 420 204 C350 213 250 213 180 204 C120 196 80 180 52 158 C40 150 32 158 40 170 Z"/>
+</svg>
+      </div>
+      <audio id="sfx0" class="clip" src="assets/sonidos/click.wav" data-start="0.64" data-duration="0.06" data-track-index="20" data-volume="0.5"></audio>
+      <audio id="sfx1" class="clip" src="assets/sonidos/golpe.wav" data-start="1.12" data-duration="0.5" data-track-index="21" data-volume="0.45"></audio>
+      <audio id="sfx2" class="clip" src="assets/sonidos/clang.wav" data-start="1.92" data-duration="1.6" data-track-index="22" data-volume="0.35"></audio>
+      <audio id="sfx3" class="clip" src="assets/sonidos/golpe.wav" data-start="2.48" data-duration="0.5" data-track-index="23" data-volume="0.45"></audio>
+      <audio id="sfx4" class="clip" src="assets/sonidos/campana.wav" data-start="3.04" data-duration="1.2" data-track-index="24" data-volume="0.3"></audio>
+      <audio id="sfx5" class="clip" src="assets/sonidos/whoosh.wav" data-start="3.736" data-duration="0.7" data-track-index="25" data-volume="0.45"></audio>
+      <audio id="sfx6" class="clip" src="assets/sonidos/click.wav" data-start="5.446" data-duration="0.06" data-track-index="26" data-volume="0.5"></audio>
+      <audio id="sfx7" class="clip" src="assets/sonidos/golpe.wav" data-start="6.006" data-duration="0.5" data-track-index="27" data-volume="0.45"></audio>
+      <audio id="sfx8" class="clip" src="assets/sonidos/golpe.wav" data-start="6.886" data-duration="0.5" data-track-index="28" data-volume="0.45"></audio>
+      <audio id="sfx9" class="clip" src="assets/sonidos/click.wav" data-start="7.686" data-duration="0.06" data-track-index="29" data-volume="0.5"></audio>
+      <audio id="sfx10" class="clip" src="assets/sonidos/campana.wav" data-start="8.166" data-duration="1.2" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx11" class="clip" src="assets/sonidos/click.wav" data-start="8.886" data-duration="0.06" data-track-index="31" data-volume="0.5"></audio>
+      <audio id="sfx12" class="clip" src="assets/sonidos/golpe.wav" data-start="9.766" data-duration="0.5" data-track-index="32" data-volume="0.45"></audio>
+      <audio id="sfx13" class="clip" src="assets/sonidos/click.wav" data-start="10.806" data-duration="0.06" data-track-index="33" data-volume="0.5"></audio>
+      <audio id="sfx14" class="clip" src="assets/sonidos/golpe.wav" data-start="11.046" data-duration="0.5" data-track-index="34" data-volume="0.45"></audio>
+      <audio id="sfx15" class="clip" src="assets/sonidos/galope.wav" data-start="12.136" data-duration="1.8" data-track-index="35" data-volume="0.55"></audio>
+      <audio id="sfx16" class="clip" src="assets/sonidos/whoosh.wav" data-start="12.536" data-duration="0.7" data-track-index="36" data-volume="0.45"></audio>
+      <audio id="sfx17" class="clip" src="assets/sonidos/click.wav" data-start="13.016" data-duration="0.06" data-track-index="37" data-volume="0.5"></audio>
+      <audio id="sfx18" class="clip" src="assets/sonidos/golpe.wav" data-start="13.576" data-duration="0.5" data-track-index="38" data-volume="0.45"></audio>
+      <audio id="sfx19" class="clip" src="assets/sonidos/golpe.wav" data-start="14.856" data-duration="0.5" data-track-index="39" data-volume="0.45"></audio>
+      <audio id="sfx20" class="clip" src="assets/sonidos/campana.wav" data-start="16.696" data-duration="1.2" data-track-index="40" data-volume="0.3"></audio>
+      <audio id="sfx21" class="clip" src="assets/sonidos/click.wav" data-start="17.416" data-duration="0.06" data-track-index="41" data-volume="0.5"></audio>
+      <audio id="sfx22" class="clip" src="assets/sonidos/golpe.wav" data-start="17.976" data-duration="0.5" data-track-index="42" data-volume="0.45"></audio>
+      <audio id="sfx23" class="clip" src="assets/sonidos/whoosh.wav" data-start="19.356" data-duration="0.7" data-track-index="43" data-volume="0.45"></audio>
+      <audio id="sfx24" class="clip" src="assets/sonidos/golpe.wav" data-start="19.736" data-duration="0.5" data-track-index="44" data-volume="0.45"></audio>
+      <audio id="sfx25" class="clip" src="assets/sonidos/click.wav" data-start="20.376" data-duration="0.06" data-track-index="45" data-volume="0.5"></audio>
+      <audio id="sfx26" class="clip" src="assets/sonidos/click.wav" data-start="20.776" data-duration="0.06" data-track-index="46" data-volume="0.5"></audio>
+      <audio id="sfx27" class="clip" src="assets/sonidos/whoosh.wav" data-start="21.236" data-duration="0.7" data-track-index="47" data-volume="0.45"></audio>
+      <audio id="sfx28" class="clip" src="assets/sonidos/golpe.wav" data-start="21.336" data-duration="0.5" data-track-index="48" data-volume="0.45"></audio>
+      <audio id="sfx29" class="clip" src="assets/sonidos/golpe.wav" data-start="22.376" data-duration="0.5" data-track-index="49" data-volume="0.45"></audio>
+      <audio id="sfx30" class="clip" src="assets/sonidos/golpe.wav" data-start="22.856" data-duration="0.5" data-track-index="50" data-volume="0.45"></audio>
+      <audio id="sfx31" class="clip" src="assets/sonidos/riser.wav" data-start="22.976" data-duration="1.4" data-track-index="51" data-volume="0.3"></audio>
+      <audio id="sfx32" class="clip" src="assets/sonidos/golpe.wav" data-start="24.326" data-duration="0.5" data-track-index="52" data-volume="0.45"></audio>
+      <audio id="sfx33" class="clip" src="assets/sonidos/golpe.wav" data-start="24.626" data-duration="0.5" data-track-index="53" data-volume="0.45"></audio>
+      <audio id="sfx34" class="clip" src="assets/sonidos/click.wav" data-start="25.026" data-duration="0.06" data-track-index="54" data-volume="0.5"></audio>
+      <audio id="sfx35" class="clip" src="assets/sonidos/golpe.wav" data-start="25.226" data-duration="0.5" data-track-index="55" data-volume="0.45"></audio>
+      <audio id="sfx36" class="clip" src="assets/sonidos/golpe.wav" data-start="25.576" data-duration="0.5" data-track-index="56" data-volume="0.45"></audio>
+      <audio id="sfx37" class="clip" src="assets/sonidos/golpe.wav" data-start="26.126" data-duration="0.5" data-track-index="57" data-volume="0.45"></audio>
+      <audio id="sfx38" class="clip" src="assets/sonidos/campana.wav" data-start="26.426" data-duration="1.2" data-track-index="58" data-volume="0.3"></audio>
+      <audio id="sfx39" class="clip" src="assets/sonidos/clang.wav" data-start="26.676" data-duration="1.6" data-track-index="59" data-volume="0.35"></audio>
+      <audio id="sfx40" class="clip" src="assets/sonidos/click.wav" data-start="26.826" data-duration="0.06" data-track-index="60" data-volume="0.5"></audio>
+      <audio id="sfx41" class="clip" src="assets/sonidos/golpe.wav" data-start="27.226" data-duration="0.5" data-track-index="61" data-volume="0.45"></audio>
+      <audio id="sfx42" class="clip" src="assets/sonidos/whoosh.wav" data-start="27.576" data-duration="0.7" data-track-index="62" data-volume="0.45"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#m-c1", { scale: 1.0 }, { scale: 1.07, duration: 4.086, ease: "none" }, 0.0);
+      tl.to("#c1", { scale: 1.08, duration: 0.14, ease: "expo.out" }, 1.12);
+      tl.to("#c1", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 1.62);
+      tl.to("#c1", { scale: 1.1, duration: 0.14, ease: "expo.out" }, 2.48);
+      tl.to("#c1", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 2.98);
+      tl.fromTo("#m-c2", { scale: 1.0 }, { scale: 1.07, duration: 8.65, ease: "none" }, 4.086);
+      tl.to("#c2", { scale: 1.1, duration: 0.14, ease: "expo.out" }, 6.006);
+      tl.to("#c2", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 6.506);
+      tl.to("#c2", { scale: 1.06, duration: 0.14, ease: "expo.out" }, 9.766);
+      tl.to("#c2", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 10.266);
+      tl.to("#c2", { scale: 1.12, duration: 0.14, ease: "expo.out" }, 11.046);
+      tl.to("#c2", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 11.546);
+      tl.fromTo("#m-c3", { scale: 1.0 }, { scale: 1.07, duration: 6.92, ease: "none" }, 12.736);
+      tl.to("#c3", { scale: 1.08, duration: 0.14, ease: "expo.out" }, 13.576);
+      tl.to("#c3", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 14.076);
+      tl.to("#c3", { scale: 1.12, duration: 0.14, ease: "expo.out" }, 16.696);
+      tl.to("#c3", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 17.196);
+      tl.fromTo("#m-c4", { scale: 1.0 }, { scale: 1.07, duration: 4.62, ease: "none" }, 19.656);
+      tl.to("#c4", { scale: 1.1, duration: 0.14, ease: "expo.out" }, 21.336);
+      tl.to("#c4", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 21.836);
+      tl.to("#c4", { scale: 1.08, duration: 0.14, ease: "expo.out" }, 22.856);
+      tl.to("#c4", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 23.356);
+      tl.fromTo("#f0-0", { opacity: 0, y: 40, rotation: -6 }, { opacity: 1, y: 0, rotation: -3, duration: 0.45, ease: "back.out(2)" }, 0.64);
+      tl.fromTo("#f0-1", { opacity: 0, scale: 2.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 1.12);
+      tl.to("#f0", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 1.62);
+      tl.fromTo("#f1-0", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: "expo.out" }, 1.92);
+      tl.to("#f1", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 2.27);
+      tl.fromTo("#f2-0", { opacity: 0, scale: 2.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 2.48);
+      tl.fromTo("#f2-1", { opacity: 0, y: 40, rotation: -6 }, { opacity: 1, y: 0, rotation: -3, duration: 0.45, ease: "back.out(2)" }, 3.04);
+      tl.to("#f2", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 3.87);
+      tl.fromTo("#f3-0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 5.446);
+      tl.fromTo("#f3-1", { opacity: 0, scale: 2.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 6.006);
+      tl.to("#f3", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 6.656);
+      tl.fromTo("#f4-0", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: "expo.out" }, 6.886);
+      tl.fromTo("#f4-1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 7.686);
+      tl.fromTo("#f4-2", { opacity: 0, y: 40, rotation: -6 }, { opacity: 1, y: 0, rotation: -3, duration: 0.45, ease: "back.out(2)" }, 8.166);
+      tl.to("#f4", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 8.656);
+      tl.fromTo("#f5-0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 8.886);
+      tl.fromTo("#f5-1", { opacity: 0, scale: 2.0 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 9.766);
+      tl.fromTo("#f5-2", { opacity: 0, y: 40, rotation: -6 }, { opacity: 1, y: 0, rotation: -3, duration: 0.45, ease: "back.out(2)" }, 10.806);
+      tl.fromTo("#f5-3", { opacity: 0, scale: 2.0 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 11.046);
+      tl.to("#f5", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 12.506);
+      tl.fromTo("#f6-0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 13.016);
+      tl.fromTo("#f6-1", { opacity: 0, scale: 2.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 13.576);
+      tl.to("#f6", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 14.616);
+      tl.fromTo("#f7-0", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: "expo.out" }, 14.856);
+      tl.fromTo("#f7-1", { opacity: 0, y: 40, rotation: -6 }, { opacity: 1, y: 0, rotation: -3, duration: 0.45, ease: "back.out(2)" }, 16.696);
+      tl.to("#f7", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 17.216);
+      tl.fromTo("#f8-0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 17.416);
+      tl.fromTo("#f8-1", { opacity: 0, scale: 2.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 17.976);
+      tl.to("#f8", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 19.416);
+      tl.fromTo("#f9-0", { opacity: 0, scale: 2.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 19.736);
+      tl.fromTo("#f9-1", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: "expo.out" }, 20.376);
+      tl.to("#f9", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 20.576);
+      tl.fromTo("#f10-0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 20.776);
+      tl.fromTo("#f10-1", { opacity: 0, scale: 2.3 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 21.336);
+      tl.to("#f10", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 22.126);
+      tl.fromTo("#f11-0", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: "expo.out" }, 22.376);
+      tl.fromTo("#f11-1", { opacity: 0, scale: 2.0 }, { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 22.856);
+      tl.to("#f11", { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, 24.026);
+      tl.fromTo("#fig0", { y: -700, rotation: -50 }, { y: 0, rotation: 12, duration: 0.6, ease: "bounce.out" }, 1.92);
+      tl.fromTo("#fig1", { scale: 0, opacity: 1 }, { scale: 1.15, duration: 0.3, ease: "back.out(3)" }, 16.696);
+      tl.to("#fig1", { scale: 1.0, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, 17.016);
+      tl.fromTo("#fig2", { x: -400, y: -300, rotation: -70 }, { x: 700, y: 300, rotation: 380, duration: 0.95, ease: "power2.out" }, 21.336);
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.06, ease: "none" }, 4.026);
+      tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 4.086);
+      tl.fromTo("#c2", { scale: 1.3 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 4.086);
+      tl.fromTo("#jinete", { x: -900 }, { x: 1200, duration: 1.1, ease: "power1.in" }, 12.136);
+      tl.fromTo("#jinete", { y: 0 }, { y: -26, duration: 0.11, repeat: 9, yoyo: true, ease: "sine.inOut" }, 12.136);
+      tl.fromTo("#cortina", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power1.in" }, 12.236);
+      tl.to("#cortina", { clipPath: "inset(0% 0% 0% 100%)", duration: 0.5, ease: "power3.inOut" }, 12.816);
+      tl.fromTo("#luz", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.4, duration: 0.25, ease: "power2.out" }, 19.456);
+      tl.to("#luz", { opacity: 0, duration: 0.45, ease: "power2.in" }, 19.706);
+      tl.fromTo("#c4", { scale: 1.25, rotation: -2 }, { scale: 1, rotation: 0, duration: 0.5, ease: "expo.out" }, 19.656);
+      tl.fromTo("#cierre", { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(80% at 50% 45%)", duration: 0.55, ease: "expo.inOut" }, 24.276);
+      tl.fromTo("#k-logo", { opacity: 0, scale: 1.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0 , duration: 0.4, ease: "back.out(2)" }, 24.626);
+      tl.fromTo("#k-trib", { opacity: 0, y: 20 }, { opacity: 1, y: 0 , duration: 0.4, ease: "expo.out" }, 25.026);
+      tl.fromTo("#k-firme", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1 , duration: 0.4, ease: "expo.out" }, 25.226);
+      tl.fromTo("#k-y", { opacity: 0 }, { opacity: 1 , duration: 0.4, ease: "expo.out" }, 25.426);
+      tl.fromTo("#k-front", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1 , duration: 0.4, ease: "expo.out" }, 25.576);
+      tl.fromTo("#k-fecha", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1 , duration: 0.4, ease: "expo.out" }, 26.126);
+      tl.fromTo("#k-dic", { opacity: 0, y: 30, rotation: -6 }, { opacity: 1, y: 0, rotation: -3 , duration: 0.4, ease: "back.out(2)" }, 26.426);
+      tl.fromTo("#k-lugar", { opacity: 0, y: 20 }, { opacity: 1, y: 0 , duration: 0.4, ease: "expo.out" }, 26.826);
+      tl.fromTo("#k-res", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1 , duration: 0.4, ease: "back.out(2)" }, 27.226);
+      tl.fromTo(".k-linea", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 25.426);
+      tl.fromTo("#k-herr", { y: -1100, rotation: -40 }, { y: 0, rotation: 10, duration: 0.65, ease: "bounce.out" }, 26.126);
+      tl.fromTo("#k-somb", { x: -500, y: 1500, rotation: -60 }, { x: 720, y: 250, rotation: 14, duration: 0.7, ease: "power3.out" }, 27.676);
+      tl.to("#k-res", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 27.876);
+      tl.fromTo(".k-haz", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 24.376);
+      tl.fromTo("#k-haz1", { rotation: -18 }, { rotation: -8, duration: 5.724, ease: "sine.inOut" }, 24.276);
+      tl.fromTo("#k-haz2", { rotation: 18 }, { rotation: 8, duration: 5.724, ease: "sine.inOut" }, 24.276);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
