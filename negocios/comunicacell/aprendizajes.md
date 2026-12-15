@@ -17,3 +17,4 @@ Solo vale para este negocio.
   (los dos en `marca/sonidos/`).
 - Base que se usó (sin manual ni logo): azul eléctrico/lila del feed, Anton + Poppins, nombre COMUNICACELL con carrito dibujado,
   seguimiento de rostro, subtítulos karaoke con palabras clave en caja amarilla, motion graphics y una transición distinta por corte.
+- Aprobado: `exportados/comunicacell-navidad-v2.mp4`. Usar esta edición (`edicion/generar.py`) como base para los próximos videos de Comunicacell.
