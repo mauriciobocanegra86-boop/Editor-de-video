@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- ARCHIVO GENERADO por generar.py: editar ese archivo y volver a generar. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url(assets/fuentes/Anton-Regular.ttf); }
+      @font-face { font-family: "Poppins"; font-weight: 600; src: url(assets/fuentes/Poppins-SemiBold.ttf); }
+      @font-face { font-family: "Poppins"; font-weight: 800; src: url(assets/fuentes/Poppins-ExtraBold.ttf); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06102E; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: #fff; font-family: "Poppins"; }
+      .capa { position: absolute; inset: 0; }
+      .marco { position: absolute; inset: 0; overflow: hidden; transform-origin: 540px 820px; }
+      .seg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      .toma { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #velo { z-index: 10; pointer-events: none;
+        background: linear-gradient(180deg, rgba(6,16,46,0.55) 0%, rgba(6,16,46,0) 22%, rgba(6,16,46,0) 52%, rgba(6,16,46,0.6) 78%, rgba(6,16,46,0.75) 100%); }
+
+      /* Subtítulos */
+      .sub { position: absolute; left: 100px; right: 190px; top: 1010px; z-index: 25; text-align: center; line-height: 1.12;
+        font-weight: 800; font-size: 62px; text-shadow: 0 4px 0 rgba(6,16,46,0.9), 0 6px 22px rgba(0,0,0,0.6); }
+      .w { display: inline-block; }
+      .w.clave { font-family: "Anton"; font-weight: 400; font-size: 76px; color: #0A1A4F; background: #FFD23F; padding: 2px 16px 4px;
+        border-radius: 14px; text-shadow: none; box-shadow: 0 8px 0 #1F5BFF, 0 14px 28px rgba(0,0,0,0.45); margin: 6px 0; }
+
+      /* Motion graphics */
+      .mg { position: absolute; left: 90px; right: 190px; z-index: 30; display: flex; justify-content: center; }
+      .ic { display: inline-block; flex: none; } .ic svg { display: block; width: 100%; height: auto; overflow: visible; }
+      .titulo { display: flex; align-items: center; gap: 22px; font-family: "Anton"; font-size: 96px; line-height: 0.95;
+        text-shadow: 0 6px 0 #1F5BFF, 0 12px 30px rgba(0,0,0,0.55); }
+      .titulo b { font-weight: 400; color: #FFD23F; font-size: 128px; }
+      .pildora { display: inline-flex; align-items: center; gap: 14px; background: #fff; color: #0A1A4F; border-radius: 80px;
+        padding: 12px 34px 12px 18px; font-family: "Anton"; font-size: 54px; box-shadow: 0 8px 0 #1F5BFF, 0 16px 34px rgba(0,0,0,0.45); }
+      .pildora i { font-style: normal; color: #1F5BFF; }
+      .pildora.azul { background: #1F5BFF; color: #fff; box-shadow: 0 8px 0 #0A1A4F, 0 16px 34px rgba(0,0,0,0.45); padding: 14px 36px; font-size: 50px; }
+      .marca { display: inline-flex; align-items: center; gap: 20px; padding: 18px 38px; border-radius: 26px; font-family: "Anton"; font-size: 92px;
+        background: linear-gradient(110deg, #1F5BFF 0%, #4f7dff 35%, #1F5BFF 60%, #3b2fd6 100%); background-size: 300% 100%;
+        box-shadow: 0 10px 0 #0A1A4F, 0 20px 40px rgba(0,0,0,0.5); }
+      .lista { width: 100%; background: rgba(6,16,46,0.82); border: 3px solid #1F5BFF; border-radius: 28px; padding: 16px 22px 10px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
+      .lt { display: flex; align-items: center; gap: 14px; font-family: "Anton"; font-size: 44px; line-height: 0.98; margin-bottom: 10px; }
+      .lt b { font-weight: 400; color: #FFD23F; }
+      .fila { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 34px; padding: 3px 0; opacity: 0; }
+      .colores { display: flex; flex-direction: column; align-items: center; gap: 18px; font-family: "Anton"; font-size: 64px;
+        text-shadow: 0 6px 0 #1F5BFF, 0 12px 28px rgba(0,0,0,0.6); }
+      .tels { display: flex; gap: 18px; } .tel { display: block; width: 78px; } .tel svg { display: block; width: 100%; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.5)); }
+      .precio { display: flex; align-items: center; gap: 20px; font-family: "Anton"; font-size: 72px; line-height: 0.95;
+        text-shadow: 0 6px 0 #1F5BFF, 0 12px 28px rgba(0,0,0,0.6); }
+      .precio b { font-weight: 400; color: #FFD23F; font-size: 120px; }
+      .precio .ic { transform-origin: 85% 50%; }
+      .wa { display: flex; align-items: center; gap: 18px; background: #fff; color: #0A1A4F; border-radius: 30px; padding: 16px 30px 16px 18px;
+        font-family: "Anton"; font-size: 50px; line-height: 1.02; box-shadow: 0 8px 0 #1a9a52, 0 18px 36px rgba(0,0,0,0.45); }
+      .wa b { font-weight: 400; color: #128c4a; font-size: 62px; }
+      .copo { position: absolute; top: 0; opacity: 0.85; } .copo svg { width: 100%; height: 100%; display: block; }
+
+      /* Transiciones */
+      #cromo { z-index: 50; opacity: 0; mix-blend-mode: screen;
+        background: radial-gradient(circle at 50% 43%, rgba(255,255,255,0.95) 0%, rgba(79,125,255,0.8) 30%, rgba(200,40,255,0.45) 55%, rgba(0,0,0,0) 80%); }
+      #glitch { z-index: 50; overflow: hidden; }
+      .barra { position: absolute; left: -200px; width: 1480px; mix-blend-mode: difference; background: #C8C2FF; }
+      .barra:nth-child(3n) { background: #1F5BFF; } .barra:nth-child(3n+1) { background: #fff; }
+      #liquido { z-index: 50; background: radial-gradient(circle at 50% 43%, #4f7dff 0%, #1F5BFF 45%, #0A1A4F 100%); clip-path: circle(0% at 50% 43%); }
+      #barrido { z-index: 50; width: 900px; left: 90px; transform: skewX(-18deg);
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(200,194,255,0.7) 35%, #fff 50%, rgba(79,125,255,0.7) 65%, rgba(255,255,255,0) 100%); }
+      #pixeles { z-index: 70; } .px { position: absolute; width: 180px; height: 192px; background: #1F5BFF; transform: scale(0); }
+      .px:nth-child(4n) { background: #0A1A4F; } .px:nth-child(7n) { background: #4f7dff; }
+
+      /* Cierre */
+      #k-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 58; filter: blur(10px) saturate(1.2); }
+      #cierre { z-index: 60; overflow: hidden; }
+      #k-velo { background: radial-gradient(ellipse at 50% 38%, rgba(31,91,255,0.82) 0%, rgba(10,26,79,0.93) 60%, rgba(6,16,46,0.97) 100%); }
+      #k-carrito { position: absolute; left: 370px; top: 330px; width: 260px; } #k-carrito svg { width: 100%; display: block; }
+      #k-nombre { position: absolute; left: 60px; right: 140px; top: 560px; text-align: center; font-family: "Anton"; font-size: 132px; line-height: 1;
+        text-shadow: 0 8px 0 #1F5BFF, 0 16px 36px rgba(0,0,0,0.5); }
+      #k-sub { position: absolute; left: 60px; right: 140px; top: 715px; text-align: center; font-weight: 800; font-size: 36px; letter-spacing: 0.3em; color: #C8C2FF; }
+      #k-lista { position: absolute; left: 150px; top: 820px; display: flex; flex-direction: column; gap: 18px; }
+      .k-item { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 42px; }
+      #k-wa { position: absolute; left: 235px; top: 1050px; display: flex; align-items: center; gap: 16px; background: #fff; color: #0A1A4F;
+        border-radius: 70px; padding: 12px 40px 12px 16px; font-family: "Anton"; font-size: 70px; box-shadow: 0 8px 0 #1a9a52, 0 18px 36px rgba(0,0,0,0.45); }
+      #k-lugar { position: absolute; left: 60px; right: 140px; top: 1215px; text-align: center; font-weight: 800; font-size: 34px; letter-spacing: 0.22em; color: #FFD23F; }
+      #k-brillo { position: absolute; top: 0; bottom: 0; left: 300px; width: 260px; transform: skewX(-20deg);
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.0" data-width="1080" data-height="1920">
+      <div id="m-c1" class="marco"><div id="s-c1" class="seg"><video id="c1" class="toma clip" src="assets/clips/1_hook.mp4" muted playsinline data-start="0.0" data-duration="2.5" data-media-start="0.0" data-track-index="0"></video></div></div>
+      <audio id="v-c1" class="clip" src="assets/voz/1_hook.wav" data-start="0.0" data-duration="2.5" data-media-start="0.0" data-track-index="5" data-volume="1"></audio>
+      <div id="m-c2" class="marco"><div id="s-c2" class="seg"><video id="c2" class="toma clip" src="assets/clips/2_escena.mp4" muted playsinline data-start="2.5" data-duration="5.0" data-media-start="0.0" data-track-index="1"></video></div></div>
+      <audio id="v-c2" class="clip" src="assets/voz/2_escena.wav" data-start="2.5" data-duration="5.0" data-media-start="0.0" data-track-index="6" data-volume="1"></audio>
+      <div id="m-c3" class="marco"><div id="s-c3" class="seg"><video id="c3" class="toma clip" src="assets/clips/3_escena.mp4" muted playsinline data-start="7.5" data-duration="7.1" data-media-start="0.05" data-track-index="0"></video></div></div>
+      <audio id="v-c3" class="clip" src="assets/voz/3_escena.wav" data-start="7.5" data-duration="7.1" data-media-start="0.05" data-track-index="5" data-volume="1"></audio>
+      <div id="m-c4" class="marco"><div id="s-c4" class="seg"><video id="c4" class="toma clip" src="assets/clips/4_escena.mp4" muted playsinline data-start="14.6" data-duration="6.2" data-media-start="0.0" data-track-index="1"></video></div></div>
+      <audio id="v-c4" class="clip" src="assets/voz/4_escena.wav" data-start="14.6" data-duration="6.2" data-media-start="0.0" data-track-index="6" data-volume="1"></audio>
+      <div id="m-c5" class="marco"><div id="s-c5" class="seg"><video id="c5" class="toma clip" src="assets/clips/5_cta.mp4" muted playsinline data-start="20.8" data-duration="5.0" data-media-start="0.0" data-track-index="0"></video></div></div>
+      <audio id="v-c5" class="clip" src="assets/voz/5_cta.wav" data-start="20.8" data-duration="5.0" data-media-start="0.0" data-track-index="5" data-volume="1"></audio>
+      <div id="g0" class="sub clip" data-start="0.03" data-duration="1.04" data-track-index="20"><span id="g0w0" class="w">¿Todavía</span> <span id="g0w1" class="w">estás</span> <span id="g0w2" class="w">esperando</span></div>
+      <div id="g1" class="sub clip" data-start="1.07" data-duration="1.43" data-track-index="20"><span id="g1w3" class="w">qué</span> <span id="g1w4" class="w clave">REGALAR</span> <span id="g1w5" class="w">en</span> <span id="g1w6" class="w clave">NAVIDAD?</span></div>
+      <div id="g2" class="sub clip" data-start="2.5" data-duration="1.31" data-track-index="20"><span id="g2w0" class="w">Pues</span> <span id="g2w1" class="w">no</span> <span id="g2w2" class="w">te</span> <span id="g2w3" class="w clave">COMPLIQUES</span> <span id="g2w4" class="w">más,</span></div>
+      <div id="g3" class="sub clip" data-start="3.81" data-duration="1.68" data-track-index="20"><span id="g3w5" class="w">porque</span> <span id="g3w6" class="w">acá</span> <span id="g3w7" class="w">en</span> <span id="g3w8" class="w">el</span> <span id="g3w9" class="w">Centro</span> <span id="g3w10" class="w">Comercial</span> <span id="g3w11" class="w clave">CARIBE</span></div>
+      <div id="g4" class="sub clip" data-start="5.49" data-duration="0.96" data-track-index="20"><span id="g4w12" class="w">en</span> <span id="g4w13" class="w clave">COMUNICACELL</span></div>
+      <div id="g5" class="sub clip" data-start="6.45" data-duration="1.05" data-track-index="20"><span id="g5w15" class="w">te</span> <span id="g5w16" class="w">podemos</span> <span id="g5w17" class="w clave">AYUDAR.</span></div>
+      <div id="g6" class="sub clip" data-start="7.56" data-duration="1.28" data-track-index="20"><span id="g6w0" class="w">Encontrar</span> <span id="g6w1" class="w">el</span> <span id="g6w2" class="w clave">REGALO</span> <span id="g6w3" class="w clave">PERFECTO</span></div>
+      <div id="g7" class="sub clip" data-start="8.84" data-duration="1.36" data-track-index="20"><span id="g7w4" class="w">para</span> <span id="g7w5" class="w">tu</span> <span id="g7w6" class="w clave">SUEGRA,</span></div>
+      <div id="g8" class="sub clip" data-start="10.2" data-duration="1.36" data-track-index="20"><span id="g8w7" class="w">para</span> <span id="g8w8" class="w">tu</span> <span id="g8w9" class="w clave">ESPOSO,</span></div>
+      <div id="g9" class="sub clip" data-start="11.56" data-duration="1.2" data-track-index="20"><span id="g9w10" class="w">para</span> <span id="g9w11" class="w">tu</span> <span id="g9w12" class="w clave">HIJO,</span></div>
+      <div id="g10" class="sub clip" data-start="12.76" data-duration="1.84" data-track-index="20"><span id="g10w13" class="w">para</span> <span id="g10w14" class="w">el</span> <span id="g10w15" class="w clave">NOVIO</span> <span id="g10w16" class="w">y</span> <span id="g10w17" class="w">para</span> <span id="g10w18" class="w">el</span> <span id="g10w19" class="w clave">MOZO.</span></div>
+      <div id="g11" class="sub clip" data-start="14.6" data-duration="1.79" data-track-index="20"><span id="g11w0" class="w">Contamos</span> <span id="g11w1" class="w">con</span> <span id="g11w2" class="w">las</span> <span id="g11w3" class="w clave">ÚLTIMAS</span> <span id="g11w4" class="w clave">REFERENCIAS</span></div>
+      <div id="g12" class="sub clip" data-start="16.39" data-duration="1.04" data-track-index="20"><span id="g12w5" class="w">y</span> <span id="g12w6" class="w">en</span> <span id="g12w7" class="w">todos</span> <span id="g12w8" class="w">los</span> <span id="g12w9" class="w clave">COLORES.</span></div>
+      <div id="g13" class="sub clip" data-start="17.43" data-duration="0.88" data-track-index="20"><span id="g13w10" class="w">Y</span> <span id="g13w11" class="w">¿sabes</span> <span id="g13w12" class="w">qué?</span></div>
+      <div id="g14" class="sub clip" data-start="18.31" data-duration="1.52" data-track-index="20"><span id="g14w13" class="w">Tenemos</span> <span id="g14w14" class="w">los</span> <span id="g14w15" class="w clave">MEJORES</span> <span id="g14w16" class="w clave">PRECIOS</span></div>
+      <div id="g15" class="sub clip" data-start="19.83" data-duration="0.97" data-track-index="20"><span id="g15w17" class="w">de</span> <span id="g15w18" class="w">todo</span> <span id="g15w19" class="w">el</span> <span id="g15w20" class="w">sector.</span></div>
+      <div id="g16" class="sub clip" data-start="20.8" data-duration="1.07" data-track-index="20"><span id="g16w0" class="w">Te</span> <span id="g16w1" class="w clave">ASESORAMOS</span></div>
+      <div id="g17" class="sub clip" data-start="21.87" data-duration="0.96" data-track-index="20"><span id="g17w2" class="w">y</span> <span id="g17w3" class="w">con</span> <span id="g17w4" class="w clave">SINCERIDAD,</span></div>
+      <div id="g18" class="sub clip" data-start="22.83" data-duration="1.28" data-track-index="20"><span id="g18w5" class="w">así</span> <span id="g18w6" class="w">que</span> <span id="g18w7" class="w clave">ESCRÍBENOS</span></div>
+      <div id="g19" class="sub clip" data-start="24.11" data-duration="1.69" data-track-index="20"><span id="g19w8" class="w">o</span> <span id="g19w9" class="w clave">VISÍTANOS.</span></div>
+      <div id="mg-hook" class="mg clip" style="top:360px;" data-start="1.1" data-duration="1.4" data-track-index="30"><div class="titulo"><span class="ic" style="width:120px"><svg viewBox="0 0 120 120"><rect x="14" y="46" width="92" height="64" rx="8" fill="#E3262E"/><rect x="8" y="32" width="104" height="22" rx="6" fill="#ff4a50"/><rect x="53" y="32" width="14" height="78" fill="#FFD23F"/><path d="M60 32 C40 6 18 14 30 30 Z M60 32 C80 6 102 14 90 30 Z" fill="#FFD23F"/></svg></span><span>¿QUÉ<br/><b>REGALAR?</b></span></div></div>
+      <div id="nieve" class="capa clip" data-start="0" data-duration="2.5" data-track-index="29"><div class="copo" id="cp0" style="left:17px;width:18px;height:18px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp1" style="left:78px;width:25px;height:25px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp2" style="left:139px;width:32px;height:32px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp3" style="left:200px;width:39px;height:39px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp4" style="left:261px;width:20px;height:20px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp5" style="left:322px;width:27px;height:27px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp6" style="left:383px;width:34px;height:34px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp7" style="left:444px;width:41px;height:41px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp8" style="left:505px;width:22px;height:22px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp9" style="left:566px;width:29px;height:29px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp10" style="left:627px;width:36px;height:36px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp11" style="left:688px;width:43px;height:43px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp12" style="left:749px;width:24px;height:24px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp13" style="left:810px;width:31px;height:31px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp14" style="left:871px;width:38px;height:38px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp15" style="left:932px;width:19px;height:19px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp16" style="left:993px;width:26px;height:26px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="cp17" style="left:14px;width:33px;height:33px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div></div>
+      <div id="mg-cc" class="mg clip" style="top:360px;" data-start="4.58" data-duration="1.07" data-track-index="30"><div class="pildora"><span class="ic" style="width:56px"><svg viewBox="0 0 100 130"><path d="M50 4 C24 4 8 24 8 46 C8 78 50 124 50 124 C50 124 92 78 92 46 C92 24 76 4 50 4 Z" fill="#E3262E"/><circle cx="50" cy="46" r="17" fill="#fff"/></svg></span><span>C.C. CARIBE <i>· BOGOTÁ</i></span></div></div>
+      <div id="mg-marca" class="mg clip" style="top:350px;" data-start="5.7" data-duration="1.8" data-track-index="30"><div class="marca"><span class="ic" style="width:120px"><svg viewBox="0 0 140 120"><path d="M6 14 H28 L44 78 H112 L128 30 H36" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="2" width="36" height="58" rx="7" fill="#fff"/><rect x="65" y="9" width="26" height="40" rx="3" fill="#1F5BFF"/><circle cx="52" cy="102" r="11" fill="#fff"/><circle cx="104" cy="102" r="11" fill="#fff"/></svg></span><span>COMUNICACELL</span></div></div>
+      <div id="mg-lista" class="mg clip" style="top:290px;width:400px;left:90px;" data-start="8.05" data-duration="6.55" data-track-index="30"><div class="lista"><div class="lt"><span class="ic" style="width:64px"><svg viewBox="0 0 120 120"><rect x="14" y="46" width="92" height="64" rx="8" fill="#E3262E"/><rect x="8" y="32" width="104" height="22" rx="6" fill="#ff4a50"/><rect x="53" y="32" width="14" height="78" fill="#FFD23F"/><path d="M60 32 C40 6 18 14 30 30 Z M60 32 C80 6 102 14 90 30 Z" fill="#FFD23F"/></svg></span><span>REGALO<br/><b>PERFECTO</b></span></div><div class="fila" id="li0"><span class="ic" style="width:40px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#FFD23F"/><path d="M16 31 L26 41 L45 20" fill="none" stroke="#0A1A4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Tu suegra</span></div><div class="fila" id="li1"><span class="ic" style="width:40px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#FFD23F"/><path d="M16 31 L26 41 L45 20" fill="none" stroke="#0A1A4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Tu esposo</span></div><div class="fila" id="li2"><span class="ic" style="width:40px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#FFD23F"/><path d="M16 31 L26 41 L45 20" fill="none" stroke="#0A1A4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Tu hijo</span></div><div class="fila" id="li3"><span class="ic" style="width:40px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#FFD23F"/><path d="M16 31 L26 41 L45 20" fill="none" stroke="#0A1A4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>El novio</span></div><div class="fila" id="li4"><span class="ic" style="width:40px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#FFD23F"/><path d="M16 31 L26 41 L45 20" fill="none" stroke="#0A1A4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>El mozo</span></div></div></div>
+      <div id="mg-ref" class="mg clip" style="top:360px;" data-start="15.45" data-duration="1.15" data-track-index="30"><div class="pildora azul"><span>ÚLTIMAS REFERENCIAS</span></div></div>
+      <div id="mg-colores" class="mg clip" style="top:340px;" data-start="16.76" data-duration="1.54" data-track-index="30"><div class="colores"><div class="tels"><span class="tel" id="tel0"><svg viewBox="0 0 60 110"><rect x="2" y="2" width="56" height="106" rx="12" fill="#1d1d1f"/><rect x="8" y="10" width="44" height="90" rx="7" fill="rgba(255,255,255,0.18)"/><rect x="22" y="6" width="16" height="4" rx="2" fill="#111"/></svg></span><span class="tel" id="tel1"><svg viewBox="0 0 60 110"><rect x="2" y="2" width="56" height="106" rx="12" fill="#f2f2f0"/><rect x="8" y="10" width="44" height="90" rx="7" fill="rgba(255,255,255,0.18)"/><rect x="22" y="6" width="16" height="4" rx="2" fill="#111"/></svg></span><span class="tel" id="tel2"><svg viewBox="0 0 60 110"><rect x="2" y="2" width="56" height="106" rx="12" fill="#3a6ea5"/><rect x="8" y="10" width="44" height="90" rx="7" fill="rgba(255,255,255,0.18)"/><rect x="22" y="6" width="16" height="4" rx="2" fill="#111"/></svg></span><span class="tel" id="tel3"><svg viewBox="0 0 60 110"><rect x="2" y="2" width="56" height="106" rx="12" fill="#e7c9b0"/><rect x="8" y="10" width="44" height="90" rx="7" fill="rgba(255,255,255,0.18)"/><rect x="22" y="6" width="16" height="4" rx="2" fill="#111"/></svg></span><span class="tel" id="tel4"><svg viewBox="0 0 60 110"><rect x="2" y="2" width="56" height="106" rx="12" fill="#7f6a93"/><rect x="8" y="10" width="44" height="90" rx="7" fill="rgba(255,255,255,0.18)"/><rect x="22" y="6" width="16" height="4" rx="2" fill="#111"/></svg></span><span class="tel" id="tel5"><svg viewBox="0 0 60 110"><rect x="2" y="2" width="56" height="106" rx="12" fill="#E3262E"/><rect x="8" y="10" width="44" height="90" rx="7" fill="rgba(255,255,255,0.18)"/><rect x="22" y="6" width="16" height="4" rx="2" fill="#111"/></svg></span></div><span>EN TODOS LOS COLORES</span></div></div>
+      <div id="mg-precio" class="mg clip" style="top:340px;" data-start="18.92" data-duration="1.88" data-track-index="30"><div class="precio"><span class="ic" style="width:150px"><svg viewBox="0 0 140 100"><path d="M40 8 H128 A6 6 0 0 1 134 14 V86 A6 6 0 0 1 128 92 H40 L6 50 Z" fill="#FFD23F"/><circle cx="34" cy="50" r="8" fill="#0A1A4F"/><text x="88" y="70" font-family="Anton" font-size="56" fill="#0A1A4F" text-anchor="middle">$</text></svg></span><span>LOS MEJORES<br/><b>PRECIOS</b></span></div></div>
+      <div id="mg-ase" class="mg clip" style="top:360px;" data-start="21.04" data-duration="2.26" data-track-index="30"><div class="pildora azul"><span>ASESORÍA CON SINCERIDAD</span></div></div>
+      <div id="mg-wa" class="mg clip" style="top:340px;" data-start="23.36" data-duration="2.44" data-track-index="30"><div class="wa"><span class="ic" style="width:96px"><svg viewBox="0 0 120 110"><path d="M60 6 C29 6 6 26 6 51 C6 64 12 75 22 83 L16 104 L40 92 C46 94 53 95 60 95 C91 95 114 76 114 51 C114 26 91 6 60 6 Z" fill="#25C26A"/><path d="M42 34 C40 44 52 62 70 68 L78 60 L70 52 L64 56 C58 52 54 48 52 42 L56 36 L48 28 Z" fill="#fff"/></svg></span><span>ESCRÍBENOS<br/><b>300 448 5258</b></span></div></div>
+      <div id="mg-vis" class="mg clip" style="top:560px;" data-start="24.32" data-duration="1.48" data-track-index="30"><div class="pildora"><span class="ic" style="width:56px"><svg viewBox="0 0 100 130"><path d="M50 4 C24 4 8 24 8 46 C8 78 50 124 50 124 C50 124 92 78 92 46 C92 24 76 4 50 4 Z" fill="#E3262E"/><circle cx="50" cy="46" r="17" fill="#fff"/></svg></span><span>O VISÍTANOS</span></div></div>
+      <div id="cromo" class="capa clip" data-start="2.35" data-duration="0.4" data-track-index="40"></div>
+      <div id="glitch" class="capa clip" data-start="7.3" data-duration="0.45" data-track-index="40"><div class="barra" id="ba0" style="top:0px;height:30px"></div><div class="barra" id="ba1" style="top:197px;height:53px"></div><div class="barra" id="ba2" style="top:334px;height:76px"></div><div class="barra" id="ba3" style="top:531px;height:99px"></div><div class="barra" id="ba4" style="top:668px;height:32px"></div><div class="barra" id="ba5" style="top:805px;height:55px"></div><div class="barra" id="ba6" style="top:1002px;height:78px"></div><div class="barra" id="ba7" style="top:1139px;height:101px"></div><div class="barra" id="ba8" style="top:1336px;height:34px"></div><div class="barra" id="ba9" style="top:1473px;height:57px"></div><div class="barra" id="ba10" style="top:1610px;height:80px"></div><div class="barra" id="ba11" style="top:1807px;height:103px"></div></div>
+      <div id="liquido" class="capa clip" data-start="14.28" data-duration="0.7" data-track-index="40"></div>
+      <div id="barrido" class="capa clip" data-start="20.55" data-duration="0.55" data-track-index="40"></div>
+      <div id="pixeles" class="capa clip" data-start="25.4" data-duration="1.0" data-track-index="62"><div class="px" style="left:0px;top:0px"></div><div class="px" style="left:180px;top:0px"></div><div class="px" style="left:360px;top:0px"></div><div class="px" style="left:540px;top:0px"></div><div class="px" style="left:720px;top:0px"></div><div class="px" style="left:900px;top:0px"></div><div class="px" style="left:0px;top:192px"></div><div class="px" style="left:180px;top:192px"></div><div class="px" style="left:360px;top:192px"></div><div class="px" style="left:540px;top:192px"></div><div class="px" style="left:720px;top:192px"></div><div class="px" style="left:900px;top:192px"></div><div class="px" style="left:0px;top:384px"></div><div class="px" style="left:180px;top:384px"></div><div class="px" style="left:360px;top:384px"></div><div class="px" style="left:540px;top:384px"></div><div class="px" style="left:720px;top:384px"></div><div class="px" style="left:900px;top:384px"></div><div class="px" style="left:0px;top:576px"></div><div class="px" style="left:180px;top:576px"></div><div class="px" style="left:360px;top:576px"></div><div class="px" style="left:540px;top:576px"></div><div class="px" style="left:720px;top:576px"></div><div class="px" style="left:900px;top:576px"></div><div class="px" style="left:0px;top:768px"></div><div class="px" style="left:180px;top:768px"></div><div class="px" style="left:360px;top:768px"></div><div class="px" style="left:540px;top:768px"></div><div class="px" style="left:720px;top:768px"></div><div class="px" style="left:900px;top:768px"></div><div class="px" style="left:0px;top:960px"></div><div class="px" style="left:180px;top:960px"></div><div class="px" style="left:360px;top:960px"></div><div class="px" style="left:540px;top:960px"></div><div class="px" style="left:720px;top:960px"></div><div class="px" style="left:900px;top:960px"></div><div class="px" style="left:0px;top:1152px"></div><div class="px" style="left:180px;top:1152px"></div><div class="px" style="left:360px;top:1152px"></div><div class="px" style="left:540px;top:1152px"></div><div class="px" style="left:720px;top:1152px"></div><div class="px" style="left:900px;top:1152px"></div><div class="px" style="left:0px;top:1344px"></div><div class="px" style="left:180px;top:1344px"></div><div class="px" style="left:360px;top:1344px"></div><div class="px" style="left:540px;top:1344px"></div><div class="px" style="left:720px;top:1344px"></div><div class="px" style="left:900px;top:1344px"></div><div class="px" style="left:0px;top:1536px"></div><div class="px" style="left:180px;top:1536px"></div><div class="px" style="left:360px;top:1536px"></div><div class="px" style="left:540px;top:1536px"></div><div class="px" style="left:720px;top:1536px"></div><div class="px" style="left:900px;top:1536px"></div><div class="px" style="left:0px;top:1728px"></div><div class="px" style="left:180px;top:1728px"></div><div class="px" style="left:360px;top:1728px"></div><div class="px" style="left:540px;top:1728px"></div><div class="px" style="left:720px;top:1728px"></div><div class="px" style="left:900px;top:1728px"></div></div>
+      <div id="velo" class="capa clip" data-start="0" data-duration="25.8" data-track-index="10"></div>
+      <video id="k-fondo" src="assets/clips/4_escena.mp4" muted playsinline data-start="25.8" data-duration="4.2" data-media-start="0.5" data-track-index="58"></video>
+      <div id="cierre" class="capa clip" data-start="25.8" data-duration="4.2" data-track-index="60">
+        <div id="k-velo" class="capa"></div>
+        <div class="copo" id="kc0" style="left:30px;width:16px;height:16px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc1" style="left:119px;width:21px;height:21px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc2" style="left:208px;width:26px;height:26px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc3" style="left:297px;width:31px;height:31px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc4" style="left:386px;width:16px;height:16px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc5" style="left:475px;width:21px;height:21px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc6" style="left:564px;width:26px;height:26px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc7" style="left:653px;width:31px;height:31px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc8" style="left:742px;width:16px;height:16px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc9" style="left:831px;width:21px;height:21px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc10" style="left:920px;width:26px;height:26px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc11" style="left:1009px;width:31px;height:31px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc12" style="left:58px;width:16px;height:16px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div><div class="copo" id="kc13" style="left:147px;width:21px;height:21px"><svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg></div>
+        <div id="k-carrito"><svg viewBox="0 0 140 120"><path d="M6 14 H28 L44 78 H112 L128 30 H36" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="2" width="36" height="58" rx="7" fill="#fff"/><rect x="65" y="9" width="26" height="40" rx="3" fill="#1F5BFF"/><circle cx="52" cy="102" r="11" fill="#fff"/><circle cx="104" cy="102" r="11" fill="#fff"/></svg></div>
+        <div id="k-nombre">COMUNICACELL</div>
+        <div id="k-sub">APPLE HOUSE · BOGOTÁ</div>
+        <div id="k-lista">
+          <div class="k-item"><span class="ic" style="width:44px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#FFD23F"/><path d="M16 31 L26 41 L45 20" fill="none" stroke="#0A1A4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Celulares 100% originales</div>
+          <div class="k-item"><span class="ic" style="width:44px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#FFD23F"/><path d="M16 31 L26 41 L45 20" fill="none" stroke="#0A1A4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Envíos a toda Colombia</div>
+          <div class="k-item"><span class="ic" style="width:44px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#FFD23F"/><path d="M16 31 L26 41 L45 20" fill="none" stroke="#0A1A4F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Asesoría sin compromiso</div>
+        </div>
+        <div id="k-wa"><span class="ic" style="width:70px"><svg viewBox="0 0 120 110"><path d="M60 6 C29 6 6 26 6 51 C6 64 12 75 22 83 L16 104 L40 92 C46 94 53 95 60 95 C91 95 114 76 114 51 C114 26 91 6 60 6 Z" fill="#25C26A"/><path d="M42 34 C40 44 52 62 70 68 L78 60 L70 52 L64 56 C58 52 54 48 52 42 L56 36 L48 28 Z" fill="#fff"/></svg></span><span>300 448 5258</span></div>
+        <div id="k-lugar">C.C. CARIBE · BOGOTÁ</div>
+        <div id="k-brillo"></div>
+      </div>
+      <audio id="sfx0" class="clip" src="assets/sonidos/impacto.wav" data-start="1.1" data-duration="0.5" data-track-index="100" data-volume="0.45"></audio>
+      <audio id="sfx1" class="clip" src="assets/sonidos/pop.wav" data-start="1.26" data-duration="0.14" data-track-index="101" data-volume="0.3"></audio>
+      <audio id="sfx2" class="clip" src="assets/sonidos/pop.wav" data-start="1.9" data-duration="0.14" data-track-index="102" data-volume="0.3"></audio>
+      <audio id="sfx3" class="clip" src="assets/sonidos/campana.wav" data-start="1.92" data-duration="1.2" data-track-index="103" data-volume="0.25"></audio>
+      <audio id="sfx4" class="clip" src="assets/sonidos/whoosh.wav" data-start="2.2" data-duration="0.6" data-track-index="104" data-volume="0.35"></audio>
+      <audio id="sfx5" class="clip" src="assets/sonidos/pop.wav" data-start="3.12" data-duration="0.14" data-track-index="105" data-volume="0.3"></audio>
+      <audio id="sfx6" class="clip" src="assets/sonidos/whoosh.wav" data-start="4.43" data-duration="0.6" data-track-index="106" data-volume="0.35"></audio>
+      <audio id="sfx7" class="clip" src="assets/sonidos/pop.wav" data-start="5.2" data-duration="0.14" data-track-index="107" data-volume="0.3"></audio>
+      <audio id="sfx8" class="clip" src="assets/sonidos/pop.wav" data-start="5.68" data-duration="0.14" data-track-index="108" data-volume="0.3"></audio>
+      <audio id="sfx9" class="clip" src="assets/sonidos/impacto.wav" data-start="5.7" data-duration="0.5" data-track-index="109" data-volume="0.45"></audio>
+      <audio id="sfx10" class="clip" src="assets/sonidos/pop.wav" data-start="6.88" data-duration="0.14" data-track-index="110" data-volume="0.3"></audio>
+      <audio id="sfx11" class="clip" src="assets/sonidos/glitch.wav" data-start="7.3" data-duration="0.35" data-track-index="111" data-volume="0.3"></audio>
+      <audio id="sfx12" class="clip" src="assets/sonidos/whoosh.wav" data-start="7.9" data-duration="0.6" data-track-index="112" data-volume="0.35"></audio>
+      <audio id="sfx13" class="clip" src="assets/sonidos/pop.wav" data-start="8.07" data-duration="0.14" data-track-index="113" data-volume="0.3"></audio>
+      <audio id="sfx14" class="clip" src="assets/sonidos/pop.wav" data-start="8.47" data-duration="0.14" data-track-index="114" data-volume="0.3"></audio>
+      <audio id="sfx15" class="clip" src="assets/sonidos/pop.wav" data-start="9.27" data-duration="0.14" data-track-index="115" data-volume="0.3"></audio>
+      <audio id="sfx16" class="clip" src="assets/sonidos/click.wav" data-start="9.37" data-duration="0.05" data-track-index="116" data-volume="0.35"></audio>
+      <audio id="sfx17" class="clip" src="assets/sonidos/pop.wav" data-start="10.87" data-duration="0.14" data-track-index="117" data-volume="0.3"></audio>
+      <audio id="sfx18" class="clip" src="assets/sonidos/click.wav" data-start="10.97" data-duration="0.05" data-track-index="118" data-volume="0.35"></audio>
+      <audio id="sfx19" class="clip" src="assets/sonidos/pop.wav" data-start="12.07" data-duration="0.14" data-track-index="119" data-volume="0.3"></audio>
+      <audio id="sfx20" class="clip" src="assets/sonidos/click.wav" data-start="12.17" data-duration="0.05" data-track-index="120" data-volume="0.35"></audio>
+      <audio id="sfx21" class="clip" src="assets/sonidos/pop.wav" data-start="13.19" data-duration="0.14" data-track-index="121" data-volume="0.3"></audio>
+      <audio id="sfx22" class="clip" src="assets/sonidos/click.wav" data-start="13.29" data-duration="0.05" data-track-index="122" data-volume="0.35"></audio>
+      <audio id="sfx23" class="clip" src="assets/sonidos/pop.wav" data-start="14.07" data-duration="0.14" data-track-index="123" data-volume="0.3"></audio>
+      <audio id="sfx24" class="clip" src="assets/sonidos/click.wav" data-start="14.17" data-duration="0.05" data-track-index="124" data-volume="0.35"></audio>
+      <audio id="sfx25" class="clip" src="assets/sonidos/whoosh.wav" data-start="14.25" data-duration="0.6" data-track-index="125" data-volume="0.35"></audio>
+      <audio id="sfx26" class="clip" src="assets/sonidos/pop.wav" data-start="14.6" data-duration="0.14" data-track-index="126" data-volume="0.3"></audio>
+      <audio id="sfx27" class="clip" src="assets/sonidos/whoosh.wav" data-start="15.3" data-duration="0.6" data-track-index="127" data-volume="0.35"></audio>
+      <audio id="sfx28" class="clip" src="assets/sonidos/pop.wav" data-start="15.46" data-duration="0.14" data-track-index="128" data-volume="0.3"></audio>
+      <audio id="sfx29" class="clip" src="assets/sonidos/pop.wav" data-start="15.86" data-duration="0.14" data-track-index="129" data-volume="0.3"></audio>
+      <audio id="sfx30" class="clip" src="assets/sonidos/pop.wav" data-start="16.76" data-duration="0.14" data-track-index="130" data-volume="0.22"></audio>
+      <audio id="sfx31" class="clip" src="assets/sonidos/pop.wav" data-start="16.83" data-duration="0.14" data-track-index="131" data-volume="0.22"></audio>
+      <audio id="sfx32" class="clip" src="assets/sonidos/pop.wav" data-start="16.9" data-duration="0.14" data-track-index="132" data-volume="0.22"></audio>
+      <audio id="sfx33" class="clip" src="assets/sonidos/pop.wav" data-start="16.97" data-duration="0.14" data-track-index="133" data-volume="0.22"></audio>
+      <audio id="sfx34" class="clip" src="assets/sonidos/pop.wav" data-start="17.04" data-duration="0.14" data-track-index="134" data-volume="0.22"></audio>
+      <audio id="sfx35" class="clip" src="assets/sonidos/pop.wav" data-start="17.06" data-duration="0.14" data-track-index="135" data-volume="0.3"></audio>
+      <audio id="sfx36" class="clip" src="assets/sonidos/pop.wav" data-start="17.11" data-duration="0.14" data-track-index="136" data-volume="0.22"></audio>
+      <audio id="sfx37" class="clip" src="assets/sonidos/pop.wav" data-start="18.9" data-duration="0.14" data-track-index="137" data-volume="0.3"></audio>
+      <audio id="sfx38" class="clip" src="assets/sonidos/impacto.wav" data-start="18.92" data-duration="0.5" data-track-index="138" data-volume="0.45"></audio>
+      <audio id="sfx39" class="clip" src="assets/sonidos/campana.wav" data-start="19.02" data-duration="1.2" data-track-index="139" data-volume="0.25"></audio>
+      <audio id="sfx40" class="clip" src="assets/sonidos/pop.wav" data-start="19.3" data-duration="0.14" data-track-index="140" data-volume="0.3"></audio>
+      <audio id="sfx41" class="clip" src="assets/sonidos/whoosh.wav" data-start="20.5" data-duration="0.6" data-track-index="141" data-volume="0.35"></audio>
+      <audio id="sfx42" class="clip" src="assets/sonidos/whoosh.wav" data-start="20.89" data-duration="0.6" data-track-index="142" data-volume="0.35"></audio>
+      <audio id="sfx43" class="clip" src="assets/sonidos/pop.wav" data-start="21.02" data-duration="0.14" data-track-index="143" data-volume="0.3"></audio>
+      <audio id="sfx44" class="clip" src="assets/sonidos/pop.wav" data-start="22.22" data-duration="0.14" data-track-index="144" data-volume="0.3"></audio>
+      <audio id="sfx45" class="clip" src="assets/sonidos/pop.wav" data-start="23.34" data-duration="0.14" data-track-index="145" data-volume="0.3"></audio>
+      <audio id="sfx46" class="clip" src="assets/sonidos/impacto.wav" data-start="23.36" data-duration="0.5" data-track-index="146" data-volume="0.45"></audio>
+      <audio id="sfx47" class="clip" src="assets/sonidos/whoosh.wav" data-start="24.17" data-duration="0.6" data-track-index="147" data-volume="0.35"></audio>
+      <audio id="sfx48" class="clip" src="assets/sonidos/pop.wav" data-start="24.3" data-duration="0.14" data-track-index="148" data-volume="0.3"></audio>
+      <audio id="sfx49" class="clip" src="assets/sonidos/riser.wav" data-start="24.3" data-duration="1.6" data-track-index="149" data-volume="0.3"></audio>
+      <audio id="sfx50" class="clip" src="assets/sonidos/whoosh.wav" data-start="25.45" data-duration="0.6" data-track-index="150" data-volume="0.35"></audio>
+      <audio id="sfx51" class="clip" src="assets/sonidos/impacto.wav" data-start="25.95" data-duration="0.5" data-track-index="151" data-volume="0.45"></audio>
+      <audio id="sfx52" class="clip" src="assets/sonidos/whoosh.wav" data-start="26.2" data-duration="0.6" data-track-index="152" data-volume="0.35"></audio>
+      <audio id="sfx53" class="clip" src="assets/sonidos/click.wav" data-start="26.9" data-duration="0.05" data-track-index="153" data-volume="0.35"></audio>
+      <audio id="sfx54" class="clip" src="assets/sonidos/click.wav" data-start="27.08" data-duration="0.05" data-track-index="154" data-volume="0.35"></audio>
+      <audio id="sfx55" class="clip" src="assets/sonidos/click.wav" data-start="27.26" data-duration="0.05" data-track-index="155" data-volume="0.35"></audio>
+      <audio id="sfx56" class="clip" src="assets/sonidos/pop.wav" data-start="27.6" data-duration="0.14" data-track-index="156" data-volume="0.3"></audio>
+      <audio id="sfx57" class="clip" src="assets/sonidos/campana.wav" data-start="28.0" data-duration="1.2" data-track-index="157" data-volume="0.25"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#s-c1", { x: -334.9, y: -292.0, scale: 1.5 }, 0);
+      tl.to("#s-c1", { x: -287.0, y: -267.5, scale: 1.465, duration: 0.3, ease: "none" }, 0.0);
+      tl.to("#s-c1", { x: -188.9, y: -194.8, scale: 1.359, duration: 0.3, ease: "none" }, 0.3);
+      tl.to("#s-c1", { x: -83.3, y: -95.7, scale: 1.209, duration: 0.3, ease: "none" }, 0.6);
+      tl.to("#s-c1", { x: -25.6, y: -22.8, scale: 1.094, duration: 0.3, ease: "none" }, 0.9);
+      tl.to("#s-c1", { x: -9.8, y: -0.4, scale: 1.05, duration: 0.3, ease: "none" }, 1.2);
+      tl.to("#s-c1", { x: -9.8, y: -13.2, scale: 1.05, duration: 0.3, ease: "none" }, 1.5);
+      tl.to("#s-c1", { x: -3.7, y: -25.8, scale: 1.05, duration: 0.3, ease: "none" }, 1.8);
+      tl.to("#s-c1", { x: 0.0, y: -37.9, scale: 1.05, duration: 0.3, ease: "none" }, 2.1);
+      tl.to("#s-c1", { x: 0.0, y: -37.5, scale: 1.05, duration: 0.1, ease: "none" }, 2.4);
+      tl.set("#s-c2", { x: -377.2, y: -477.7, scale: 1.45 }, 0);
+      tl.to("#s-c2", { x: -389.5, y: -489.4, scale: 1.45, duration: 0.3, ease: "none" }, 2.5);
+      tl.to("#s-c2", { x: -398.0, y: -509.3, scale: 1.45, duration: 0.3, ease: "none" }, 2.8);
+      tl.to("#s-c2", { x: -389.4, y: -523.7, scale: 1.45, duration: 0.3, ease: "none" }, 3.1);
+      tl.to("#s-c2", { x: -360.4, y: -528.1, scale: 1.45, duration: 0.3, ease: "none" }, 3.4);
+      tl.to("#s-c2", { x: -333.0, y: -536.5, scale: 1.45, duration: 0.3, ease: "none" }, 3.7);
+      tl.to("#s-c2", { x: -312.0, y: -558.3, scale: 1.448, duration: 0.3, ease: "none" }, 4.0);
+      tl.to("#s-c2", { x: -291.1, y: -577.5, scale: 1.441, duration: 0.3, ease: "none" }, 4.3);
+      tl.to("#s-c2", { x: -264.0, y: -586.3, scale: 1.429, duration: 0.3, ease: "none" }, 4.6);
+      tl.to("#s-c2", { x: -230.9, y: -585.1, scale: 1.414, duration: 0.3, ease: "none" }, 4.9);
+      tl.to("#s-c2", { x: -200.5, y: -586.7, scale: 1.398, duration: 0.3, ease: "none" }, 5.2);
+      tl.to("#s-c2", { x: -177.9, y: -584.8, scale: 1.383, duration: 0.3, ease: "none" }, 5.5);
+      tl.to("#s-c2", { x: -167.1, y: -578.4, scale: 1.367, duration: 0.3, ease: "none" }, 5.8);
+      tl.to("#s-c2", { x: -164.4, y: -570.8, scale: 1.352, duration: 0.3, ease: "none" }, 6.1);
+      tl.to("#s-c2", { x: -163.6, y: -563.1, scale: 1.336, duration: 0.3, ease: "none" }, 6.4);
+      tl.to("#s-c2", { x: -158.9, y: -552.8, scale: 1.321, duration: 0.3, ease: "none" }, 6.7);
+      tl.to("#s-c2", { x: -153.8, y: -541.9, scale: 1.309, duration: 0.3, ease: "none" }, 7.0);
+      tl.to("#s-c2", { x: -150.6, y: -535.6, scale: 1.302, duration: 0.2, ease: "none" }, 7.3);
+      tl.set("#s-c3", { x: -279.5, y: -453.1, scale: 1.55 }, 0);
+      tl.to("#s-c3", { x: -301.7, y: -467.9, scale: 1.55, duration: 0.3, ease: "none" }, 7.5);
+      tl.to("#s-c3", { x: -338.4, y: -492.3, scale: 1.55, duration: 0.3, ease: "none" }, 7.8);
+      tl.to("#s-c3", { x: -359.9, y: -505.6, scale: 1.55, duration: 0.3, ease: "none" }, 8.1);
+      tl.to("#s-c3", { x: -367.2, y: -508.3, scale: 1.55, duration: 0.3, ease: "none" }, 8.4);
+      tl.to("#s-c3", { x: -369.8, y: -506.2, scale: 1.55, duration: 0.3, ease: "none" }, 8.7);
+      tl.to("#s-c3", { x: -374.9, y: -504.5, scale: 1.55, duration: 0.3, ease: "none" }, 9.0);
+      tl.to("#s-c3", { x: -381.8, y: -502.5, scale: 1.55, duration: 0.3, ease: "none" }, 9.3);
+      tl.to("#s-c3", { x: -388.6, y: -499.7, scale: 1.55, duration: 0.3, ease: "none" }, 9.6);
+      tl.to("#s-c3", { x: -393.4, y: -496.9, scale: 1.55, duration: 0.3, ease: "none" }, 9.9);
+      tl.to("#s-c3", { x: -392.9, y: -494.7, scale: 1.55, duration: 0.3, ease: "none" }, 10.2);
+      tl.to("#s-c3", { x: -388.7, y: -495.2, scale: 1.55, duration: 0.3, ease: "none" }, 10.5);
+      tl.to("#s-c3", { x: -387.5, y: -496.6, scale: 1.55, duration: 0.3, ease: "none" }, 10.8);
+      tl.to("#s-c3", { x: -393.7, y: -498.5, scale: 1.55, duration: 0.3, ease: "none" }, 11.1);
+      tl.to("#s-c3", { x: -406.3, y: -494.7, scale: 1.55, duration: 0.3, ease: "none" }, 11.4);
+      tl.to("#s-c3", { x: -408.5, y: -485.7, scale: 1.55, duration: 0.3, ease: "none" }, 11.7);
+      tl.to("#s-c3", { x: -397.4, y: -472.8, scale: 1.55, duration: 0.3, ease: "none" }, 12.0);
+      tl.to("#s-c3", { x: -377.6, y: -464.9, scale: 1.55, duration: 0.3, ease: "none" }, 12.3);
+      tl.to("#s-c3", { x: -368.0, y: -460.0, scale: 1.55, duration: 0.3, ease: "none" }, 12.6);
+      tl.to("#s-c3", { x: -372.9, y: -454.4, scale: 1.55, duration: 0.3, ease: "none" }, 12.9);
+      tl.to("#s-c3", { x: -387.3, y: -446.1, scale: 1.55, duration: 0.3, ease: "none" }, 13.2);
+      tl.to("#s-c3", { x: -401.6, y: -441.9, scale: 1.55, duration: 0.3, ease: "none" }, 13.5);
+      tl.to("#s-c3", { x: -405.5, y: -441.5, scale: 1.55, duration: 0.3, ease: "none" }, 13.8);
+      tl.to("#s-c3", { x: -401.3, y: -442.0, scale: 1.55, duration: 0.3, ease: "none" }, 14.1);
+      tl.to("#s-c3", { x: -395.1, y: -440.6, scale: 1.55, duration: 0.2, ease: "none" }, 14.4);
+      tl.set("#s-c4", { x: -293.2, y: -402.1, scale: 1.5 }, 0);
+      tl.to("#s-c4", { x: -291.5, y: -402.6, scale: 1.5, duration: 0.3, ease: "none" }, 14.6);
+      tl.to("#s-c4", { x: -286.6, y: -407.0, scale: 1.5, duration: 0.3, ease: "none" }, 14.9);
+      tl.to("#s-c4", { x: -281.1, y: -414.6, scale: 1.5, duration: 0.3, ease: "none" }, 15.2);
+      tl.to("#s-c4", { x: -274.9, y: -423.7, scale: 1.5, duration: 0.3, ease: "none" }, 15.5);
+      tl.to("#s-c4", { x: -271.4, y: -426.8, scale: 1.5, duration: 0.3, ease: "none" }, 15.8);
+      tl.to("#s-c4", { x: -239.2, y: -380.4, scale: 1.444, duration: 0.3, ease: "none" }, 16.1);
+      tl.to("#s-c4", { x: -163.8, y: -265.8, scale: 1.305, duration: 0.3, ease: "none" }, 16.4);
+      tl.to("#s-c4", { x: -73.4, y: -124.6, scale: 1.139, duration: 0.3, ease: "none" }, 16.7);
+      tl.to("#s-c4", { x: -14.4, y: -29.0, scale: 1.028, duration: 0.3, ease: "none" }, 17.0);
+      tl.to("#s-c4", { x: 0.0, y: 0.0, scale: 1.0, duration: 0.3, ease: "none" }, 17.3);
+      tl.to("#s-c4", { x: 0.0, y: 0.0, scale: 1.0, duration: 0.3, ease: "none" }, 17.6);
+      tl.to("#s-c4", { x: -38.3, y: -51.1, scale: 1.064, duration: 0.3, ease: "none" }, 17.9);
+      tl.to("#s-c4", { x: -110.9, y: -148.2, scale: 1.193, duration: 0.3, ease: "none" }, 18.2);
+      tl.to("#s-c4", { x: -198.8, y: -267.9, scale: 1.345, duration: 0.3, ease: "none" }, 18.5);
+      tl.to("#s-c4", { x: -254.0, y: -344.1, scale: 1.435, duration: 0.3, ease: "none" }, 18.8);
+      tl.to("#s-c4", { x: -274.5, y: -378.3, scale: 1.463, duration: 0.3, ease: "none" }, 19.1);
+      tl.to("#s-c4", { x: -273.5, y: -394.8, scale: 1.471, duration: 0.3, ease: "none" }, 19.4);
+      tl.to("#s-c4", { x: -262.3, y: -411.6, scale: 1.479, duration: 0.3, ease: "none" }, 19.7);
+      tl.to("#s-c4", { x: -252.9, y: -426.7, scale: 1.487, duration: 0.3, ease: "none" }, 20.0);
+      tl.to("#s-c4", { x: -250.7, y: -438.3, scale: 1.494, duration: 0.3, ease: "none" }, 20.3);
+      tl.to("#s-c4", { x: -252.6, y: -441.3, scale: 1.498, duration: 0.2, ease: "none" }, 20.6);
+      tl.set("#s-c5", { x: -187.2, y: -424.2, scale: 1.45 }, 0);
+      tl.to("#s-c5", { x: -182.3, y: -426.5, scale: 1.45, duration: 0.3, ease: "none" }, 20.8);
+      tl.to("#s-c5", { x: -169.5, y: -430.2, scale: 1.45, duration: 0.3, ease: "none" }, 21.1);
+      tl.to("#s-c5", { x: -152.1, y: -432.3, scale: 1.45, duration: 0.3, ease: "none" }, 21.4);
+      tl.to("#s-c5", { x: -134.1, y: -433.7, scale: 1.45, duration: 0.3, ease: "none" }, 21.7);
+      tl.to("#s-c5", { x: -120.4, y: -434.3, scale: 1.45, duration: 0.3, ease: "none" }, 22.0);
+      tl.to("#s-c5", { x: -108.4, y: -431.2, scale: 1.45, duration: 0.3, ease: "none" }, 22.3);
+      tl.to("#s-c5", { x: -100.0, y: -425.8, scale: 1.45, duration: 0.3, ease: "none" }, 22.6);
+      tl.to("#s-c5", { x: -98.4, y: -419.5, scale: 1.45, duration: 0.3, ease: "none" }, 22.9);
+      tl.to("#s-c5", { x: -111.3, y: -419.5, scale: 1.45, duration: 0.3, ease: "none" }, 23.2);
+      tl.to("#s-c5", { x: -134.8, y: -437.0, scale: 1.45, duration: 0.3, ease: "none" }, 23.5);
+      tl.to("#s-c5", { x: -171.7, y: -481.1, scale: 1.45, duration: 0.3, ease: "none" }, 23.8);
+      tl.to("#s-c5", { x: -237.0, y: -536.0, scale: 1.45, duration: 0.3, ease: "none" }, 24.1);
+      tl.to("#s-c5", { x: -344.4, y: -579.9, scale: 1.45, duration: 0.3, ease: "none" }, 24.4);
+      tl.to("#s-c5", { x: -434.3, y: -596.8, scale: 1.45, duration: 0.3, ease: "none" }, 24.7);
+      tl.to("#s-c5", { x: -486.0, y: -599.7, scale: 1.45, duration: 0.3, ease: "none" }, 25.0);
+      tl.to("#s-c5", { x: -486.0, y: -598.1, scale: 1.45, duration: 0.3, ease: "none" }, 25.3);
+      tl.to("#s-c5", { x: -486.0, y: -598.1, scale: 1.45, duration: 0.2, ease: "none" }, 25.6);
+      tl.to("#m-c2", { scale: 1.08, duration: 0.12, ease: "expo.out" }, 3.14);
+      tl.to("#m-c2", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 3.49);
+      tl.to("#m-c2", { scale: 1.12, duration: 0.12, ease: "expo.out" }, 5.7);
+      tl.to("#m-c2", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 6.05);
+      tl.to("#m-c3", { scale: 1.1, duration: 0.12, ease: "expo.out" }, 8.09);
+      tl.to("#m-c3", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 8.44);
+      tl.to("#m-c3", { scale: 1.06, duration: 0.12, ease: "expo.out" }, 9.29);
+      tl.to("#m-c3", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 9.64);
+      tl.to("#m-c3", { scale: 1.06, duration: 0.12, ease: "expo.out" }, 10.89);
+      tl.to("#m-c3", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 11.24);
+      tl.to("#m-c3", { scale: 1.06, duration: 0.12, ease: "expo.out" }, 12.09);
+      tl.to("#m-c3", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 12.44);
+      tl.to("#m-c3", { scale: 1.06, duration: 0.12, ease: "expo.out" }, 13.21);
+      tl.to("#m-c3", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 13.56);
+      tl.to("#m-c4", { scale: 1.12, duration: 0.12, ease: "expo.out" }, 18.92);
+      tl.to("#m-c4", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 19.27);
+      tl.to("#m-c5", { scale: 1.1, duration: 0.12, ease: "expo.out" }, 23.36);
+      tl.to("#m-c5", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 23.71);
+      tl.to("#m-c5", { scale: 1.08, duration: 0.12, ease: "expo.out" }, 24.32);
+      tl.to("#m-c5", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 24.67);
+      tl.fromTo("#g0w0", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.08);
+      tl.fromTo("#g0w1", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.4);
+      tl.fromTo("#g0w2", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.64);
+      tl.fromTo("#g0", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 0.03);
+      tl.fromTo("#g1w3", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.12);
+      tl.fromTo("#g1w4", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 1.28);
+      tl.fromTo("#g1w5", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.76);
+      tl.fromTo("#g1w6", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 1.92);
+      tl.fromTo("#g1", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 1.07);
+      tl.fromTo("#g2w0", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.5);
+      tl.fromTo("#g2w1", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.82);
+      tl.fromTo("#g2w2", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.98);
+      tl.fromTo("#g2w3", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 3.14);
+      tl.fromTo("#g2w4", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.7);
+      tl.fromTo("#g2", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 2.5);
+      tl.fromTo("#g3w5", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.86);
+      tl.fromTo("#g3w6", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.1);
+      tl.fromTo("#g3w7", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.34);
+      tl.fromTo("#g3w8", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.42);
+      tl.fromTo("#g3w9", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.58);
+      tl.fromTo("#g3w10", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.82);
+      tl.fromTo("#g3w11", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 5.22);
+      tl.fromTo("#g3", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 3.81);
+      tl.fromTo("#g4w12", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 5.54);
+      tl.fromTo("#g4w13", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 5.7);
+      tl.fromTo("#g4", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 5.49);
+      tl.fromTo("#g5w15", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 6.5);
+      tl.fromTo("#g5w16", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 6.58);
+      tl.fromTo("#g5w17", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 6.9);
+      tl.fromTo("#g5", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 6.45);
+      tl.fromTo("#g6w0", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 7.61);
+      tl.fromTo("#g6w1", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 8.01);
+      tl.fromTo("#g6w2", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 8.09);
+      tl.fromTo("#g6w3", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 8.49);
+      tl.fromTo("#g6", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 7.56);
+      tl.fromTo("#g7w4", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 8.89);
+      tl.fromTo("#g7w5", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 9.05);
+      tl.fromTo("#g7w6", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 9.29);
+      tl.fromTo("#g7", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 8.84);
+      tl.fromTo("#g8w7", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 10.25);
+      tl.fromTo("#g8w8", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 10.57);
+      tl.fromTo("#g8w9", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 10.89);
+      tl.fromTo("#g8", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 10.2);
+      tl.fromTo("#g9w10", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 11.61);
+      tl.fromTo("#g9w11", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 11.85);
+      tl.fromTo("#g9w12", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 12.09);
+      tl.fromTo("#g9", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 11.56);
+      tl.fromTo("#g10w13", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 12.81);
+      tl.fromTo("#g10w14", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 13.05);
+      tl.fromTo("#g10w15", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 13.21);
+      tl.fromTo("#g10w16", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 13.61);
+      tl.fromTo("#g10w17", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 13.77);
+      tl.fromTo("#g10w18", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 13.93);
+      tl.fromTo("#g10w19", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 14.09);
+      tl.fromTo("#g10", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 12.76);
+      tl.fromTo("#g11w0", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 14.6);
+      tl.fromTo("#g11w1", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 15.16);
+      tl.fromTo("#g11w2", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 15.32);
+      tl.fromTo("#g11w3", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 15.48);
+      tl.fromTo("#g11w4", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 15.88);
+      tl.fromTo("#g11", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 14.6);
+      tl.fromTo("#g12w5", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 16.44);
+      tl.fromTo("#g12w6", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 16.6);
+      tl.fromTo("#g12w7", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 16.76);
+      tl.fromTo("#g12w8", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 16.92);
+      tl.fromTo("#g12w9", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 17.08);
+      tl.fromTo("#g12", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 16.39);
+      tl.fromTo("#g13w10", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 17.48);
+      tl.fromTo("#g13w11", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 17.64);
+      tl.fromTo("#g13w12", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 18.04);
+      tl.fromTo("#g13", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 17.43);
+      tl.fromTo("#g14w13", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 18.36);
+      tl.fromTo("#g14w14", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 18.76);
+      tl.fromTo("#g14w15", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 18.92);
+      tl.fromTo("#g14w16", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 19.32);
+      tl.fromTo("#g14", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 18.31);
+      tl.fromTo("#g15w17", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 19.88);
+      tl.fromTo("#g15w18", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 20.04);
+      tl.fromTo("#g15w19", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 20.2);
+      tl.fromTo("#g15w20", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 20.28);
+      tl.fromTo("#g15", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 19.83);
+      tl.fromTo("#g16w0", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 20.8);
+      tl.fromTo("#g16w1", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 21.04);
+      tl.fromTo("#g16", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 20.8);
+      tl.fromTo("#g17w2", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 21.92);
+      tl.fromTo("#g17w3", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 22.08);
+      tl.fromTo("#g17w4", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 22.24);
+      tl.fromTo("#g17", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 21.87);
+      tl.fromTo("#g18w5", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 22.88);
+      tl.fromTo("#g18w6", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 23.12);
+      tl.fromTo("#g18w7", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 23.36);
+      tl.fromTo("#g18", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 22.83);
+      tl.fromTo("#g19w8", { opacity: 0.0, y: 18 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 24.16);
+      tl.fromTo("#g19w9", { scale: 0.4, rotation: -6, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }, 24.32);
+      tl.fromTo("#g19", { scale: 0.92 }, { scale: 1, duration: 0.18, ease: "power2.out" }, 24.11);
+      tl.fromTo("#mg-hook", { scale: 0.3, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 1.1);
+      tl.to("#mg-hook", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 2.3);
+      tl.fromTo("#mg-hook .ic", { rotation: -14 }, { rotation: 10, duration: 0.25, yoyo: true, repeat: 4, ease: "sine.inOut" }, 1.1);
+      tl.fromTo("#cp0", { y: -100, rotation: 0 }, { y: 1500, rotation: 120, duration: 2.4, ease: "none" }, 0);
+      tl.fromTo("#cp1", { y: -153, rotation: 0 }, { y: 1537, rotation: 140, duration: 2.6999999999999997, ease: "none" }, 0);
+      tl.fromTo("#cp2", { y: -206, rotation: 0 }, { y: 1574, rotation: 160, duration: 3.0, ease: "none" }, 0);
+      tl.fromTo("#cp3", { y: -259, rotation: 0 }, { y: 1611, rotation: 180, duration: 3.3, ease: "none" }, 0);
+      tl.fromTo("#cp4", { y: -312, rotation: 0 }, { y: 1648, rotation: 200, duration: 3.5999999999999996, ease: "none" }, 0);
+      tl.fromTo("#cp5", { y: -365, rotation: 0 }, { y: 1685, rotation: 220, duration: 2.4, ease: "none" }, 0);
+      tl.fromTo("#cp6", { y: -418, rotation: 0 }, { y: 1722, rotation: 240, duration: 2.6999999999999997, ease: "none" }, 0);
+      tl.fromTo("#cp7", { y: -471, rotation: 0 }, { y: 1759, rotation: 260, duration: 3.0, ease: "none" }, 0);
+      tl.fromTo("#cp8", { y: -124, rotation: 0 }, { y: 1796, rotation: 280, duration: 3.3, ease: "none" }, 0);
+      tl.fromTo("#cp9", { y: -177, rotation: 0 }, { y: 1533, rotation: 300, duration: 3.5999999999999996, ease: "none" }, 0);
+      tl.fromTo("#cp10", { y: -230, rotation: 0 }, { y: 1570, rotation: 320, duration: 2.4, ease: "none" }, 0);
+      tl.fromTo("#cp11", { y: -283, rotation: 0 }, { y: 1607, rotation: 340, duration: 2.6999999999999997, ease: "none" }, 0);
+      tl.fromTo("#cp12", { y: -336, rotation: 0 }, { y: 1644, rotation: 360, duration: 3.0, ease: "none" }, 0);
+      tl.fromTo("#cp13", { y: -389, rotation: 0 }, { y: 1681, rotation: 380, duration: 3.3, ease: "none" }, 0);
+      tl.fromTo("#cp14", { y: -442, rotation: 0 }, { y: 1718, rotation: 400, duration: 3.5999999999999996, ease: "none" }, 0);
+      tl.fromTo("#cp15", { y: -495, rotation: 0 }, { y: 1755, rotation: 420, duration: 2.4, ease: "none" }, 0);
+      tl.fromTo("#cp16", { y: -148, rotation: 0 }, { y: 1792, rotation: 440, duration: 2.6999999999999997, ease: "none" }, 0);
+      tl.fromTo("#cp17", { y: -201, rotation: 0 }, { y: 1529, rotation: 460, duration: 3.0, ease: "none" }, 0);
+      tl.fromTo("#mg-cc", { x: -500, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 4.58);
+      tl.to("#mg-cc", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 5.45);
+      tl.fromTo("#mg-marca", { scale: 0.3, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 5.7);
+      tl.to("#mg-marca", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 7.3);
+      tl.fromTo("#mg-marca .marca", { backgroundPosition: "0% 50%" }, { backgroundPosition: "100% 50%", duration: 1.6, ease: "none" }, 5.7);
+      tl.fromTo("#mg-lista", { x: -500, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 8.05);
+      tl.to("#mg-lista", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 14.4);
+      tl.fromTo("#li0", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 9.29);
+      tl.fromTo("#li0 .ic", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 9.37);
+      tl.fromTo("#li1", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 10.89);
+      tl.fromTo("#li1 .ic", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 10.97);
+      tl.fromTo("#li2", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 12.09);
+      tl.fromTo("#li2 .ic", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 12.17);
+      tl.fromTo("#li3", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 13.21);
+      tl.fromTo("#li3 .ic", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 13.29);
+      tl.fromTo("#li4", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 14.09);
+      tl.fromTo("#li4 .ic", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 14.17);
+      tl.fromTo("#mg-ref", { x: 500, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 15.45);
+      tl.to("#mg-ref", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 16.4);
+      tl.fromTo("#mg-colores", { y: 80, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 16.76);
+      tl.to("#mg-colores", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 18.1);
+      tl.fromTo(".tel", { y: 160, rotation: -20, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.35, stagger: 0.07, ease: "back.out(2)" }, 16.76);
+      tl.fromTo("#mg-precio", { scale: 0.3, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 18.92);
+      tl.to("#mg-precio", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 20.6);
+      tl.fromTo("#mg-precio .ic", { rotation: -25 }, { rotation: 8, duration: 0.5, ease: "elastic.out(1.2,0.35)" }, 18.92);
+      tl.fromTo("#mg-ase", { x: -500, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 21.04);
+      tl.to("#mg-ase", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 23.1);
+      tl.fromTo("#mg-wa", { x: 500, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 23.36);
+      tl.to("#mg-wa", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 25.6);
+      tl.fromTo("#mg-vis", { y: 80, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 24.32);
+      tl.to("#mg-vis", { opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }, 25.6);
+      tl.to("#m-c1", { scale: 1.6, filter: "blur(18px)", duration: 0.18, ease: "power2.in" }, 2.32);
+      tl.fromTo("#m-c2", { scale: 1.6, filter: "blur(18px)" }, { scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 2.5);
+      tl.fromTo("#cromo", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut" }, 2.4);
+      tl.fromTo("#ba0", { x: 400, opacity: 0.9 }, { x: -300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba1", { x: -400, opacity: 0.9 }, { x: 300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba2", { x: 400, opacity: 0.9 }, { x: -300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba3", { x: -400, opacity: 0.9 }, { x: 300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba4", { x: 400, opacity: 0.9 }, { x: -300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba5", { x: -400, opacity: 0.9 }, { x: 300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba6", { x: 400, opacity: 0.9 }, { x: -300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba7", { x: -400, opacity: 0.9 }, { x: 300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba8", { x: 400, opacity: 0.9 }, { x: -300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba9", { x: -400, opacity: 0.9 }, { x: 300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba10", { x: 400, opacity: 0.9 }, { x: -300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#ba11", { x: -400, opacity: 0.9 }, { x: 300, opacity: 0, duration: 0.42, ease: "steps(5)" }, 7.3);
+      tl.fromTo("#m-c3", { x: 40, filter: "hue-rotate(90deg) saturate(2)" }, { x: 0, filter: "hue-rotate(0deg) saturate(1)", duration: 0.3, ease: "steps(4)" }, 7.5);
+      tl.to("#m-c2", { x: -40, filter: "hue-rotate(-90deg) saturate(2)", duration: 0.2, ease: "steps(3)" }, 7.3);
+      tl.fromTo("#liquido", { clipPath: "circle(0% at 50% 43%)" }, { clipPath: "circle(120% at 50% 43%)", duration: 0.32, ease: "power3.in" }, 14.28);
+      tl.to("#liquido", { clipPath: "circle(0% at 50% 100%)", duration: 0.36, ease: "power3.out" }, 14.6);
+      tl.fromTo("#m-c4", { scale: 1.25 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 14.6);
+      tl.fromTo("#barrido", { x: -1400 }, { x: 1400, duration: 0.5, ease: "power2.inOut" }, 20.55);
+      tl.to("#m-c4", { x: -380, filter: "blur(16px)", duration: 0.2, ease: "power2.in" }, 20.6);
+      tl.fromTo("#m-c5", { x: 380, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 20.8);
+      tl.fromTo("#pixeles .px", { scale: 0 }, { scale: 1.02, duration: 0.25, ease: "power2.out", stagger: { each: 0.006, from: "center", grid: [10, 6] } }, 25.4);
+      tl.to("#pixeles .px", { scale: 0, duration: 0.28, ease: "power2.in", stagger: { each: 0.006, from: "edges", grid: [10, 6] } }, 25.85);
+      tl.fromTo("#k-fondo", { scale: 1.15 }, { scale: 1.0, duration: 4.2, ease: "none" }, 25.8);
+      tl.fromTo("#k-carrito", { x: -700, rotation: -10 }, { x: 0, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, 25.95);
+      tl.fromTo("#k-nombre", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.out" }, 26.25);
+      tl.fromTo("#k-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 26.6);
+      tl.fromTo(".k-item", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, stagger: 0.18, ease: "back.out(2)" }, 26.9);
+      tl.fromTo("#k-wa", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, 27.6);
+      tl.to("#k-wa", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 28.2);
+      tl.fromTo("#k-lugar", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 27.7);
+      tl.fromTo("#k-brillo", { x: -900 }, { x: 900, duration: 0.9, ease: "power2.inOut" }, 26.7);
+      tl.fromTo("#kc0", { y: -80 }, { y: 1500, rotation: 90, duration: 3.2, ease: "none" }, 25.8);
+      tl.fromTo("#kc1", { y: -151 }, { y: 1529, rotation: 115, duration: 3.6, ease: "none" }, 25.8);
+      tl.fromTo("#kc2", { y: -222 }, { y: 1558, rotation: 140, duration: 4.0, ease: "none" }, 25.8);
+      tl.fromTo("#kc3", { y: -293 }, { y: 1587, rotation: 165, duration: 4.4, ease: "none" }, 25.8);
+      tl.fromTo("#kc4", { y: -364 }, { y: 1616, rotation: 190, duration: 3.2, ease: "none" }, 25.8);
+      tl.fromTo("#kc5", { y: -435 }, { y: 1645, rotation: 215, duration: 3.6, ease: "none" }, 25.8);
+      tl.fromTo("#kc6", { y: -506 }, { y: 1674, rotation: 240, duration: 4.0, ease: "none" }, 25.8);
+      tl.fromTo("#kc7", { y: -577 }, { y: 1703, rotation: 265, duration: 4.4, ease: "none" }, 25.8);
+      tl.fromTo("#kc8", { y: -148 }, { y: 1732, rotation: 290, duration: 3.2, ease: "none" }, 25.8);
+      tl.fromTo("#kc9", { y: -219 }, { y: 1761, rotation: 315, duration: 3.6, ease: "none" }, 25.8);
+      tl.fromTo("#kc10", { y: -290 }, { y: 1790, rotation: 340, duration: 4.0, ease: "none" }, 25.8);
+      tl.fromTo("#kc11", { y: -361 }, { y: 1819, rotation: 365, duration: 4.4, ease: "none" }, 25.8);
+      tl.fromTo("#kc12", { y: -432 }, { y: 1848, rotation: 390, duration: 3.2, ease: "none" }, 25.8);
+      tl.fromTo("#kc13", { y: -503 }, { y: 1877, rotation: 415, duration: 3.6, ease: "none" }, 25.8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

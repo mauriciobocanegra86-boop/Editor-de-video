@@ -1,21 +1,24 @@
 {
   "negocio": "Comunicacell",
   "colores": {
-    "primario": "",
-    "secundario": "",
-    "texto": "",
-    "fondo": ""
+    "primario": "#1F5BFF",
+    "secundario": "#0A1A4F",
+    "texto": "#FFFFFF",
+    "fondo": "#06102E",
+    "acento": "#FFD23F",
+    "lila": "#C8C2FF",
+    "navidad": "#E3262E"
   },
   "tipografias": {
-    "titulos": "",
-    "texto": ""
+    "titulos": "Anton",
+    "texto": "Poppins"
   },
   "logo": {
-    "archivo": "logos/",
+    "archivo": null,
     "posicion": "",
     "tamano_porcentaje": null
   },
   "musica_por_defecto": null,
-  "formato_por_defecto": null,
-  "notas": ""
+  "formato_por_defecto": "9:16 1080x1920",
+  "notas": "Provisorio: no tienen manual ni logo en archivo. Colores sacados del feed (azul eléctrico, lila) y amarillo del sol de sus piezas. Sin logo: se usa el nombre COMUNICACELL como texto con un carrito dibujado. No usar el logo de Apple."
 }
