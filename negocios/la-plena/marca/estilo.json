@@ -11,11 +11,11 @@
     "texto": ""
   },
   "logo": {
-    "archivo": "logos/",
+    "archivo": "logos/logo-blanco.png",
     "posicion": "",
     "tamano_porcentaje": null
   },
   "musica_por_defecto": null,
   "formato_por_defecto": null,
-  "notas": ""
+  "notas": "Logo blanco: corona + monograma LP + LA PLENA en letra tipo grafiti/pincel. Colores y fuentes de marca pendientes de confirmar con el usuario (Instagram no se pudo leer)."
 }
