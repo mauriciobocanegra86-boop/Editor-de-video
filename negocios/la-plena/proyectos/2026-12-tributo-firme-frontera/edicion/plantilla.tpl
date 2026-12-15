@@ -32,6 +32,11 @@
       .kw.caja span { display: inline-block; font-size: 90px; background: var(--rojo-vivo); padding: 6px 28px 12px; transform: rotate(-3deg); box-shadow: 0 10px 30px rgba(0,0,0,0.4); text-shadow: none; }
       .kw.serif { font-family: "Playfair Display"; font-style: italic; font-weight: 600; font-size: 96px; color: var(--oro); line-height: 1.05; }
       .figura { position: absolute; z-index: 35; overflow: visible; }
+      .broll { z-index: 1; transform-origin: 50% 50%; }
+      .tinte { z-index: 3; background: linear-gradient(180deg, rgba(34,12,22,0.75) 0%, rgba(34,12,22,0.35) 45%, rgba(34,12,22,0.7) 100%); }
+      .tarjeta { position: absolute; z-index: 25; left: 160px; top: 860px; width: 700px; padding: 14px 14px 60px; background: var(--crema);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.55); }
+      .tarjeta img { display: block; width: 100%; height: 470px; object-fit: cover; object-position: 50% 30%; }
 
       /* Transiciones */
       #flash { background: #fff; z-index: 50; opacity: 0; }
@@ -41,7 +46,9 @@
       #jinete { position: absolute; left: 0; top: 820px; width: 820px; }
 
       /* Cierre */
-      #cierre { z-index: 60; background: radial-gradient(ellipse at 50% 35%, var(--vino) 0%, var(--fondo) 75%); }
+      #cierre { z-index: 60; overflow: hidden; }
+      #k-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 59; }
+      #k-velo { background: radial-gradient(ellipse at 50% 35%, rgba(78,20,40,0.78) 0%, rgba(34,12,22,0.9) 75%); }
       .k-haz { position: absolute; top: -200px; width: 520px; height: 1700px; transform-origin: 50% 0%;
         background: linear-gradient(180deg, rgba(248,189,102,0.32) 0%, rgba(248,189,102,0.07) 60%, rgba(248,189,102,0) 100%);
         clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); }
@@ -75,7 +82,9 @@
       <div id="paso" class="capa clip" data-start="{{T2A}}" data-duration="1.15" data-track-index="9">
         <svg id="jinete" viewBox="{{JINETE_VB}}" fill="#FFF2D0">{{JINETE}}</svg>
       </div>
+      <video id="k-video" src="assets/broll/b3_atardecer.mp4" muted playsinline data-start="{{FIN_TOMAS}}" data-duration="{{CIERRE}}" data-media-start="12" data-track-index="11"></video>
       <div id="cierre" class="capa clip" data-start="{{FIN_TOMAS}}" data-duration="{{CIERRE}}" data-track-index="10">
+        <div id="k-velo" class="capa"></div>
         <div class="k-haz" id="k-haz1"></div><div class="k-haz" id="k-haz2"></div>
         <img id="k-logo" src="assets/logo-blanco.png" alt="La Plena" />
         <div class="kc esp" id="k-trib">Tributo a</div>

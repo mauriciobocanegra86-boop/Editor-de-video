@@ -73,6 +73,33 @@ for k, (cid, arch, off, d) in enumerate(CLIPS):
         an.append(f'tl.to("#{cid}", {{ scale: {fuerza}, duration: 0.14, ease: "expo.out" }}, {t0});')
         an.append(f'tl.to("#{cid}", {{ scale: 1, duration: 0.6, ease: "power2.inOut" }}, {round(t0 + 0.5, 3)});')
 
+
+# --- Tomas de apoyo (toma, desde, hasta [tiempos en el archivo de la toma], archivo, inicio en el apoyo) ---
+BROLL = [("c2", 1.25, 2.75, "b2_polvo", 2.0), ("c2", 3.55, 4.78, "b3_atardecer", 0.5),
+         ("c2", 5.55, 8.65, "b3_atardecer", 7.0), ("c3", 2.10, 3.30, "b1_manada", 0.4),
+         ("c4", 0.62, 1.12, "b2_polvo", 8.0)]
+for k, (cid, d0, d1, arch, ms) in enumerate(BROLL):
+    t0, t1 = A(cid, d0), A(cid, d1)
+    bid = f"br{k}"
+    el.append(f'<video id="{bid}" class="toma broll clip" src="assets/broll/{arch}.mp4" muted playsinline data-start="{t0}" '
+              f'data-duration="{round(t1 - t0, 3)}" data-media-start="{ms}" data-track-index="1"></video>')
+    an.append(f'tl.fromTo("#{bid}", {{ scale: 1.2 }}, {{ scale: 1.04, duration: {round(t1 - t0, 3)}, ease: "power2.out" }}, {t0});')
+    sfx("whoosh", t0 - 0.12, 0.3)
+    if arch == "b3_atardecer":  # atardecer muy claro: se oscurece para leer los textos
+        el.append(f'<div id="tinte{k}" class="tinte capa clip" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="3"></div>')
+        an.append(f'tl.fromTo("#tinte{k}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, ease: "power2.out" }}, {t0});')
+
+# Fotos de los grupos como tarjetas (golpean al nombrarlos)
+for k, (cid, d0, d1, img, rot) in enumerate([("c2", 5.68, 7.0, "card_firme", -4), ("c2", 6.96, 8.65, "card_frontera", 3)]):
+    t0, t1 = A(cid, d0), A(cid, d1)
+    el.append(f'<div id="card{k}" class="tarjeta clip" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="4">'
+              f'<img src="assets/broll/{img}.jpg" alt="" /></div>')
+    an.append(f'tl.fromTo("#card{k}", {{ scale: 1.7, rotation: {rot * 3}, opacity: 0 }}, {{ scale: 1, rotation: {rot}, opacity: 1, duration: 0.35, ease: "expo.out" }}, {t0});')
+    an.append(f'tl.to("#card{k}", {{ scale: 1.05, duration: {round(t1 - t0 - 0.4, 3)}, ease: "none" }}, {round(t0 + 0.35, 3)});')
+    if k == 0:
+        an.append(f'tl.to("#card0", {{ x: -1100, rotation: -25, duration: 0.3, ease: "power3.in" }}, {round(t1 - 0.3, 3)});')
+        sfx("whoosh", round(t1 - 0.35, 3), 0.4)
+
 # Palabras clave
 ENTRA = {
     "peq": '{ opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }',
@@ -139,6 +166,8 @@ T4 = FIN_TOMAS
 sfx("riser", T4 - 1.3)
 sfx("golpe", T4 + 0.05)
 an.append(f'tl.fromTo("#cierre", {{ clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(80% at 50% 45%)", duration: 0.55, ease: "expo.inOut" }}, {T4});')
+an.append(f'tl.fromTo("#k-video", {{ clipPath: "circle(0% at 50% 45%)" }}, {{ clipPath: "circle(80% at 50% 45%)", duration: 0.55, ease: "expo.inOut" }}, {T4});')
+an.append(f'tl.fromTo("#k-video", {{ scale: 1.12 }}, {{ scale: 1.0, duration: {CIERRE}, ease: "power1.out" }}, {T4});')
 
 # Cierre
 def c(t): return round(T4 + t, 3)
