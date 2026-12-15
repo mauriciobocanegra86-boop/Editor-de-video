@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440">
+  <defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="440">
+    <path d="M95 400 C70 300 60 220 80 160 C100 95 145 58 200 58 C255 58 300 95 320 160 C340 220 330 300 305 400" fill="none" stroke="#fff" stroke-width="54"/>
+    <rect x="62" y="392" width="62" height="22" rx="4" fill="#fff"/><rect x="276" y="392" width="62" height="22" rx="4" fill="#fff"/>
+    <path d="M95 400 C70 300 60 220 80 160 C100 95 145 58 200 58 C255 58 300 95 320 160 C340 220 330 300 305 400" fill="none" stroke="#000" stroke-width="5" stroke-dasharray="2000" />
+    <rect x="65.7" y="266.2" width="12" height="22" rx="4" fill="#000"/><rect x="67.0" y="177.4" width="12" height="22" rx="4" fill="#000"/><rect x="103.5" y="91.4" width="12" height="22" rx="4" fill="#000"/><rect x="162.3" y="51.4" width="12" height="22" rx="4" fill="#000"/><rect x="225.7" y="51.4" width="12" height="22" rx="4" fill="#000"/><rect x="284.5" y="91.4" width="12" height="22" rx="4" fill="#000"/><rect x="321.0" y="177.3" width="12" height="22" rx="4" fill="#000"/><rect x="322.3" y="266.2" width="12" height="22" rx="4" fill="#000"/>
+  </mask></defs>
+  <rect width="400" height="440" fill="#FFF2D0" mask="url(#m)"/>
+</svg>
