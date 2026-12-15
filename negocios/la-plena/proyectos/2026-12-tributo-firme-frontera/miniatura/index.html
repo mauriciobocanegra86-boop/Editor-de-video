@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Plena · Miniatura Tributo Firme y Frontera</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Playfair+Display:ital,wght@1,700&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url(assets/BarlowCondensed-ExtraBold.ttf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #220C16; }
+  .lienzo { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+  .fondo { position: absolute; inset: -40px; background: url(assets/f2.jpg) center 40%/cover;
+           filter: blur(3px) saturate(.75) brightness(.6); }
+  .tinte { position: absolute; inset: 0;
+           background:
+             radial-gradient(ellipse 70% 45% at 50% 52%, rgba(146,10,6,.45), transparent 70%),
+             linear-gradient(180deg, rgba(34,12,22,.92) 0%, rgba(78,20,40,.55) 38%, rgba(34,12,22,.35) 60%, rgba(34,12,22,.96) 100%); }
+  .reflector { position: absolute; top: -120px; width: 260px; height: 1500px; transform-origin: top center;
+               background: linear-gradient(180deg, rgba(248,189,102,.22), rgba(248,189,102,0) 80%);
+               filter: blur(18px); mix-blend-mode: screen; }
+  .r1 { left: 40px;  transform: rotate(-22deg); }
+  .r2 { right: 40px; transform: rotate(22deg); }
+
+  .presentadora { position: absolute; left: 50%; bottom: -70px; width: 940px; transform: translateX(-47%);
+                  filter: drop-shadow(0 0 40px rgba(146,10,6,.7)) drop-shadow(0 20px 30px rgba(0,0,0,.6)); }
+
+  .logo { position: absolute; top: 250px; left: 50%; transform: translateX(-50%); height: 110px; }
+
+  .titulo { position: absolute; top: 375px; left: 0; right: 0; text-align: center; }
+  .concierto { font: italic 700 54px/1 "Playfair Display", serif; color: #F8BD66;
+               text-shadow: 0 4px 14px rgba(0,0,0,.8); }
+  .tributo { font: 800 230px/.86 "Barlow Condensed", sans-serif; color: #FFF2D0; letter-spacing: 4px;
+             text-shadow: 0 8px 0 #920A06, 0 14px 30px rgba(0,0,0,.8); margin-top: 6px; }
+
+  .grupos { position: absolute; left: 0; right: 0; top: 1215px; display: flex; justify-content: space-between; padding: 0 34px; }
+  .tarjeta { width: 250px; background: #FFF2D0; padding: 10px 10px 0; box-shadow: 0 16px 34px rgba(0,0,0,.7); }
+  .tarjeta img { display: block; width: 230px; height: 200px; object-fit: cover; object-position: center 30%; }
+  .tarjeta span { display: block; font: 800 31px/1 "Barlow Condensed", sans-serif; color: #920A06;
+                  text-align: center; padding: 8px 0 10px; letter-spacing: 1px; }
+  .t1 { transform: rotate(-7deg); }
+  .t2 { transform: rotate(6deg); }
+
+  .fecha { position: absolute; left: 50%; top: 1500px; transform: translateX(-50%) rotate(-2deg);
+           background: #920A06; border: 5px solid #F8BD66; padding: 14px 44px 10px; white-space: nowrap;
+           font: 800 92px/1 "Barlow Condensed", sans-serif; color: #FFF2D0; letter-spacing: 2px;
+           box-shadow: 0 14px 30px rgba(0,0,0,.7); }
+  .fecha b { color: #F8BD66; }
+  .lugar { position: absolute; left: 0; right: 0; top: 1638px; text-align: center;
+           font: 800 34px/1 Montserrat, sans-serif; color: #FFF2D0; letter-spacing: 6px;
+           text-shadow: 0 3px 10px rgba(0,0,0,.9); }
+
+  .sombrero { position: absolute; width: 150px; top: 1230px; left: 40px; transform: rotate(-16deg); opacity: .0; }
+  .herradura { position: absolute; width: 90px; top: 1520px; right: 60px; transform: rotate(14deg); }
+</style>
+</head>
+<body>
+<div class="lienzo">
+  <div class="fondo"></div>
+  <div class="tinte"></div>
+  <div class="reflector r1"></div>
+  <div class="reflector r2"></div>
+
+  <img class="presentadora" src="assets/presentadora.png" alt="">
+
+  <img class="logo" src="assets/logo-blanco.png" alt="La Plena">
+  <div class="titulo">
+    <div class="concierto">Concierto benéfico</div>
+    <div class="tributo">TRIBUTO</div>
+  </div>
+
+  <div class="grupos">
+    <div class="tarjeta t1"><img src="assets/card_firme.jpg" alt=""><span>GRUPO FIRME</span></div>
+    <div class="tarjeta t2"><img src="assets/card_frontera.jpg" alt=""><span>GRUPO FRONTERA</span></div>
+  </div>
+
+  <div class="fecha">SÁB <b>19</b> DIC</div>
+  <div class="lugar">LA PLENA · FONTIBÓN</div>
+  <img class="herradura" src="assets/herradura-dorada.svg" alt="">
+</div>
+</body>
+</html>
