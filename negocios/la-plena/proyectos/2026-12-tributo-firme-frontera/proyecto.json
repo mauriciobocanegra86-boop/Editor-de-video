@@ -1,0 +1,8 @@
+{
+  "nombre": "Tributo a Grupo Firme y Grupo Frontera · sábado 19 de diciembre",
+  "fecha": "2026-12",
+  "formato": "9:16 vertical, 1080x1920, 30 fps",
+  "duracion_segundos": 30,
+  "herramientas": ["hyperframes", "ffmpeg", "parakeet"],
+  "notas": "Palabras clave grandes al hablar, con sonido o figura (jinete, sombrero, herradura). Estilo del feed del evento. Ver marca/estilo-de-edicion.md."
+}
