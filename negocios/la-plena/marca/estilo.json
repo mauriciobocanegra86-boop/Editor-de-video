@@ -1,21 +1,25 @@
 {
   "negocio": "La Plena (discoteca)",
   "colores": {
-    "primario": "",
-    "secundario": "",
-    "texto": "",
-    "fondo": ""
+    "primario": "#920A06",
+    "secundario": "#4E1428",
+    "texto": "#FFF2D0",
+    "fondo": "#220C16",
+    "acento": "#F8BD66",
+    "acento_suave": "#D1A881"
   },
   "tipografias": {
-    "titulos": "",
-    "texto": ""
+    "titulos": "Barlow Condensed (800, mayúsculas)",
+    "texto": "Montserrat (600-700, espaciada)",
+    "elegante": "Playfair Display (cursiva para frases tipo canción)",
+    "nota": "Alternativas gratis aproximadas a las de sus piezas; confirmar si tienen las originales."
   },
   "logo": {
     "archivo": "logos/logo-blanco.png",
-    "posicion": "",
+    "posicion": "arriba, centrado o en esquina; blanco, o dorado/crema sobre fondos oscuros",
     "tamano_porcentaje": null
   },
   "musica_por_defecto": null,
   "formato_por_defecto": null,
-  "notas": "Logo blanco: corona + monograma LP + LA PLENA en letra tipo grafiti/pincel. Colores y fuentes de marca pendientes de confirmar con el usuario (Instagram no se pudo leer)."
+  "notas": "Logo blanco: corona + monograma LP + LA PLENA tipo grafiti. Estética de los eventos: vino/rojo oscuro, crema y dorado cálido, texturas de papel, vinilos, telones, luces de escenario; frases de canción en serif cursiva. Detalle en marca/manual.md."
 }
