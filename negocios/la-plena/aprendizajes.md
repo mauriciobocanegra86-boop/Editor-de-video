@@ -14,3 +14,9 @@ Solo vale para este negocio.
   Aprendizaje: usarlo como base: palabras clave grandes que golpean con temblor y sonido, reflectores,
   jinete al galope como transición con cortina roja, herradura dorada que cae, sombrero que vuela,
   colores vino/rojo/crema/dorado, Barlow Condensed + Montserrat + Playfair cursiva.
+
+## 2026-12-15 · Tributo Grupo Firme y Grupo Frontera, v2 aprobada
+- Aprobado sin cambios: `exportados/la-plena-tributo-v2.mp4` (edición en `edicion/generar.py`).
+  Aprendizaje: para La Plena funciona esta receta: palabras clave por banda (arriba/abajo según la cara),
+  cortes rápidos a tomas de apoyo mientras la voz sigue, fotos de los artistas como tarjetas que golpean
+  al nombrarlos, una transición distinta por corte y cierre con datos sobre una toma de apoyo oscurecida.
