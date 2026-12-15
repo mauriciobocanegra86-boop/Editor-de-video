@@ -20,3 +20,9 @@ Solo vale para este negocio.
   Aprendizaje: para La Plena funciona esta receta: palabras clave por banda (arriba/abajo según la cara),
   cortes rápidos a tomas de apoyo mientras la voz sigue, fotos de los artistas como tarjetas que golpean
   al nombrarlos, una transición distinta por corte y cierre con datos sobre una toma de apoyo oscurecida.
+
+## 2026-12-15 · Tributo Grupo Firme y Grupo Frontera, miniatura
+- Corrección: el usuario eligió otra foto para la miniatura (la presentadora con el brazo arriba, foto fija que él mandó)
+  en lugar del cuadro sacado del video, y pidió la miniatura en 1080x1920.
+  Aprendizaje: para miniaturas, preguntar o pedir primero qué foto quiere usar; si no la da, ofrecer 2-3 opciones.
+  Formato de miniatura: 1080x1920, con lo importante dentro del recorte 3:4 de la cuadrícula (y 240 a 1680).
