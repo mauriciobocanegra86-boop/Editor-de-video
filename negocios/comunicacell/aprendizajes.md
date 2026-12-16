@@ -25,3 +25,10 @@ Solo vale para este negocio.
   el nombre + gancho grande (blanco y amarillo), sello amarillo de beneficio, píldora blanca con WhatsApp abajo,
   todo dentro del recorte 3:4. Copy: gancho con la duda del cliente, identificación, beneficios con ✅, CTA único a WhatsApp,
   pedido de etiquetar/comentar, comentario fijado, historias y horarios.
+
+## 2026-12-16 · Video 2 Preguntas con Johanna
+- Corrección: la entrevistada se escribe **Johanna** y es **CEO** (Parakeet la escribió Joana/Yoana/Yohanna).
+  Aprendizaje: en las etiquetas de nombre poner "JOHANNA · CEO · Comunicacell"; preguntar nombre y cargo de cada persona nueva.
+- Formato de entrevista (dos personas en plano): zoom tipo multicámara a quien habla (presentadora = derecha, Johanna = izquierda),
+  plano abierto en los momentos compartidos, tarjetas "PREGUNTA #n" con sonido de quiz, chistes cortos en motion graphics
+  (boing / caja registradora) y tomas de apoyo de vitrina y letrero como cortes rápidos con swish suave.

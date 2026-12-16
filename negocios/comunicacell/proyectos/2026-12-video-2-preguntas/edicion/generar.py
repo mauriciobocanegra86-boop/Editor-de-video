@@ -13,7 +13,7 @@ COL = MARCA["colores"]
 AZUL, NAVY, FONDO, AMARILLO, LILA, ROJO = (COL[k] for k in ("primario", "secundario", "fondo", "acento", "lila", "navidad"))
 W, H = 1080, 1920
 FACE_X, FACE_Y = 540, 820
-NOMBRE = "Johana"   # confirmar ortografía con el usuario
+NOMBRE = "Johanna"   # confirmado por el usuario: Johanna, CEO
 
 # ---------------- Tomas ----------------
 CLIPS = [("c1", "1_hook", 0.0, 7.5), ("c2", "2_preguntas", 0.0, 22.5), ("c3", "3_cta", 0.0, 30.0)]
@@ -194,6 +194,16 @@ for cid, rel, f in PUNCH:
     an.append(f'tl.to("#m-{cid}", {{ scale: {f}, duration: 0.12, ease: "expo.out" }}, {t0});')
     an.append(f'tl.to("#m-{cid}", {{ scale: 1, duration: 0.45, ease: "power2.inOut" }}, {round(t0 + 0.3, 3)});')
 
+# Tomas de apoyo (clip, desde, hasta [tiempo en el archivo], toma, inicio en la toma)
+BROLL = [("c1", 4.05, 5.35, "b1", 0.5), ("c2", 0.4, 1.55, "b2", 0.3), ("c2", 9.0, 10.5, "b3", 1.0),
+         ("c3", 6.7, 8.3, "b2", 3.5), ("c3", 17.7, 19.4, "b3", 3.0), ("c3", 22.2, 23.6, "b1", 3.5), ("c3", 25.7, 27.2, "b2", 5.5)]
+for k, (cid, d0, d1, arch, ms) in enumerate(BROLL):
+    t0, t1 = A(cid, d0), A(cid, d1)
+    el.append(f'<video id="br{k}" class="toma broll clip" src="assets/trabajo/{arch}.mp4" muted playsinline data-start="{t0}" '
+              f'data-duration="{round(t1 - t0, 3)}" data-media-start="{ms}" data-track-index="2"></video>')
+    an.append(f'tl.fromTo("#br{k}", {{ scale: 1.18 }}, {{ scale: 1.03, duration: {round(t1 - t0, 3)}, ease: "power2.out" }}, {t0});')
+    sfx("swish", t0 - 0.1, 0.25)
+
 # Subtítulos karaoke
 gi = 0
 for cid, *_ in CLIPS:
@@ -278,7 +288,7 @@ mg("mg-hist", A("c1", 4.5), A("c1", 7.5), '<div class="pildora azul"><span>TE CO
 
 # ---- c2 · preguntas 1 y 2
 mg("mg-resp", A("c2", 1.6), A("c2", 4.7), f'<div class="pildora">{ic(ESCUDO, 58)}<span>RESPALDO <i>+</i> CONFIANZA</span></div>', 360, entra="izq")
-mg("mg-nombre", A("c2", 5.84), A("c2", 8.3), f'<div class="nombre"><b>{NOMBRE.upper()}</b><span>Comunicacell · Apple House</span></div>', 1180, entra="izq", sonido="whoosh", izq=70, ancho=520)
+mg("mg-nombre", A("c2", 5.84), A("c2", 8.3), f'<div class="nombre"><b>{NOMBRE.upper()}</b><span>CEO · Comunicacell</span></div>', 1180, entra="izq", sonido="whoosh", izq=70, ancho=520)
 pregunta("q1", A("c2", 6.4), A("c2", 8.6), 1, "¿Cuánto llevan en el mercado?")
 t0 = A("c2", 8.96)
 mg("mg-18", t0, A("c2", 10.6), '<div class="anos"><div class="num">+<span id="cnt">18</span></div><div class="lbl">AÑOS EN EL<br/>MERCADO</div>'
@@ -404,6 +414,7 @@ CSS = f'''
       .marco {{ position: absolute; inset: 0; overflow: hidden; transform-origin: {FACE_X}px {FACE_Y}px; }}
       .seg {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }}
       .toma {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
+      .broll {{ z-index: 1; transform-origin: 50% 50%; }}
       #velo {{ z-index: 10; background: linear-gradient(180deg, rgba(6,16,46,0.55) 0%, rgba(6,16,46,0) 22%, rgba(6,16,46,0) 50%, rgba(6,16,46,0.6) 76%, rgba(6,16,46,0.75) 100%); }}
       .sub {{ position: absolute; left: 100px; right: 190px; top: 1010px; z-index: 25; text-align: center; line-height: 1.12;
         font-weight: 800; font-size: 62px; text-shadow: 0 4px 0 rgba(6,16,46,0.9), 0 6px 22px rgba(0,0,0,0.6); }}
