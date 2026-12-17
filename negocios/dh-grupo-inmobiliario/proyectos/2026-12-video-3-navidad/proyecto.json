@@ -1,7 +1,7 @@
 {
   "nombre": "Video 3 · Navidad (agradecimiento a clientes)",
   "fecha": "2026-12-17",
-  "estado": "v1 entregada; versión por guion (escenas) v1 entregada",
+  "estado": "v1 gustó; v2 (v1 + Papá Noel y muñeco de nieve) entregada",
   "formato": "9:16 vertical 1080x1920, 30 fps, sin outro, sin logo",
   "duracion_segundos": 33.1,
   "musica": "Jingle Bells (dominio público), arreglo propio generado por código en edicion/musica.py; se baja sola cuando ella habla",
@@ -18,5 +18,11 @@
     "escenas": "1 presentadora · 2 y 3 tomas reales de apartamentos DH (del primer video) con gráficos 3D navideños · 4 presentadora + ¡Feliz Navidad! + logo DH",
     "duracion_segundos": 33.1,
     "notas": "Sin IA. Tomas en trabajo/broll (copiadas del primer video, cámara lenta 1.25x). Generar con 'python3 -I generar.py' dentro de edicion-guion."
+  },
+  "version_2": {
+    "carpeta": "edicion-v2/",
+    "exportado": "exportados/dh-navidad-v2.mp4",
+    "cambio": "Pedido del usuario: mantener la v1 y añadir animaciones de apoyo de Papá Noel y muñeco de nieve, fluidas y profesionales, donde refuercen el mensaje.",
+    "notas": "Personajes en edicion-v2/personajes.py (SVG propio + GSAP), se agregan desde generar.py. Sin IA."
   }
 }

@@ -64,3 +64,19 @@ Solo vale para este negocio.
 - Escenas 2 y 3: tomas reales de apartamentos DH del primer video (mismo negocio), en cámara lenta 1.25x, con un tono cálido y zoom lento (Ken Burns). Los gráficos 3D navideños y los subtítulos van encima.
 - Detrás de la bola de nieve no poner el baño, porque no luce; mejor la sala o el comedor desenfocados.
 - La salida al presentador es un iris que se cierra. El logo va al final solo porque el guion lo pide (logo blanco que gira al entrar, debajo de ¡Feliz Navidad!).
+
+### Video 3 · corrección: se queda la v1 y se suman personajes (2026-12-17)
+- De las dos versiones, al usuario le gustó la **primera** (la presentadora frente al árbol). La versión por guion con tomas de apartamentos no siguió.
+- Pidió **animaciones de apoyo de Papá Noel y muñeco de nieve**, fluidas, "tipo 4D", profesionales y cinematográficas, en los momentos donde aclaren el mensaje.
+- Cómo se hizo (v2, edicion-v2/personajes.py, sin IA):
+  - Personajes vectoriales propios con degradados para dar volumen.
+  - Asoman desde un montículo de nieve en las esquinas de abajo, por debajo de los subtítulos (top 1400). Papá Noel va a la derecha y el muñeco a la izquierda.
+  - Entran con desenfoque de movimiento y un leve rebote. Luego respiran, se balancean en 3D, parpadean y la nieve cae por delante.
+  - Cada personaje hace un gesto ligado a la frase:
+    - "algo importante… ¡Gracias!": Papá Noel saluda y guiña.
+    - "acompañarte… invertir": el muñeco saluda y señala la casa.
+    - "trabajamos… compromiso, dedicación, responsabilidad": Papá Noel marca chulos en una lista al ritmo de las esferas.
+    - "a nuestro alcance… de la mejor manera": el muñeco se estira hacia la estrella y celebra.
+    - "tu confianza… contigo": Papá Noel ofrece un corazón que late y lo acerca.
+    - "¡Feliz Navidad!": los dos se despiden.
+- Ojo técnico: un elemento SVG que escala desde 0 con GSAP se descoloca. Los objetos que escalan (como el corazón) van como capa HTML encima del SVG.
