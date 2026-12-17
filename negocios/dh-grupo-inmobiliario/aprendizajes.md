@@ -27,3 +27,10 @@ Solo vale para este negocio.
   Aprendizaje: logo blanco en la esquina superior derecha, cerca del borde y más chico.
 - Corrección: respetar la zona del rostro de la presentadora.
   Aprendizaje: ningún texto ni logo cerca de su cara; verificar en cada toma dónde está la cara y ubicar los textos lejos de ella.
+
+## Video 2 · arrendar en conjunto cerrado (2026-12-17)
+- Pedido: mismo estilo dinámico que se usa en los videos con palabras clave, subtítulos, escenas de motion graphics y una transición distinta en cada corte.
+- El usuario pidió **sin música** en este video (la pone él) y **sin outro**: los datos van al final sobre la presentadora. No asumir que siempre es así; preguntar en cada video.
+- Receta usada (por confirmar con la aprobación): cara arriba (FACE_Y 660), tarjetas blancas con borde rojo debajo del mentón (y≈1020), subtítulos en y≈1290; palabra clave en Lato Black blanca sobre caja roja con subrayado blanco.
+- Escenas a pantalla completa en vez de B-roll: fondo blanco con rejilla gris o fondo rojo degradado; en fondo blanco el logo pasa a gris (brightness 0.35).
+- Sonidos propios de DH sintetizados gratis con ffmpeg en marca/sonidos/ (whoosh, whoosh-texto, swish, pop, click, impacto, riser, llaves).

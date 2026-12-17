@@ -1,0 +1,9 @@
+{
+  "nombre": "Video 2 · Arrendar apartamento en conjunto cerrado",
+  "fecha": "2026-12-17",
+  "formato": "9:16 vertical 1080x1920, 30 fps, sin outro",
+  "duracion_segundos": 19.6,
+  "musica": "Sin música: la pone el usuario",
+  "herramientas": ["HyperFrames", "Parakeet (transcripción local)", "ffmpeg (audio y sonidos)"],
+  "notas": "Edición en edicion/: se edita generar.py y se genera index.html con 'python3 -I generar.py'. Exportado: exportados/dh-video-2-v1.mp4. Pendiente confirmar la frase 'nosotros nos encargamos del resto' (Parakeet oyó 'nosotros ya llevamos con el resto')."
+}
