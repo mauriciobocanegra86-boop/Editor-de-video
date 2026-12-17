@@ -45,7 +45,7 @@ def A(cid, rel):
 ESCALA = {
     "c1": [(0.0, 1.15), (3.85, 1.38)],                                  # acercamiento lento en el gancho
     "c2": [(0.0, 1.2), (3.8, 1.3), (4.0, 1.12), (7.15, 1.32)],          # salta a plano abierto bajo la escena del contrato
-    "c3": [(0.0, 1.3), (2.85, 1.3), (3.05, 1.1), (8.61, 1.24)],         # se abre para los datos finales
+    "c3": [(0.0, 1.3), (2.85, 1.3), (3.05, 1.0), (8.61, 1.06)],         # plano abierto: el número va arriba, donde ella señala
 }
 
 
@@ -278,8 +278,9 @@ an.append(f'tl.to("#sync", {{ rotation: 360, duration: 1.6, ease: "power2.inOut"
 NUM = ["315", "415", "1693"]
 num_html = " ".join(f'<span class="dg" id="dg{i}">{n}</span>' for i, n in enumerate(NUM))
 T_TARJ = A("c3", 3.0)
+TOP_TEL = 200  # arriba, donde ella señala con el dedo
 tarjeta("mg-tel", T_TARJ, TOTAL, f'<div class="tarj grande"><span class="ic icono"><span id="fono">{FONO}</span><span id="llaves">{LLAVES}</span></span>'
-        f'<span class="tx"><small>escríbenos</small><b>{num_html}</b></span></div>')
+        f'<span class="tx"><small>escríbenos</small><b>{num_html}</b></span></div>', top=TOP_TEL)
 dibuja("#fono", T_TARJ + 0.1, 0.6)
 for i, rel in enumerate((3.76, 4.6, 5.45)):
     texto_entra(f"#dg{i}", A("c3", rel), 0.4)

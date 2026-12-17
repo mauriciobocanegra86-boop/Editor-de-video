@@ -1,10 +1,10 @@
 {
   "nombre": "Video 2 · Arrendar apartamento en conjunto cerrado",
-  "estado": "Aprobado (v3)",
+  "estado": "Aprobado (v3); ajuste v4 del número",
   "fecha": "2026-12-17",
   "formato": "9:16 vertical 1080x1920, 30 fps, sin outro",
   "duracion_segundos": 19.6,
   "musica": "Sin música: la pone el usuario",
   "herramientas": ["HyperFrames", "Parakeet (transcripción local)", "ffmpeg (audio y sonidos)"],
-  "notas": "Edición en edicion/: se edita generar.py y se genera index.html con 'python3 -I generar.py'. v3: sin logo, sin efectos de sonido, gráficos de línea sobre la toma desenfocada. Exportado: exportados/dh-video-2-v3.mp4."
+  "notas": "Edición en edicion/: se edita generar.py y se genera index.html con 'python3 -I generar.py'. v4: número arriba donde ella señala; sin logo, sin efectos de sonido, gráficos de línea sobre la toma desenfocada. Exportado: exportados/dh-video-2-v4.mp4."
 }
