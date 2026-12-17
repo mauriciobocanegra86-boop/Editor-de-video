@@ -301,9 +301,7 @@ t = INI["c3"]
 an.append(f'tl.to("#m-c2", {{ x: -600, filter: "blur(16px) brightness(0.8)", duration: 0.22, ease: "power3.in" }}, {round(t - 0.22, 3)});')
 an.append(f'tl.fromTo("#m-c3", {{ x: 600, filter: "blur(16px) brightness(0.8)" }}, {{ x: 0, {FOCO_ON}, duration: 0.4, ease: "power3.out", immediateRender: false }}, {t});')
 
-# ---------------- Logo (blanco, arriba a la derecha, pequeño) ----------------
-el.append(f'<img id="logo" class="clip" src="assets/logo-blanco.png" data-start="0" data-duration="{TOTAL}" data-track-index="80"/>')
-an.append(f'tl.fromTo("#logo", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.6, ease: "power2.out" }}, 0.3);')
+# Sin logo: el usuario pidió quitarlo (2026-12-17).
 
 CSS = f'''
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
@@ -314,7 +312,6 @@ CSS = f'''
       .seg {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }}
       .toma {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
       #velo {{ z-index: 10; background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.4) 80%, rgba(0,0,0,0.5) 100%); }}
-      #logo {{ position: absolute; top: 70px; right: 46px; width: 160px; z-index: 80; opacity: 0.95; }}
 
       /* Subtítulos */
       .sub {{ position: absolute; left: 90px; right: 190px; top: {SUB_TOP}px; z-index: 50; text-align: center; line-height: 1.15;
