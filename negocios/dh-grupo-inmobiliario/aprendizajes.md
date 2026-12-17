@@ -45,3 +45,4 @@ Solo vale para este negocio.
   - Tarjetas de vidrio oscuro translúcido (rgba(18,18,18,0.42), backdrop-filter blur, borde blanco sutil) con un punto rojo como acento, en lugar de tarjetas blancas con borde rojo grueso.
   - Transiciones limpias: zoom de empuje con desenfoque y paneo rápido. Sin destellos de color, persianas ni píxeles.
 - **Sin logo en este video (v3).** El usuario pidió quitar el logo de arriba. En los próximos videos de DH, preguntar si va logo antes de ponerlo; no darlo por hecho.
+- **Video 2 aprobado en la v3 (2026-12-17).** Esta receta queda como base para los próximos videos de DH: gráficos de línea sobre la toma desenfocada, tarjetas de vidrio, transiciones limpias, palabras clave en caja roja, sin sonidos, sin logo y sin outro. La música la pone el usuario.
