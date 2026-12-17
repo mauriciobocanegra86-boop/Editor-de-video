@@ -49,3 +49,11 @@ Solo vale para este negocio.
 - Miniatura del video 2: el usuario envió su propia foto (ella con las llaves en la mano). Se hizo en 1080x1920 sin logo, con la foto ampliada 1.15 para que ella se vea más grande. Abajo va "Arrienda tu **apartamento**" (Outfit) + caja roja inclinada "sin complicaciones" (Lato 900) + línea de datos con raya roja. Todo dentro del recorte 3:4 (y 240–1680). Copy en el copy.md del proyecto.
 - **Corrección v4: los datos van donde ella señala.** En la v3 el número estaba abajo mientras ella señalaba hacia arriba. Ahora la tarjeta del WhatsApp va arriba (top 200) y se queda hasta el final, y el plano se abrió (escala ~1.0) para que no toque la cara. Antes de ubicar datos o gráficos, mirar hacia dónde señala o mira la presentadora y ponerlos ahí.
 - **Video 2 aprobado en la v4 (2026-12-17), con miniatura y copy aprobados.** La receta de la v4 y la de la miniatura quedan como base para DH.
+
+## Video 3 · Navidad, agradecimiento (2026-12-17)
+- Pedido: 9:16 sin outro, **sin logo**, estilo navideño con motion graphics tipo 3D, nieve, música navideña de fondo, cortes limpios, zooms, transiciones creativas, palabras clave y subtítulos. Sin efectos de sonido (por la corrección del video 2).
+- **Música sin IA y gratis:** "Jingle Bells" (dominio público) arreglada por código en edicion/musica.py (celesta, cascabeles, acordes, bajo). Se baja sola bajo la voz con ffmpeg `sidechaincompress` (threshold 0.04, ratio 4) y queda unos 11 dB por debajo de la voz (música −28 dB, voz −17 dB de promedio).
+- Piezas 3D hechas con CSS (perspective y preserve-3d): título extruido con text-shadow en capas de rojo oscuro, caja de regalo en cubo que se abre y deja salir "DH", casa nevada como fachada SVG en capas, bola de nieve con la casa adentro (sobre la toma desenfocada), esferas colgantes con los valores y estrella que gira.
+- Nieve en tres profundidades durante todo el video. La palabra clave lleva una "capa de nieve" blanca encima de la caja roja.
+- Transiciones: ráfaga de nieve, cinta de regalo diagonal y luces bokeh.
+- Los gráficos van arriba, sobre la cabeza (y≈210–460, con el árbol detrás); los subtítulos van abajo, en y 1290.

@@ -1,0 +1,10 @@
+{
+  "nombre": "Video 3 · Navidad (agradecimiento a clientes)",
+  "fecha": "2026-12-17",
+  "estado": "v1 entregada",
+  "formato": "9:16 vertical 1080x1920, 30 fps, sin outro, sin logo",
+  "duracion_segundos": 33.1,
+  "musica": "Jingle Bells (dominio público), arreglo propio generado por código en edicion/musica.py; se baja sola cuando ella habla",
+  "herramientas": ["HyperFrames", "Parakeet (transcripción local)", "ffmpeg", "Python (música)"],
+  "notas": "Edición en edicion/: 'python3 -I musica.py 33.1 ../trabajo/audio/musica.wav', luego ducking con ffmpeg (ver aprendizajes) y 'python3 -I generar.py'. Exportado: exportados/dh-navidad-v1.mp4."
+}
