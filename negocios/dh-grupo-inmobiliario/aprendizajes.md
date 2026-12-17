@@ -57,3 +57,10 @@ Solo vale para este negocio.
 - Nieve en tres profundidades durante todo el video. La palabra clave lleva una "capa de nieve" blanca encima de la caja roja.
 - Transiciones: ráfaga de nieve, cinta de regalo diagonal y luces bokeh.
 - Los gráficos van arriba, sobre la cabeza (y≈210–460, con el árbol detrás); los subtítulos van abajo, en y 1290.
+
+### Video 3 · versión por guion con escenas (2026-12-17)
+- El usuario mandó un guion por escenas (persona a cámara → imágenes de proyectos y equipo → equipo trabajando y atención → persona + logo DH). Mismo audio del video 3.
+- Primero quiso imágenes con IA, pero el inicio de sesión de HeyGen no funciona desde la nube (espera una respuesta en 127.0.0.1) y el usuario no quiso dar la clave. Eligió **seguir sin IA**: no volver a pedir la clave de HeyGen.
+- Escenas 2 y 3: tomas reales de apartamentos DH del primer video (mismo negocio), en cámara lenta 1.25x, con un tono cálido y zoom lento (Ken Burns). Los gráficos 3D navideños y los subtítulos van encima.
+- Detrás de la bola de nieve no poner el baño, porque no luce; mejor la sala o el comedor desenfocados.
+- La salida al presentador es un iris que se cierra. El logo va al final solo porque el guion lo pide (logo blanco que gira al entrar, debajo de ¡Feliz Navidad!).

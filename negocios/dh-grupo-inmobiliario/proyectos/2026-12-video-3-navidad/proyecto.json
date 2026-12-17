@@ -1,10 +1,22 @@
 {
   "nombre": "Video 3 · Navidad (agradecimiento a clientes)",
   "fecha": "2026-12-17",
-  "estado": "v1 entregada",
+  "estado": "v1 entregada; versión por guion (escenas) v1 entregada",
   "formato": "9:16 vertical 1080x1920, 30 fps, sin outro, sin logo",
   "duracion_segundos": 33.1,
   "musica": "Jingle Bells (dominio público), arreglo propio generado por código en edicion/musica.py; se baja sola cuando ella habla",
-  "herramientas": ["HyperFrames", "Parakeet (transcripción local)", "ffmpeg", "Python (música)"],
-  "notas": "Edición en edicion/: 'python3 -I musica.py 33.1 ../trabajo/audio/musica.wav', luego ducking con ffmpeg (ver aprendizajes) y 'python3 -I generar.py'. Exportado: exportados/dh-navidad-v1.mp4."
+  "herramientas": [
+    "HyperFrames",
+    "Parakeet (transcripción local)",
+    "ffmpeg",
+    "Python (música)"
+  ],
+  "notas": "Edición en edicion/: 'python3 -I musica.py 33.1 ../trabajo/audio/musica.wav', luego ducking con ffmpeg (ver aprendizajes) y 'python3 -I generar.py'. Exportado: exportados/dh-navidad-v1.mp4.",
+  "version_guion": {
+    "carpeta": "edicion-guion/",
+    "exportado": "exportados/dh-navidad-guion-v1.mp4",
+    "escenas": "1 presentadora · 2 y 3 tomas reales de apartamentos DH (del primer video) con gráficos 3D navideños · 4 presentadora + ¡Feliz Navidad! + logo DH",
+    "duracion_segundos": 33.1,
+    "notas": "Sin IA. Tomas en trabajo/broll (copiadas del primer video, cámara lenta 1.25x). Generar con 'python3 -I generar.py' dentro de edicion-guion."
+  }
 }
