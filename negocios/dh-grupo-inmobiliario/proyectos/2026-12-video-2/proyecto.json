@@ -5,5 +5,5 @@
   "duracion_segundos": 19.6,
   "musica": "Sin música: la pone el usuario",
   "herramientas": ["HyperFrames", "Parakeet (transcripción local)", "ffmpeg (audio y sonidos)"],
-  "notas": "Edición en edicion/: se edita generar.py y se genera index.html con 'python3 -I generar.py'. Exportado: exportados/dh-video-2-v1.mp4. Pendiente confirmar la frase 'nosotros nos encargamos del resto' (Parakeet oyó 'nosotros ya llevamos con el resto')."
+  "notas": "Edición en edicion/: se edita generar.py y se genera index.html con 'python3 -I generar.py'. v2 sin efectos de sonido y con gráficos de línea sobre la toma desenfocada. Exportado: exportados/dh-video-2-v2.mp4."
 }

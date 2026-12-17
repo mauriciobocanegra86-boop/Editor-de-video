@@ -33,4 +33,14 @@ Solo vale para este negocio.
 - El usuario pidió **sin música** en este video (la pone él) y **sin outro**: los datos van al final sobre la presentadora. No asumir que siempre es así; preguntar en cada video.
 - Receta usada (por confirmar con la aprobación): cara arriba (FACE_Y 660), tarjetas blancas con borde rojo debajo del mentón (y≈1020), subtítulos en y≈1290; palabra clave en Lato Black blanca sobre caja roja con subrayado blanco.
 - Escenas a pantalla completa en vez de B-roll: fondo blanco con rejilla gris o fondo rojo degradado; en fondo blanco el logo pasa a gris (brightness 0.35).
-- Sonidos propios de DH sintetizados gratis con ffmpeg en marca/sonidos/ (whoosh, whoosh-texto, swish, pop, click, impacto, riser, llaves).
+- Sonidos propios de DH sintetizados gratis con ffmpeg en marca/sonidos/ (whoosh, whoosh-texto, swish, pop, click, impacto, riser, llaves). En la v2 el usuario pidió quitarlos (ver corrección abajo).
+
+### Correcciones del usuario sobre la v1 (2026-12-17)
+- La frase del final es "y nosotros **nos encargamos del resto**" (Parakeet oyó "ya llevamos con el resto"). Corregido "arrentarlo" a "arrendarlo".
+- **Quitar los efectos de sonido.** En DH no poner whoosh, pop ni otros efectos salvo que el usuario los pida.
+- **Los motion graphics tienen que ser naturales y profesionales, no corporativos.** Lo que no gustó: pantallas completas de rojo o blanco planos, íconos macizos, rebotes y sellos. Lo que se hizo en la v2:
+  - La toma de la presentadora sigue de fondo, desenfocada y oscurecida (blur 12px, brightness 0.5), y encima van el texto y el dibujo.
+  - Dibujos de línea blanca que se trazan solos (stroke-dashoffset), con un solo detalle en rojo DH.
+  - Textos con peso mixto y en minúscula: Outfit 300 para la palabra suave y Lato 900 para la fuerte. Entran subiendo con desenfoque (opacity + y + blur, power3.out), sin rebote.
+  - Tarjetas de vidrio oscuro translúcido (rgba(18,18,18,0.42), backdrop-filter blur, borde blanco sutil) con un punto rojo como acento, en lugar de tarjetas blancas con borde rojo grueso.
+  - Transiciones limpias: zoom de empuje con desenfoque y paneo rápido. Sin destellos de color, persianas ni píxeles.
