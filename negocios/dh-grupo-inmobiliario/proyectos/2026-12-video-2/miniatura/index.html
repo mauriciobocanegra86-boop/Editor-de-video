@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Miniatura (portada) del video 2 DH · arrendar en conjunto cerrado. 9:16, sin logo; lo importante cabe en el recorte 3:4 del perfil (y 240–1680). -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --rojo: #c62026; --blanco: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--blanco); font-family: "Outfit"; }
+      #foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; transform: scale(1.15); transform-origin: 600px 760px; }
+      #velo { position: absolute; inset: 0; background: linear-gradient(180deg,
+        rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 56%, rgba(0,0,0,0.5) 68%, rgba(0,0,0,0.85) 84%, rgba(0,0,0,0.9) 100%); }
+      #textos { position: absolute; left: 64px; right: 64px; top: 1325px; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+      #l1 { font-weight: 300; font-size: 66px; line-height: 1; letter-spacing: -0.01em; }
+      #l1 b { font-weight: 600; }
+      #caja { display: inline-block; margin-top: 38px; margin-left: -6px; padding: 10px 30px 18px; background: var(--rojo);
+        transform: rotate(-3deg) skewX(-8deg); transform-origin: 0% 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+      #caja span { display: block; transform: skewX(8deg); font-family: "Lato"; font-weight: 900; font-size: 86px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-shadow: none; }
+      #datos { margin-top: 34px; display: flex; align-items: center; gap: 18px; font-size: 38px; font-weight: 500; letter-spacing: 0.02em; }
+      #datos i { width: 10px; height: 10px; border-radius: 50%; background: var(--rojo); display: block; }
+      #raya { width: 70px; height: 6px; background: var(--rojo); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <img id="foto" class="clip" src="assets/foto.jpg" alt="" data-start="0" data-duration="1" data-track-index="0" />
+      <div id="velo" class="clip" data-start="0" data-duration="1" data-track-index="1"></div>
+      <div id="textos" class="clip" data-start="0" data-duration="1" data-track-index="3">
+        <div id="l1">Arrienda tu <b>apartamento</b></div>
+        <div id="caja"><span>sin complicaciones</span></div>
+        <div id="datos"><div id="raya"></div><span>Conjunto cerrado</span><i></i><span>Te acompañamos en todo</span></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
