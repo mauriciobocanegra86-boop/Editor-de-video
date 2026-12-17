@@ -1,7 +1,7 @@
 {
   "nombre": "Video 3 · Navidad (agradecimiento a clientes)",
   "fecha": "2026-12-17",
-  "estado": "v1 gustó; v2 (v1 + Papá Noel y muñeco de nieve) entregada",
+  "estado": "Aprobado (v2 con Papá Noel y muñeco de nieve)",
   "formato": "9:16 vertical 1080x1920, 30 fps, sin outro, sin logo",
   "duracion_segundos": 33.1,
   "musica": "Jingle Bells (dominio público), arreglo propio generado por código en edicion/musica.py; se baja sola cuando ella habla",

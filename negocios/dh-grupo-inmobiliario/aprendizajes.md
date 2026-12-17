@@ -80,3 +80,4 @@ Solo vale para este negocio.
     - "tu confianza… contigo": Papá Noel ofrece un corazón que late y lo acerca.
     - "¡Feliz Navidad!": los dos se despiden.
 - Ojo técnico: un elemento SVG que escala desde 0 con GSAP se descoloca. Los objetos que escalan (como el corazón) van como capa HTML encima del SVG.
+- **Video 3 aprobado en la v2 (2026-12-17).** Para la próxima vez, en DH sirve esta receta: la v1 navideña más personajes de apoyo (Papá Noel y muñeco de nieve) con un gesto ligado a cada frase.
