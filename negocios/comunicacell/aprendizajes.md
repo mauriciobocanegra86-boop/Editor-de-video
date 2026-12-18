@@ -51,3 +51,4 @@ Solo vale para este negocio.
   - Tomas de apoyo rápidas: alternan `whoosh-fuerte` y `tela`.
   - Golpes de zoom: `tela`, solo si no hay otro efecto a menos de 0.35 s.
   - Los sonidos viejos (campana, caja, boing, pregunta, glitch, click) ya no se usan.
+- Aprobado (2026-12-18): el usuario aprobó los efectos nuevos en los dos videos (v3). Este mapa de sonidos queda como base para los próximos videos de Comunicacell.
