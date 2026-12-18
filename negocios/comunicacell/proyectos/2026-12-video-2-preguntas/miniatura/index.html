@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Comunicacell · Miniatura Preguntas con Johanna</title>
+<style>
+  /* Comunicacell (marca/estilo.json): azul #1F5BFF, navy #0A1A4F, fondo #06102E, amarillo #FFD23F, lila #C8C2FF, rojo #E3262E */
+  @font-face { font-family: "Anton"; src: url(assets/fuentes/Anton-Regular.ttf); }
+  @font-face { font-family: "Poppins"; font-weight: 800; src: url(assets/fuentes/Poppins-ExtraBold.ttf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06102E; }
+  .lienzo { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Poppins"; color: #fff; }
+
+  .foto { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .velo { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(6,16,46,0.97) 0%, rgba(10,26,79,0.92) 22%, rgba(10,26,79,0.45) 33%, rgba(6,16,46,0) 42%,
+                                rgba(6,16,46,0) 70%, rgba(6,16,46,0.35) 80%, rgba(6,16,46,0.8) 100%); }
+  .brillo { position: absolute; left: 50%; top: 120px; width: 900px; height: 600px; transform: translateX(-50%);
+    background: radial-gradient(ellipse, rgba(31,91,255,0.55), transparent 65%); }
+
+  .marca { position: absolute; top: 250px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 14px;
+    font-family: "Anton"; font-size: 44px; letter-spacing: 3px; }
+  .marca svg { width: 64px; }
+  .titulo { position: absolute; top: 320px; left: 0; right: 0; text-align: center; font-family: "Anton"; line-height: 0.92;
+    text-shadow: 0 8px 0 #1F5BFF, 0 16px 36px rgba(0,0,0,0.6); }
+  .t1 { font-size: 160px; }
+  .sub { margin-top: 26px; font-family: "Poppins"; font-weight: 800; font-size: 36px; letter-spacing: 0.12em; color: #C8C2FF; text-shadow: 0 3px 10px rgba(0,0,0,0.9); }
+  .t2 { font-size: 140px; color: #FFD23F; }
+
+  .sello { position: absolute; left: 60px; top: 1150px; width: 250px; height: 250px; transform: rotate(-12deg); }
+  .sello svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.45)); }
+  .sello span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: "Anton"; color: #0A1A4F; font-size: 30px; line-height: 0.95; text-align: center; }
+  .sello b { font-weight: 400; font-size: 62px; color: #E3262E; }
+
+  .pildora { position: absolute; top: 1470px; left: 0; right: 0; display: flex; justify-content: center; }
+  .pildora div { display: flex; align-items: center; gap: 16px; background: #fff; color: #0A1A4F; border-radius: 80px;
+    padding: 14px 40px 14px 18px; font-family: "Anton"; font-size: 60px; box-shadow: 0 9px 0 #1F5BFF, 0 20px 40px rgba(0,0,0,0.5); }
+  .pildora svg { width: 78px; }
+  .lugar { position: absolute; top: 1600px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 34px;
+    letter-spacing: 0.22em; color: #FFD23F; text-shadow: 0 3px 10px rgba(0,0,0,0.9); }
+
+  .copo { position: absolute; opacity: 0.85; }
+</style>
+</head>
+<body>
+<div class="lienzo">
+  <img class="foto" src="assets/foto.jpg" alt="">
+  <div class="velo"></div>
+  <div class="brillo"></div>
+
+  <div class="marca">
+    <svg viewBox="0 0 140 120"><path d="M6 14 H28 L44 78 H112 L128 30 H36" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="2" width="36" height="58" rx="7" fill="#fff"/><rect x="65" y="9" width="26" height="40" rx="3" fill="#1F5BFF"/><circle cx="52" cy="102" r="11" fill="#fff"/><circle cx="104" cy="102" r="11" fill="#fff"/></svg>
+    COMUNICACELL
+  </div>
+  <div class="titulo">
+    <div class="t1">AÑO NUEVO,</div>
+    <div class="t2">CELULAR NUEVO</div>
+    <div class="sub">PREGUNTAS CON JOHANNA · CEO</div>
+  </div>
+
+  <div class="sello">
+    <svg viewBox="0 0 200 200"><polygon fill="#FFD23F" points="100,4 118,34 152,20 154,56 190,62 172,94 196,122 162,136 170,172 134,168 120,200 100,172 80,200 66,168 30,172 38,136 4,122 28,94 10,62 46,56 48,20 82,34"/></svg>
+    <span>PLAN<br/><b>RETOMA</b>TU CEL<br/>COMO PAGO</span>
+  </div>
+
+  <div class="pildora"><div>
+    <svg viewBox="0 0 120 110"><path d="M60 6 C29 6 6 26 6 51 C6 64 12 75 22 83 L16 104 L40 92 C46 94 53 95 60 95 C91 95 114 76 114 51 C114 26 91 6 60 6 Z" fill="#25C26A"/><path d="M42 34 C40 44 52 62 70 68 L78 60 L70 52 L64 56 C58 52 54 48 52 42 L56 36 L48 28 Z" fill="#fff"/></svg>
+    300 448 5258
+  </div></div>
+  <div class="lugar">C.C. CARIBE · BOGOTÁ</div>
+
+  <svg class="copo" style="left:70px;top:170px;width:34px" viewBox="0 0 40 40"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0 Z" fill="#FFD23F"/></svg>
+  <svg class="copo" style="left:975px;top:200px;width:40px" viewBox="0 0 40 40"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0 Z" fill="#fff"/></svg>
+  <svg class="copo" style="left:930px;top:700px;width:30px" viewBox="0 0 40 40"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0 Z" fill="#FFD23F"/></svg>
+  <svg class="copo" style="left:110px;top:690px;width:24px" viewBox="0 0 40 40"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0 Z" fill="#fff"/></svg>
+  <svg class="copo" style="left:990px;top:1060px;width:26px" viewBox="0 0 40 40"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0 Z" fill="#C8C2FF"/></svg>
+</div>
+</body>
+</html>

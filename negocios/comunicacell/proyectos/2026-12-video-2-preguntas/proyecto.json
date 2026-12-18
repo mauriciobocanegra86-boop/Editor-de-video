@@ -1,5 +1,5 @@
 {
-  "nombre": "Video 2 · Preguntas con Johana (año nuevo, celular nuevo)",
+  "nombre": "Video 2 · Preguntas con Johanna (año nuevo, celular nuevo)",
   "fecha": "2026-12-16",
   "formato": "9:16 1080x1920 30fps",
   "duracion_segundos": 63.8,
@@ -9,5 +9,6 @@
     "ffmpeg"
   ],
   "notas": "3 tomas (gancho, preguntas 1-2, preguntas 3-4 + cierre). Cámara multicámara por persona que habla, tarjetas PREGUNTA #, motion graphics con humor. Tomas de apoyo pendientes.",
-  "v3": "exportados/comunicacell-preguntas-v3.mp4: mismos cortes y gráficos, con los efectos de sonido del paquete del usuario (marca/sonidos/pack). Sonidos aprobados (2026-12-18)."
+  "v3": "exportados/comunicacell-preguntas-v3.mp4: mismos cortes y gráficos, con los efectos de sonido del paquete del usuario (marca/sonidos/pack). Sonidos aprobados (2026-12-18).",
+  "estado": "v3 con frases confirmadas ('plan retoma' y '¿qué le dirías a la gente…?') y sonidos aprobados; miniatura y copy entregados"
 }

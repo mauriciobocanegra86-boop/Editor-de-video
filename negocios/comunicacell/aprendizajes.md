@@ -52,3 +52,11 @@ Solo vale para este negocio.
   - Golpes de zoom: `tela`, solo si no hay otro efecto a menos de 0.35 s.
   - Los sonidos viejos (campana, caja, boing, pregunta, glitch, click) ya no se usan.
 - Aprobado (2026-12-18): el usuario aprobó los efectos nuevos en los dos videos (v3). Este mapa de sonidos queda como base para los próximos videos de Comunicacell.
+
+## 2026-12-18 · Video 2 Preguntas, frases, miniatura y copy
+- El usuario confirmó que "plan retoma" y "¿qué le dirías a la gente…?" están bien escritas.
+- Miniatura: el video no traía foto aparte, así que usé un cuadro del video (2_preguntas, 6.8 s, las dos sonriendo) con un leve realce de color. Va con la misma receta del video 1:
+  - Título "AÑO NUEVO, / CELULAR NUEVO" y debajo "PREGUNTAS CON JOHANNA · CEO" en lila.
+  - Sello amarillo con el beneficio estrella ("PLAN RETOMA"), puesto sobre la vitrina para no tapar caras.
+  - Destellos de año nuevo en lugar de copos.
+- Copy: mismo esquema del video 1, más una invitación a dejar preguntas para Johanna (sirve para el próximo video de preguntas).
