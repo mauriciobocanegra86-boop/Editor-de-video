@@ -60,3 +60,4 @@ Solo vale para este negocio.
   - Sello amarillo con el beneficio estrella ("PLAN RETOMA"), puesto sobre la vitrina para no tapar caras.
   - Destellos de año nuevo en lugar de copos.
 - Copy: mismo esquema del video 1, más una invitación a dejar preguntas para Johanna (sirve para el próximo video de preguntas).
+- Aprobado (2026-12-18): video 2 v3, miniatura y copy. La receta del formato de preguntas queda como base para los próximos videos de entrevista de Comunicacell.
