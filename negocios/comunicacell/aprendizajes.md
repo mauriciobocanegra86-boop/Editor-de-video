@@ -61,3 +61,5 @@ Solo vale para este negocio.
   - Destellos de año nuevo en lugar de copos.
 - Copy: mismo esquema del video 1, más una invitación a dejar preguntas para Johanna (sirve para el próximo video de preguntas).
 - Aprobado (2026-12-18): video 2 v3, miniatura y copy. La receta del formato de preguntas queda como base para los próximos videos de entrevista de Comunicacell.
+- Corrección (2026-12-18): el usuario mandó su propia foto para la miniatura del video 2 (las dos sonriendo detrás de la vitrina). Se cambió el cuadro del video por esa foto, ampliada 1.2x para que ellas se vean más grandes. El sello va sobre el vidrio de la vitrina y el resto del diseño no cambió.
+  Aprendizaje: para cada miniatura de Comunicacell, preguntar primero si hay foto propia; sacar un cuadro del video solo si no la hay.
