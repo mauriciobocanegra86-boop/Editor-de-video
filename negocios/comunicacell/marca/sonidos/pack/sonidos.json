@@ -1,0 +1,62 @@
+{
+ "texto-1": {
+  "pico": 0.083,
+  "duracion": 0.47,
+  "origen": "freesound_community-sword-movement-single-1-101335.mp3"
+ },
+ "texto-2": {
+  "pico": 0.081,
+  "duracion": 0.53,
+  "origen": "freesound_community-sword-movement-single-2-101334.mp3"
+ },
+ "burbuja": {
+  "pico": 0.044,
+  "duracion": 0.52,
+  "origen": "universfield-bubble-pop-06-351337.mp3"
+ },
+ "pop": {
+  "pico": 0.052,
+  "duracion": 0.5,
+  "origen": "dragon-studio-pop-402324.mp3"
+ },
+ "whoosh-suave": {
+  "pico": 0.229,
+  "duracion": 0.73,
+  "origen": "freesound_community-whoosh-blow-flutter-shortwav-14678.mp3"
+ },
+ "swish": {
+  "pico": 0.386,
+  "duracion": 0.95,
+  "origen": "stereogenicstudio-swish-swoosh-woosh-sfx-27-357164.mp3"
+ },
+ "swoosh-largo": {
+  "pico": 0.556,
+  "duracion": 1.75,
+  "origen": "stereogenicstudio-swish-swoosh-woosh-sfx-15-357181.mp3"
+ },
+ "whoosh-fuerte": {
+  "pico": 0.124,
+  "duracion": 0.368,
+  "origen": "freesound_community-swinging-staff-whoosh-strong-08-44658.mp3"
+ },
+ "tela": {
+  "pico": 0.106,
+  "duracion": 0.7,
+  "origen": "freesound_community-sword-swishes-with-cloth-movement-101367.mp3"
+ },
+ "whoomp": {
+  "pico": 0.131,
+  "duracion": 1.6,
+  "origen": "freesound_community-whoomp-99964.mp3"
+ },
+ "riser": {
+  "pico": 2.008,
+  "duracion": 3.5,
+  "origen": "u_1pruylktlg-riser-7-130957.mp3"
+ },
+ "zoom": {
+  "pico": 0.954,
+  "duracion": 1.56,
+  "origen": "koiroylers-zoom-in-355958.mp3"
+ }
+}

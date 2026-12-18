@@ -3,6 +3,11 @@
   "fecha": "2026-12-15",
   "formato": "9:16 1080x1920 30fps",
   "duracion_segundos": 30,
-  "herramientas": ["hyperframes", "parakeet", "ffmpeg"],
-  "notas": "5 tomas (gancho, 3 escenas, CTA) + cierre. Seguimiento de rostro, subtítulos karaoke con palabras clave, motion graphics, transiciones (zoom-blur, glitch, líquido, barrido, píxeles). Audio de voz limpiado con ffmpeg."
+  "herramientas": [
+    "hyperframes",
+    "parakeet",
+    "ffmpeg"
+  ],
+  "notas": "5 tomas (gancho, 3 escenas, CTA) + cierre. Seguimiento de rostro, subtítulos karaoke con palabras clave, motion graphics, transiciones (zoom-blur, glitch, líquido, barrido, píxeles). Audio de voz limpiado con ffmpeg.",
+  "v3": "exportados/comunicacell-navidad-v3.mp4: mismos cortes y gráficos, con los efectos de sonido del paquete del usuario (marca/sonidos/pack). Pendiente de aprobación."
 }

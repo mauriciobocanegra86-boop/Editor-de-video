@@ -32,3 +32,22 @@ Solo vale para este negocio.
 - Formato de entrevista (dos personas en plano): zoom tipo multicámara a quien habla (presentadora = derecha, Johanna = izquierda),
   plano abierto en los momentos compartidos, tarjetas "PREGUNTA #n" con sonido de quiz, chistes cortos en motion graphics
   (boing / caja registradora) y tomas de apoyo de vitrina y letrero como cortes rápidos con swish suave.
+
+## 2026-12-18 · Videos 1 y 2: cambio de efectos de sonido
+- Corrección: el usuario mandó su propio paquete de efectos y pidió reemplazar todos los sonidos anteriores, con buen volumen y cada efecto donde tenga sentido.
+  Aprendizaje: los efectos de Comunicacell ahora están en `marca/sonidos/pack/`. Cada archivo está recortado al golpe y normalizado a -1 dB. `sonidos.json` guarda el `pico` de cada uno, y `sfx(nombre, momento)` lo alinea para que el golpe caiga justo en el momento.
+  Mapa usado:
+  - Palabra clave: `texto` (alterna texto-1/texto-2) + `burbuja` suave.
+  - Tarjeta que entra: `whoosh-suave`.
+  - Título grande con zoom: `whoomp`.
+  - Tarjeta de PREGUNTA: `zoom` + `burbuja`.
+  - Listas, chulos y métodos de pago: `pop`. Chistes: `burbuja`.
+  - Transiciones:
+    - zoom → `zoom`
+    - glitch → `whoosh-fuerte`
+    - mancha líquida → `swish` + `burbuja`
+    - barrido de luz → `swoosh-largo`
+    - píxeles al cierre → `riser` (pico en el corte) + `whoomp`
+  - Tomas de apoyo rápidas: alternan `whoosh-fuerte` y `tela`.
+  - Golpes de zoom: `tela`, solo si no hay otro efecto a menos de 0.35 s.
+  - Los sonidos viejos (campana, caja, boing, pregunta, glitch, click) ya no se usan.

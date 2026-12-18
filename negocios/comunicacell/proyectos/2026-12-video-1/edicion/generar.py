@@ -134,12 +134,21 @@ CLAVE = {"c1": {4, 6}, "c2": {3, 11, 13, 17}, "c3": {2, 3, 6, 9, 12, 15, 19}, "c
 
 # ---------------- Salida ----------------
 el, an, sonidos = [], [], []
-VOL = {"whoosh-texto": 0.4, "swish": 0.45, "whoosh": 0.35, "pop": 0.3, "click": 0.35, "riser": 0.3, "campana": 0.25, "glitch": 0.3, "impacto": 0.45}
-DUR_SFX = {"whoosh-texto": 0.38, "swish": 0.3, "whoosh": 0.6, "pop": 0.14, "click": 0.05, "riser": 1.6, "campana": 1.2, "glitch": 0.35, "impacto": 0.5}
+SFX = json.loads((PROY.parent.parent / "marca" / "sonidos" / "pack" / "sonidos.json").read_text())
+# Volumen de cada efecto (los archivos están normalizados a -1 dB de pico)
+VOL = {"texto-1": 0.42, "texto-2": 0.42, "burbuja": 0.38, "pop": 0.4, "whoosh-suave": 0.55, "swish": 0.6, "swoosh-largo": 0.55,
+       "whoosh-fuerte": 0.5, "tela": 0.32, "whoomp": 0.7, "riser": 0.5, "zoom": 0.6}
+_alterna = [0]
+REALCE = 1.45  # subida general: el usuario pidió que los efectos se escuchen claro
 
 
-def sfx(nombre, t, vol=None):
-    sonidos.append((nombre, round(max(0, t), 3), vol if vol is not None else VOL[nombre]))
+def sfx(n, momento, vol=None):
+    """Pone el efecto n de modo que su golpe (pico) caiga justo en 'momento'."""
+    if n == "texto":  # alterna los dos whoosh de texto para que no suene repetido
+        n = "texto-1" if _alterna[0] % 2 == 0 else "texto-2"
+        _alterna[0] += 1
+    v = min(1.0, (vol if vol is not None else VOL[n]) * REALCE)
+    sonidos.append((n, round(max(0, momento - SFX[n]["pico"]), 3), round(v, 3)))
 
 
 # Tomas con seguimiento de rostro: marco (golpes de zoom, centrados en la cara) > seg (seguimiento) > video
@@ -186,8 +195,8 @@ for gi, (cid, idx) in enumerate(GRUPOS):
         if clave:
             an.append(f'tl.fromTo("#g{gi}w{i}", {{ scale: 0.4, rotation: -6, opacity: 0 }}, '
                       f'{{ scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }}, {ta});')
-            sfx("whoosh-texto", ta - 0.16)
-            sfx("pop", ta, 0.18)
+            sfx("texto", ta)
+            sfx("burbuja", ta + 0.02, 0.3)
         else:
             an.append(f'tl.fromTo("#g{gi}w{i}", {{ opacity: 0.0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {ta});')
     el.append(f'<div id="g{gi}" class="sub clip" data-start="{round(t_ini, 3)}" data-duration="{round(t_fin - t_ini, 3)}" '
@@ -213,22 +222,22 @@ TEL = '<svg viewBox="0 0 60 110"><rect x="2" y="2" width="56" height="106" rx="1
       '<rect x="22" y="6" width="16" height="4" rx="2" fill="#111"/></svg>'
 
 
-def tarjeta(nid, t0, t1, html, top, entra="abajo", sonido="whoosh", ancho=None, izq=None):
+def tarjeta(nid, t0, t1, html, top, entra="abajo", sonido="whoosh-suave", ancho=None, izq=None):
     est = f'top:{top}px;' + (f'width:{ancho}px;' if ancho else '') + (f'left:{izq}px;' if izq is not None else '')
     el.append(f'<div id="{nid}" class="mg clip" style="{est}" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="30">{html}</div>')
     desde = {"abajo": "y: 80", "izq": "x: -500", "der": "x: 500", "zoom": "scale: 0.3"}[entra]
     an.append(f'tl.fromTo("#{nid}", {{ {desde}, opacity: 0 }}, {{ x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }}, {t0});')
     an.append(f'tl.to("#{nid}", {{ opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }}, {round(t1 - 0.2, 3)});')
     if sonido:
-        sfx(sonido, t0 - (0.15 if sonido == "whoosh" else 0))
+        sfx(sonido, t0 + (0.12 if sonido == "whoosh-suave" else 0.06))
 
 
 # c1 · gancho: "¿QUÉ REGALAR?" con regalo y nieve
 t0, t1 = A("c1", 1.1), A("c1", 2.5)
 tarjeta("mg-hook", t0, t1, f'<div class="titulo"><span class="ic" style="width:120px">{ICON["regalo"]}</span>'
-        f'<span>¿QUÉ<br/><b>REGALAR?</b></span></div>', 360, entra="zoom", sonido="impacto")
+        f'<span>¿QUÉ<br/><b>REGALAR?</b></span></div>', 360, entra="zoom", sonido="whoomp")
 an.append(f'tl.fromTo("#mg-hook .ic", {{ rotation: -14 }}, {{ rotation: 10, duration: 0.25, yoyo: true, repeat: 4, ease: "sine.inOut" }}, {t0});')
-sfx("campana", A("c1", 1.92))
+sfx("pop", A("c1", 1.92))
 # nieve durante el gancho
 copos = []
 for i in range(18):
@@ -243,7 +252,7 @@ el.append(f'<div id="nieve" class="capa clip" data-start="0" data-duration="{DUR
 tarjeta("mg-cc", A("c2", 2.08), A("c2", 3.15), f'<div class="pildora"><span class="ic" style="width:56px">{ICON["pin"]}</span>'
         f'<span>C.C. CARIBE <i>· BOGOTÁ</i></span></div>', 360, entra="izq")
 tarjeta("mg-marca", A("c2", 3.2), A("c2", 5.0), f'<div class="marca"><span class="ic" style="width:120px">{ICON["carrito"]}</span>'
-        f'<span>COMUNICACELL</span></div>', 350, entra="zoom", sonido="impacto")
+        f'<span>COMUNICACELL</span></div>', 350, entra="zoom", sonido="whoomp")
 an.append(f'tl.fromTo("#mg-marca .marca", {{ backgroundPosition: "0% 50%" }}, {{ backgroundPosition: "100% 50%", duration: 1.6, ease: "none" }}, {A("c2", 3.2)});')
 
 # c3 · lista de regalos que se va tildando
@@ -255,7 +264,7 @@ for i, (_, rel) in enumerate(lista):
     ta = A("c3", rel)
     an.append(f'tl.fromTo("#li{i}", {{ x: -60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }}, {ta});')
     an.append(f'tl.fromTo("#li{i} .ic", {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(3)" }}, {round(ta + 0.08, 3)});')
-    sfx("click", ta + 0.08)
+    sfx("pop", ta + 0.1, 0.3)
 
 # c4 · referencias, colores y precios
 tarjeta("mg-ref", A("c4", 0.85), A("c4", 2.0), '<div class="pildora azul"><span>ÚLTIMAS REFERENCIAS</span></div>', 360, entra="der")
@@ -265,17 +274,17 @@ t0 = A("c4", 2.16)
 tarjeta("mg-colores", t0, A("c4", 3.7), f'<div class="colores"><div class="tels">{tels}</div><span>EN TODOS LOS COLORES</span></div>', 340, entra="abajo", sonido=None)
 an.append(f'tl.fromTo(".tel", {{ y: 160, rotation: -20, opacity: 0 }}, {{ y: 0, rotation: 0, opacity: 1, duration: 0.35, stagger: 0.07, ease: "back.out(2)" }}, {t0});')
 for i in range(len(colores)):
-    sfx("pop", t0 + i * 0.07, 0.22)
+    sfx("burbuja", t0 + 0.12 + i * 0.07, 0.26)
 t0 = A("c4", 4.32)
 tarjeta("mg-precio", t0, A("c4", 6.2), f'<div class="precio"><span class="ic" style="width:150px">{ICON["etiqueta"]}</span>'
-        f'<span>LOS MEJORES<br/><b>PRECIOS</b></span></div>', 340, entra="zoom", sonido="impacto")
+        f'<span>LOS MEJORES<br/><b>PRECIOS</b></span></div>', 340, entra="zoom", sonido="whoomp")
 an.append(f'tl.fromTo("#mg-precio .ic", {{ rotation: -25 }}, {{ rotation: 8, duration: 0.5, ease: "elastic.out(1.2,0.35)" }}, {t0});')
-sfx("campana", t0 + 0.1)
+sfx("pop", t0 + 0.35, 0.35)
 
 # c5 · asesoría y contacto
 tarjeta("mg-ase", A("c5", 0.24), A("c5", 2.5), '<div class="pildora azul"><span>ASESORÍA CON SINCERIDAD</span></div>', 360, entra="izq")
 tarjeta("mg-wa", A("c5", 2.56), A("c5", 5.0), f'<div class="wa"><span class="ic" style="width:96px">{ICON["chat"]}</span>'
-        f'<span>ESCRÍBENOS<br/><b>300 448 5258</b></span></div>', 340, entra="der", sonido="impacto")
+        f'<span>ESCRÍBENOS<br/><b>300 448 5258</b></span></div>', 340, entra="der", sonido="whoomp")
 t0 = A("c5", 3.52)
 tarjeta("mg-vis", t0, A("c5", 5.0), f'<div class="pildora"><span class="ic" style="width:56px">{ICON["pin"]}</span><span>O VISÍTANOS</span></div>', 560, entra="abajo")
 
@@ -287,7 +296,7 @@ an.append(f'tl.to("#m-c1", {{ scale: 1.6, filter: "blur(18px)", duration: 0.18, 
 an.append(f'tl.fromTo("#m-c2", {{ scale: 1.6, filter: "blur(18px)" }}, {{ scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }}, {t});')
 an.append(f'tl.fromTo("#cromo", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut" }}, {round(t - 0.1, 3)});')
 el.append(f'<div id="cromo" class="capa clip" data-start="{round(t - 0.15, 3)}" data-duration="0.4" data-track-index="40"></div>')
-sfx("swish", t - 0.15)
+sfx("zoom", t)
 # 2 · glitch digital
 t = T[1]
 barras = "".join(f'<div class="barra" id="ba{i}" style="top:{i * 160 + (i * 37) % 60}px;height:{30 + (i * 23) % 90}px"></div>' for i in range(12))
@@ -296,22 +305,22 @@ for i in range(12):
     an.append(f'tl.fromTo("#ba{i}", {{ x: {(-1) ** i * 400}, opacity: 0.9 }}, {{ x: {(-1) ** (i + 1) * 300}, opacity: 0, duration: 0.42, ease: "steps(5)" }}, {round(t - 0.2, 3)});')
 an.append(f'tl.fromTo("#m-c3", {{ x: 40, filter: "hue-rotate(90deg) saturate(2)" }}, {{ x: 0, filter: "hue-rotate(0deg) saturate(1)", duration: 0.3, ease: "steps(4)" }}, {t});')
 an.append(f'tl.to("#m-c2", {{ x: -40, filter: "hue-rotate(-90deg) saturate(2)", duration: 0.2, ease: "steps(3)" }}, {round(t - 0.2, 3)});')
-sfx("glitch", t - 0.2)
+sfx("whoosh-fuerte", t)
 # 3 · mancha líquida azul que tapa y destapa
 t = T[2]
 el.append(f'<div id="liquido" class="capa clip" data-start="{round(t - 0.32, 3)}" data-duration="0.7" data-track-index="40"></div>')
 an.append(f'tl.fromTo("#liquido", {{ clipPath: "circle(0% at 50% 43%)" }}, {{ clipPath: "circle(120% at 50% 43%)", duration: 0.32, ease: "power3.in" }}, {round(t - 0.32, 3)});')
 an.append(f'tl.to("#liquido", {{ clipPath: "circle(0% at 50% 100%)", duration: 0.36, ease: "power3.out" }}, {t});')
 an.append(f'tl.fromTo("#m-c4", {{ scale: 1.25 }}, {{ scale: 1, duration: 0.6, ease: "expo.out" }}, {t});')
-sfx("swish", t - 0.18)
-sfx("pop", t, 0.3)
+sfx("swish", t)
+sfx("burbuja", t + 0.05, 0.35)
 # 4 · barrido de luz con paneo rápido
 t = T[3]
 el.append(f'<div id="barrido" class="capa clip" data-start="{round(t - 0.25, 3)}" data-duration="0.55" data-track-index="40"></div>')
 an.append(f'tl.fromTo("#barrido", {{ x: -1400 }}, {{ x: 1400, duration: 0.5, ease: "power2.inOut" }}, {round(t - 0.25, 3)});')
 an.append(f'tl.to("#m-c4", {{ x: -380, filter: "blur(16px)", duration: 0.2, ease: "power2.in" }}, {round(t - 0.2, 3)});')
 an.append(f'tl.fromTo("#m-c5", {{ x: 380, filter: "blur(16px)" }}, {{ x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }}, {t});')
-sfx("swish", t - 0.15)
+sfx("swoosh-largo", t)
 # 5 · cuadrícula de píxeles hacia el cierre
 t = T[4]
 cel = []
@@ -321,8 +330,8 @@ for r in range(10):
 el.append(f'<div id="pixeles" class="capa clip" data-start="{round(t - 0.4, 3)}" data-duration="1.0" data-track-index="62">{"".join(cel)}</div>')
 an.append(f'tl.fromTo("#pixeles .px", {{ scale: 0 }}, {{ scale: 1.02, duration: 0.25, ease: "power2.out", stagger: {{ each: 0.006, from: "center", grid: [10, 6] }} }}, {round(t - 0.4, 3)});')
 an.append(f'tl.to("#pixeles .px", {{ scale: 0, duration: 0.28, ease: "power2.in", stagger: {{ each: 0.006, from: "edges", grid: [10, 6] }} }}, {round(t + 0.05, 3)});')
-sfx("riser", t - 1.5)
-sfx("swish", t - 0.18)
+sfx("riser", t)
+sfx("whoomp", t + 0.05)
 
 # ---------------- Cierre ----------------
 def c(x): return round(FIN_TOMAS + x, 3)
@@ -339,12 +348,11 @@ an += [
     f'tl.fromTo("#k-lugar", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, {c(1.9)});',
     f'tl.fromTo("#k-brillo", {{ x: -900 }}, {{ x: 900, duration: 0.9, ease: "power2.inOut" }}, {c(0.9)});',
 ]
-sfx("impacto", c(0.15))
 sfx("swish", c(0.4))
 for i in range(3):
-    sfx("click", c(1.1 + i * 0.18))
-sfx("pop", c(1.8))
-sfx("campana", c(2.2))
+    sfx("pop", c(1.18 + i * 0.18), 0.3)
+sfx("burbuja", c(1.95), 0.4)
+sfx("pop", c(2.4), 0.3)
 k_copos = "".join(f'<div class="copo" id="kc{i}" style="left:{(i * 89 + 30) % 1040}px;width:{16 + (i * 5) % 20}px;height:{16 + (i * 5) % 20}px">{ICON["copo"]}</div>' for i in range(14))
 for i in range(14):
     an.append(f'tl.fromTo("#kc{i}", {{ y: {-80 - (i * 71) % 500} }}, {{ y: {1500 + (i * 29) % 400}, rotation: {90 + i * 25}, duration: {3.2 + (i % 4) * 0.4}, ease: "none" }}, {c(0)});')
@@ -366,10 +374,14 @@ CIERRE_HTML = f'''<video id="k-fondo" src="assets/clips/4_escena.mp4" muted play
         <div id="k-brillo"></div>
       </div>'''
 
+for cid_, rel_, *_ in PUNCH:
+    tp = A(cid_, rel_)
+    if all(abs(t0_ + SFX[n_]["pico"] - tp) > 0.35 for n_, t0_, _ in sonidos):
+        sfx("tela", tp)
 audios = []
 for k, (nom, t0, vol) in enumerate(sorted(sonidos, key=lambda x: x[1])):
-    audios.append(f'<audio id="sfx{k}" class="clip" src="assets/sonidos/{nom}.wav" data-start="{t0}" '
-                  f'data-duration="{DUR_SFX[nom]}" data-track-index="{100 + k}" data-volume="{vol}"></audio>')
+    audios.append(f'<audio id="sfx{k}" class="clip" src="assets/sonidos/pack/{nom}.wav" data-start="{t0}" '
+                  f'data-duration="{SFX[nom]['duracion']}" data-track-index="{100 + k}" data-volume="{vol}"></audio>')
 
 CSS = f'''
       @font-face {{ font-family: "Anton"; src: url(assets/fuentes/Anton-Regular.ttf); }}

@@ -161,14 +161,21 @@ def grupos(cid):
 
 # ---------------- Salida ----------------
 el, an, sonidos = [], [], []
-VOL = {"whoosh-texto": 0.35, "swish": 0.45, "whoosh": 0.35, "pop": 0.18, "click": 0.35, "riser": 0.3, "campana": 0.25,
-       "glitch": 0.3, "impacto": 0.4, "pregunta": 0.35, "boing": 0.4, "caja": 0.35}
-DUR_SFX = {"whoosh-texto": 0.38, "swish": 0.3, "whoosh": 0.6, "pop": 0.14, "click": 0.05, "riser": 1.6, "campana": 1.2,
-           "glitch": 0.35, "impacto": 0.5, "pregunta": 0.36, "boing": 0.6, "caja": 0.7}
+SFX = json.loads((PROY.parent.parent / "marca" / "sonidos" / "pack" / "sonidos.json").read_text())
+# Volumen de cada efecto (los archivos están normalizados a -1 dB de pico)
+VOL = {"texto-1": 0.42, "texto-2": 0.42, "burbuja": 0.38, "pop": 0.4, "whoosh-suave": 0.55, "swish": 0.6, "swoosh-largo": 0.55,
+       "whoosh-fuerte": 0.5, "tela": 0.32, "whoomp": 0.7, "riser": 0.5, "zoom": 0.6}
+_alterna = [0]
+REALCE = 1.45  # subida general: el usuario pidió que los efectos se escuchen claro
 
 
-def sfx(n, t, vol=None):
-    sonidos.append((n, round(max(0, t), 3), vol if vol is not None else VOL[n]))
+def sfx(n, momento, vol=None):
+    """Pone el efecto n de modo que su golpe (pico) caiga justo en 'momento'."""
+    if n == "texto":  # alterna los dos whoosh de texto para que no suene repetido
+        n = "texto-1" if _alterna[0] % 2 == 0 else "texto-2"
+        _alterna[0] += 1
+    v = min(1.0, (vol if vol is not None else VOL[n]) * REALCE)
+    sonidos.append((n, round(max(0, momento - SFX[n]["pico"]), 3), round(v, 3)))
 
 
 for k, (cid, arch, a, b) in enumerate(CLIPS):
@@ -202,7 +209,7 @@ for k, (cid, d0, d1, arch, ms) in enumerate(BROLL):
     el.append(f'<video id="br{k}" class="toma broll clip" src="assets/trabajo/{arch}.mp4" muted playsinline data-start="{t0}" '
               f'data-duration="{round(t1 - t0, 3)}" data-media-start="{ms}" data-track-index="2"></video>')
     an.append(f'tl.fromTo("#br{k}", {{ scale: 1.18 }}, {{ scale: 1.03, duration: {round(t1 - t0, 3)}, ease: "power2.out" }}, {t0});')
-    sfx("swish", t0 - 0.1, 0.25)
+    sfx("whoosh-fuerte" if k % 2 == 0 else "tela", t0, 0.4 if k % 2 == 0 else 0.45)  # cortes rápidos: alterna whoosh fuerte y tela
 
 # Subtítulos karaoke
 gi = 0
@@ -222,8 +229,8 @@ for cid, *_ in CLIPS:
                 spans.append(f'<span id="g{gi}w{i}" class="w clave">{txt.upper()}</span>')
                 an.append(f'tl.fromTo("#g{gi}w{i}", {{ scale: 0.4, rotation: -6, opacity: 0 }}, '
                           f'{{ scale: 1, rotation: -2, opacity: 1, duration: 0.28, ease: "back.out(2.6)" }}, {ta});')
-                sfx("whoosh-texto", ta - 0.16)
-                sfx("pop", ta)
+                sfx("texto", ta)
+                sfx("burbuja", ta + 0.02, 0.3)
             else:
                 spans.append(f'<span id="g{gi}w{i}" class="w">{txt}</span>')
                 an.append(f'tl.fromTo("#g{gi}w{i}", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {ta});')
@@ -251,14 +258,14 @@ def ic(svg, w):
     return f'<span class="ic" style="width:{w}px">{svg}</span>'
 
 
-def mg(nid, t0, t1, html, top, entra="abajo", sonido="whoosh", izq=None, ancho=None):
+def mg(nid, t0, t1, html, top, entra="abajo", sonido="whoosh-suave", izq=None, ancho=None):
     est = f"top:{top}px;" + (f"left:{izq}px;right:auto;" if izq is not None else "") + (f"width:{ancho}px;" if ancho else "")
     el.append(f'<div id="{nid}" class="mg clip" style="{est}" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="30">{html}</div>')
     desde = {"abajo": "y: 80", "izq": "x: -500", "der": "x: 500", "zoom": "scale: 0.3"}[entra]
     an.append(f'tl.fromTo("#{nid}", {{ {desde}, opacity: 0 }}, {{ x: 0, y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }}, {t0});')
     an.append(f'tl.to("#{nid}", {{ opacity: 0, scale: 0.85, duration: 0.2, ease: "power2.in" }}, {round(t1 - 0.2, 3)});')
     if sonido:
-        sfx(sonido, t0 - (0.15 if sonido in ("whoosh", "swish") else 0))
+        sfx(sonido, t0 + (0.12 if sonido == "whoosh-suave" else 0.06))
 
 
 def confeti(nid, t0, n=26):
@@ -274,28 +281,28 @@ def confeti(nid, t0, n=26):
 
 
 def pregunta(nid, t0, t1, num, texto):
-    mg(nid, t0, t1, f'<div class="preg"><div class="pn">PREGUNTA <b>#{num}</b></div><div class="pt">{texto}</div></div>', 330, entra="zoom", sonido="swish")
-    sfx("pregunta", t0 + 0.05)
+    mg(nid, t0, t1, f'<div class="preg"><div class="pn">PREGUNTA <b>#{num}</b></div><div class="pt">{texto}</div></div>', 330, entra="zoom", sonido="zoom")
+    sfx("burbuja", t0 + 0.3, 0.35)
     an.append(f'tl.fromTo("#{nid} .pn", {{ rotation: -8 }}, {{ rotation: -3, duration: 0.5, ease: "elastic.out(1.3,0.4)" }}, {t0});')
 
 
 # ---- c1 · gancho
-mg("mg-2027", A("c1", 1.2), A("c1", 2.45), '<div class="ano"><span>AÑO NUEVO</span><b>2027</b></div>', 330, entra="zoom", sonido="impacto")
+mg("mg-2027", A("c1", 1.2), A("c1", 2.45), '<div class="ano"><span>AÑO NUEVO</span><b>2027</b></div>', 330, entra="zoom", sonido="whoomp")
 confeti("cf1", A("c1", 1.3))
-sfx("campana", A("c1", 1.44))
-mg("mg-marca", A("c1", 2.48), A("c1", 4.1), f'<div class="marca">{ic(CARRO, 110)}<span>COMUNICACELL</span></div>', 340, entra="zoom", sonido="impacto")
+sfx("pop", A("c1", 1.5), 0.35)
+mg("mg-marca", A("c1", 2.48), A("c1", 4.1), f'<div class="marca">{ic(CARRO, 110)}<span>COMUNICACELL</span></div>', 340, entra="zoom", sonido="whoomp")
 mg("mg-hist", A("c1", 4.5), A("c1", 7.5), '<div class="pildora azul"><span>TE CONTAMOS LA HISTORIA</span></div>', 360, entra="izq")
 
 # ---- c2 · preguntas 1 y 2
 mg("mg-resp", A("c2", 1.6), A("c2", 4.7), f'<div class="pildora">{ic(ESCUDO, 58)}<span>RESPALDO <i>+</i> CONFIANZA</span></div>', 360, entra="izq")
-mg("mg-nombre", A("c2", 5.84), A("c2", 8.3), f'<div class="nombre"><b>{NOMBRE.upper()}</b><span>CEO · Comunicacell</span></div>', 1180, entra="izq", sonido="whoosh", izq=70, ancho=520)
+mg("mg-nombre", A("c2", 5.84), A("c2", 8.3), f'<div class="nombre"><b>{NOMBRE.upper()}</b><span>CEO · Comunicacell</span></div>', 1180, entra="izq", sonido="whoosh-suave", izq=70, ancho=520)
 pregunta("q1", A("c2", 6.4), A("c2", 8.6), 1, "¿Cuánto llevan en el mercado?")
 t0 = A("c2", 8.96)
 mg("mg-18", t0, A("c2", 10.6), '<div class="anos"><div class="num">+<span id="cnt">18</span></div><div class="lbl">AÑOS EN EL<br/>MERCADO</div>'
-   '<div class="chiste">más que muchos noviazgos, jaja</div></div>', 390, entra="zoom", sonido="impacto")
+   '<div class="chiste">más que muchos noviazgos, jaja</div></div>', 390, entra="zoom", sonido="whoomp")
 an.append(f'(function(){{ const o = {{ v: 0 }}; tl.to(o, {{ v: 18, duration: 0.7, ease: "power2.out", onUpdate: () => {{ const e = document.getElementById("cnt"); if (e) e.textContent = Math.round(o.v); }} }}, {t0}); }})();')
 an.append(f'tl.fromTo("#mg-18 .chiste", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: -4, duration: 0.3, ease: "back.out(3)" }}, {round(t0 + 0.8, 3)});')
-sfx("boing", t0 + 0.8, 0.3)
+sfx("burbuja", t0 + 0.8, 0.45)
 pregunta("q2", A("c2", 10.56), A("c2", 13.4), 2, "¿Qué métodos de pago reciben?")
 pagos = [("EFECTIVO", BILLETE, 14.4), ("TARJETA DE CRÉDITO", TARJ, 15.2), ("TRANSFERENCIA", TRANSF, 16.96)]
 filas = "".join(f'<div class="pago" id="pg{i}">{ic(svg, 74)}<span>{n}</span></div>' for i, (n, svg, _) in enumerate(pagos))
@@ -303,18 +310,18 @@ mg("mg-pagos", A("c2", 14.3), A("c2", 18.9), f'<div class="pagos">{filas}</div>'
 for i, (_, _, rel) in enumerate(pagos):
     ta = A("c2", rel)
     an.append(f'tl.fromTo("#pg{i}", {{ x: -120, opacity: 0, scale: 0.7 }}, {{ x: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }}, {ta});')
-    sfx("caja", ta)
+    sfx("pop", ta + 0.05)
 t0 = A("c2", 19.12)
 mg("mg-6", t0, A("c2", 22.5), f'<div class="seis"><div class="sc">{ic(TARJ, 120)}<b>+6%</b></div>'
    '<div class="chiste">letra pequeña… ¡pero te la decimos en GRANDE!</div></div>', 320, entra="der")
 an.append(f'tl.fromTo("#mg-6 b", {{ scale: 3, opacity: 0, rotation: 20 }}, {{ scale: 1, opacity: 1, rotation: -8, duration: 0.35, ease: "back.out(2)" }}, {A("c2", 20.8)});')
 an.append(f'tl.fromTo("#mg-6 .chiste", {{ opacity: 0 }}, {{ opacity: 1, rotation: -3, duration: 0.3 }}, {A("c2", 21.2)});')
-sfx("boing", A("c2", 20.8))
+sfx("burbuja", A("c2", 20.8), 0.45)
 
 # ---- c3 · preguntas 3 y 4, cierre
 pregunta("q3", A("c3", 0.0) + 0.35, A("c3", 2.3), 3, "¿Qué es el Plan Retoma?")
 t0 = A("c3", 2.32)
-mg("mg-retoma", t0, A("c3", 4.6), f'<div class="retoma">{ic(FLECHAS, 120)}<span>PLAN<br/><b>RETOMA</b></span></div>', 330, entra="zoom", sonido="impacto")
+mg("mg-retoma", t0, A("c3", 4.6), f'<div class="retoma">{ic(FLECHAS, 120)}<span>PLAN<br/><b>RETOMA</b></span></div>', 330, entra="zoom", sonido="whoomp")
 an.append(f'tl.fromTo("#mg-retoma .ic", {{ rotation: 0 }}, {{ rotation: 360, duration: 2.2, ease: "power1.inOut" }}, {t0});')
 t0 = A("c3", 4.64)
 mg("mg-cambio", t0, A("c3", 9.3), f'<div class="cambio"><div class="tels"><span id="tv">{ic(VIEJO, 90)}</span><span class="flecha">➜</span>'
@@ -322,8 +329,7 @@ mg("mg-cambio", t0, A("c3", 9.3), f'<div class="cambio"><div class="tels"><span 
 an.append(f'tl.fromTo("#tv", {{ rotation: -20, x: -60 }}, {{ rotation: 6, x: 0, duration: 0.5, ease: "back.out(2)" }}, {t0});')
 an.append(f'tl.fromTo("#tn", {{ scale: 0, rotation: 30 }}, {{ scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.5)" }}, {A("c3", 5.6)});')
 an.append(f'tl.to("#tn", {{ y: -14, duration: 0.4, yoyo: true, repeat: 5, ease: "sine.inOut" }}, {A("c3", 6.2)});')
-sfx("pop", A("c3", 5.6), 0.3)
-sfx("caja", A("c3", 5.6))
+sfx("pop", A("c3", 5.6))
 mg("mg-nu", A("c3", 9.44), A("c3", 11.0), '<div class="chips"><span id="ch1">NUEVO</span><i>o</i><span id="ch2">USADO</span></div>', 360, entra="abajo", sonido=None)
 an.append(f'tl.fromTo("#ch1", {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(3)" }}, {A("c3", 9.68)});')
 an.append(f'tl.fromTo("#ch2", {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: "back.out(3)" }}, {A("c3", 10.4)});')
@@ -335,11 +341,11 @@ mg("mg-razones", A("c3", 20.5), A("c3", 25.6), f'<div class="lista">{filas}</div
 for i, (_, rel) in enumerate(razones):
     ta = A("c3", rel)
     an.append(f'tl.fromTo("#rz{i}", {{ x: -60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }}, {ta});')
-    sfx("click", ta + 0.08)
+    sfx("pop", ta + 0.1, 0.32)
 t0 = A("c3", 27.28)
-mg("mg-final", t0, A("c3", 30.0), '<div class="final"><span>AÑO NUEVO,</span><b>CELULAR NUEVO</b></div>', 330, entra="zoom", sonido="impacto")
+mg("mg-final", t0, A("c3", 30.0), '<div class="final"><span>AÑO NUEVO,</span><b>CELULAR NUEVO</b></div>', 330, entra="zoom", sonido="whoomp")
 confeti("cf2", t0 + 0.1, 34)
-sfx("campana", t0 + 0.1)
+sfx("pop", t0 + 0.3, 0.35)
 
 # ---------------- Transiciones ----------------
 t = INI["c2"]
@@ -349,19 +355,20 @@ for i in range(12):
     an.append(f'tl.fromTo("#ba{i}", {{ x: {(-1) ** i * 400}, opacity: 0.9 }}, {{ x: {(-1) ** (i + 1) * 300}, opacity: 0, duration: 0.42, ease: "steps(5)" }}, {round(t - 0.2, 3)});')
 an.append(f'tl.fromTo("#m-c2", {{ x: 40, filter: "hue-rotate(90deg) saturate(2)" }}, {{ x: 0, filter: "hue-rotate(0deg) saturate(1)", duration: 0.3, ease: "steps(4)" }}, {t});')
 an.append(f'tl.to("#m-c1", {{ x: -40, filter: "hue-rotate(-90deg) saturate(2)", duration: 0.2, ease: "steps(3)" }}, {round(t - 0.2, 3)});')
-sfx("glitch", t - 0.2)
-sfx("swish", t - 0.15)
+sfx("whoosh-fuerte", t)
 t = INI["c3"]
 el.append(f'<div id="liquido" class="capa clip" data-start="{round(t - 0.32, 3)}" data-duration="0.7" data-track-index="40"></div>')
 an.append(f'tl.fromTo("#liquido", {{ clipPath: "circle(0% at 50% 43%)" }}, {{ clipPath: "circle(120% at 50% 43%)", duration: 0.32, ease: "power3.in" }}, {round(t - 0.32, 3)});')
 an.append(f'tl.to("#liquido", {{ clipPath: "circle(0% at 50% 100%)", duration: 0.36, ease: "power3.out" }}, {t});')
-sfx("swish", t - 0.2)
+sfx("swish", t)
+sfx("burbuja", t + 0.05, 0.35)
 t = FIN_TOMAS
 cel = "".join(f'<div class="px" style="left:{c * 180}px;top:{r * 192}px"></div>' for r in range(10) for c in range(6))
 el.append(f'<div id="pixeles" class="capa clip" data-start="{round(t - 0.4, 3)}" data-duration="1.0" data-track-index="62">{cel}</div>')
 an.append(f'tl.fromTo("#pixeles .px", {{ scale: 0 }}, {{ scale: 1.02, duration: 0.25, ease: "power2.out", stagger: {{ each: 0.006, from: "center", grid: [10, 6] }} }}, {round(t - 0.4, 3)});')
 an.append(f'tl.fromTo("#pixeles .px", {{ scale: 1.02 }}, {{ scale: 0, duration: 0.28, ease: "power2.in", immediateRender: false, stagger: {{ each: 0.006, from: "edges", grid: [10, 6] }} }}, {round(t + 0.05, 3)});')
-sfx("swish", t - 0.2)
+sfx("riser", t)
+sfx("whoomp", t + 0.05)
 
 
 # ---------------- Cierre ----------------
@@ -379,11 +386,11 @@ an += [
     f'tl.fromTo("#k-lugar", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, {c(1.5)});',
     f'tl.fromTo("#k-brillo", {{ x: -900 }}, {{ x: 900, duration: 0.9, ease: "power2.inOut" }}, {c(0.8)});',
 ]
-sfx("impacto", c(0.1))
+sfx("whoomp", c(0.12))
 for i in range(3):
-    sfx("click", c(0.8 + i * 0.16))
-sfx("pop", c(1.4), 0.3)
-sfx("campana", c(1.8))
+    sfx("pop", c(0.9 + i * 0.16), 0.3)
+sfx("burbuja", c(1.5), 0.4)
+sfx("pop", c(1.9), 0.3)
 CIERRE_HTML = f'''<video id="k-fondo" src="assets/clips/2_preguntas.mp4" muted playsinline data-start="{FIN_TOMAS}" data-duration="{CIERRE}" data-media-start="1" data-track-index="58"></video>
       <div id="cierre" class="capa clip" data-start="{FIN_TOMAS}" data-duration="{CIERRE}" data-track-index="60">
         <div id="k-velo" class="capa"></div>
@@ -400,7 +407,11 @@ CIERRE_HTML = f'''<video id="k-fondo" src="assets/clips/2_preguntas.mp4" muted p
         <div id="k-brillo"></div>
       </div>'''
 
-audios = [f'<audio id="sfx{k}" class="clip" src="assets/sonidos/{n}.wav" data-start="{t0}" data-duration="{DUR_SFX[n]}" '
+for cid_, rel_, *_ in PUNCH:
+    tp = A(cid_, rel_)
+    if all(abs(t0_ + SFX[n_]["pico"] - tp) > 0.35 for n_, t0_, _ in sonidos):
+        sfx("tela", tp)
+audios = [f'<audio id="sfx{k}" class="clip" src="assets/sonidos/pack/{n}.wav" data-start="{t0}" data-duration="{SFX[n]['duracion']}" '
           f'data-track-index="{100 + k}" data-volume="{v}"></audio>' for k, (n, t0, v) in enumerate(sorted(sonidos, key=lambda x: x[1]))]
 
 CSS = f'''
