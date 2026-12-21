@@ -125,4 +125,8 @@ Solo vale para este negocio.
     - Cuadro del video con ella alegre frente al árbol, en el "¡Gracias!" (1_hook a 2.4 s), ampliado 1.12.
     - Nieve encima.
     - Textos: "Esta Navidad **queremos decirte**", y en la caja roja inclinada "¡Gracias!" con capa de nieve. Abajo la línea "Por tu confianza • Feliz Navidad".
-  - Pendiente: la opinión del usuario.
+- Corrección (2026-12-21): el usuario mandó su propia foto para la miniatura (ella frente al árbol, presentando con la mano).
+  - Se usa `material/miniatura-foto.jpg` con object-position 22% (para que no se corte la mano) y ampliada 1.06.
+  - La mano queda "presentando" el texto.
+  - Se quitaron los copos de nieve que caían sobre la cara.
+- Próxima vez en DH: pedir la foto propia para la miniatura antes de sacar un cuadro del video (pasó en el video 2 y en el 3).
