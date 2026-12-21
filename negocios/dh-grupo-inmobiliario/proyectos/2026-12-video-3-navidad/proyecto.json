@@ -36,5 +36,13 @@
   "version_5": {
     "exportado": "exportados/dh-navidad-v5.mp4",
     "cambio": "v4 con el pack de efectos de sonido del usuario (marca/sonidos/pack/) en lugar de los sonidos genéricos; se mantienen campanitas, cascabeles, brillo y latido navideños."
+  },
+  "miniatura": {
+    "carpeta": "miniatura/",
+    "exportado": [
+      "exportados/dh-navidad-miniatura.jpg",
+      "exportados/dh-navidad-miniatura-perfil-3x4.jpg"
+    ],
+    "foto": "cuadro de material/1_hook.mp4 a 2.4 s (trabajo/mini/foto.jpg)"
   }
 }

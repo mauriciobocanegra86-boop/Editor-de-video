@@ -119,3 +119,10 @@ Solo vale para este negocio.
   - Se mantuvieron solo los acentos navideños propios (campanitas de las esferas, cascabeles, brillo, latido del corazón).
 - Próxima vez en DH: si el usuario pide efectos de sonido, usar primero su pack (`marca/sonidos/pack/`).
 - **Video 3 aprobado en la v5 (2026-12-21):** música bien baja, pack de efectos del usuario en todos los movimientos y acentos navideños propios (campanitas, cascabeles, brillo, latido).
+- Miniatura del video 3 (2026-12-21):
+  - Se usó la receta de la miniatura del video 2: 1080x1920, sin logo y todo dentro del recorte 3:4.
+  - Toque navideño:
+    - Cuadro del video con ella alegre frente al árbol, en el "¡Gracias!" (1_hook a 2.4 s), ampliado 1.12.
+    - Nieve encima.
+    - Textos: "Esta Navidad **queremos decirte**", y en la caja roja inclinada "¡Gracias!" con capa de nieve. Abajo la línea "Por tu confianza • Feliz Navidad".
+  - Pendiente: la opinión del usuario.
