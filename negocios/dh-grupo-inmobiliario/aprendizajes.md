@@ -105,4 +105,16 @@ Solo vale para este negocio.
     - Transiciones: whoosh, swish y riser.
     - Palabras clave: whoosh de texto, solo si no hay otro efecto a menos de 0.3 s.
   - Volumen base de efectos 0.32, para que la voz siga mandando.
-- Pendiente de la opinión del usuario: si quiere los efectos más fuertes o más suaves.
+
+### Video 3 · corrección: usar el pack de efectos del usuario (2026-12-21)
+- Corrección: después de la v4, el usuario mandó su propio pack de efectos (13 mp3; uno venía repetido) y pidió usarlo.
+- Cómo se hizo (v5):
+  - Se guardó una copia para DH en `marca/sonidos/pack/`, recortada al golpe y normalizada con `marca/sonidos/preparar_pack.py`. El pico de cada sonido queda en `sonidos.json`.
+  - En `edicion-v2/sonidos.py` todos los movimientos usan el pack:
+    - whoosh-suave: personaje que asoma. swish / swish-2: salidas.
+    - whoomp: títulos, estrella y golpe del regalo.
+    - pop y burbuja: apariciones pequeñas y checks.
+    - whoosh-fuerte: ráfaga de nieve. tela: cinta de regalo. zoom: bola de nieve. riser: luces bokeh.
+    - texto-1 / texto-2: textos y palabras clave.
+  - Se mantuvieron solo los acentos navideños propios (campanitas de las esferas, cascabeles, brillo, latido del corazón).
+- Próxima vez en DH: si el usuario pide efectos de sonido, usar primero su pack (`marca/sonidos/pack/`).
