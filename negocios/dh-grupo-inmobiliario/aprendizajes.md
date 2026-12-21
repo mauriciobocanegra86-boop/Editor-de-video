@@ -89,3 +89,20 @@ Solo vale para este negocio.
   - Mientras ella habla, la voz queda unos 22 dB por encima de la música (antes 14 dB), y nunca menos de 12 dB (antes 3).
   - En las pausas la música queda en −31 dB (antes −23).
 - Aprendizaje: en DH, la música de fondo va bien baja. Medir que la voz quede al menos 20 dB por encima de la música (mediana) antes de exportar.
+
+### Video 3 · pedido: efectos de sonido para cada cosa que aparece (2026-12-21)
+- El usuario pidió efectos de sonido en **cada elemento que sale en pantalla**. Esto reemplaza, para este video, la nota del video 2 de "sin efectos salvo que lo pida": ahora lo pidió.
+- Cómo se hizo (v4, `edicion-v2/sonidos.py`, sin IA):
+  - Se usaron los sonidos propios de DH (`marca/sonidos/`) y sonidos navideños nuevos sintetizados por código (`marca/sonidos/navidad.py`): campanitas, cascabeles, brillo, latido y nieve.
+  - Cada sonido se alinea por su pico, para que el golpe caiga justo en la animación.
+  - Mapa de sonidos:
+    - Personaje que asoma: soplo de nieve. Personaje que se va: swish.
+    - Títulos 3D: impacto con brillo o cascabeles.
+    - Regalo: swish, impacto suave, y pop con brillo cuando sale "DH".
+    - Casa: pop con brillo.
+    - Esferas: una campanita distinta por valor, más el click del check en la lista.
+    - Estrella: whoosh con brillo. Corazón: latido.
+    - Transiciones: whoosh, swish y riser.
+    - Palabras clave: whoosh de texto, solo si no hay otro efecto a menos de 0.3 s.
+  - Volumen base de efectos 0.32, para que la voz siga mandando.
+- Pendiente de la opinión del usuario: si quiere los efectos más fuertes o más suaves.

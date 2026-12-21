@@ -385,6 +385,8 @@ an.append(f'tl.fromTo("#m-c4", {{ scale: 1.2, filter: "blur(14px) brightness(1.3
 
 # Personajes animados (v2): Papá Noel y muñeco de nieve de apoyo
 exec((AQUI / "personajes.py").read_text())
+# Efectos de sonido (v4)
+exec((AQUI / "sonidos.py").read_text())
 
 CSS = f'''
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}

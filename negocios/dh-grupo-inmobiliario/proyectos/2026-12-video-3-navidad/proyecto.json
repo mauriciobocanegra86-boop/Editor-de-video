@@ -1,7 +1,7 @@
 {
   "nombre": "Video 3 · Navidad (agradecimiento a clientes)",
   "fecha": "2026-12-17",
-  "estado": "v2 aprobada; v3 (música más baja) entregada",
+  "estado": "v2 aprobada; v3 (música más baja) y v4 (efectos de sonido) entregadas",
   "formato": "9:16 vertical 1080x1920, 30 fps, sin outro, sin logo",
   "duracion_segundos": 33.1,
   "musica": "Jingle Bells (dominio público), arreglo propio generado por código en edicion/musica.py; se baja sola cuando ella habla",
@@ -28,5 +28,9 @@
   "version_3": {
     "exportado": "exportados/dh-navidad-v3.mp4",
     "cambio": "Igual a la v2 aprobada, con la música más baja para que solo destaque la voz (trabajo/audio/musica_duck_suave.wav)."
+  },
+  "version_4": {
+    "exportado": "exportados/dh-navidad-v4.mp4",
+    "cambio": "v3 + efectos de sonido para cada elemento que aparece (edicion-v2/sonidos.py; sonidos propios de DH y navideños sintetizados en marca/sonidos/navidad.py). Sin IA."
   }
 }
