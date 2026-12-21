@@ -139,3 +139,4 @@ Solo vale para este negocio.
 - **Miniatura del video 3 aprobada (2026-12-21):** foto del usuario con "¡Gracias!" como cartel 3D sobre la palma. Queda como receta para miniaturas de DH en las que la persona presenta con la mano.
 - Copy del video 3 en el copy.md del proyecto: mismo formato que el del video 2 (texto, hashtags, ganchos, versión corta y consejos). Tono de agradecimiento sin venta; el WhatsApp va solo en los consejos.
 - Corrección (2026-12-21): el copy del video 3 debía ser **más breve**. Quedó en 3 párrafos cortos y 5 hashtags. Próxima vez en DH: copy corto de entrada (2 a 4 líneas más los hashtags).
+- **Video 3 completo y aprobado (2026-12-21):** video v5, miniatura y copy breve.
