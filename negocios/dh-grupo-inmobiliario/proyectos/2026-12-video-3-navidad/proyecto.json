@@ -1,7 +1,7 @@
 {
   "nombre": "Video 3 · Navidad (agradecimiento a clientes)",
   "fecha": "2026-12-17",
-  "estado": "Aprobado (v2 con Papá Noel y muñeco de nieve)",
+  "estado": "v2 aprobada; v3 (música más baja) entregada",
   "formato": "9:16 vertical 1080x1920, 30 fps, sin outro, sin logo",
   "duracion_segundos": 33.1,
   "musica": "Jingle Bells (dominio público), arreglo propio generado por código en edicion/musica.py; se baja sola cuando ella habla",
@@ -24,5 +24,9 @@
     "exportado": "exportados/dh-navidad-v2.mp4",
     "cambio": "Pedido del usuario: mantener la v1 y añadir animaciones de apoyo de Papá Noel y muñeco de nieve, fluidas y profesionales, donde refuercen el mensaje.",
     "notas": "Personajes en edicion-v2/personajes.py (SVG propio + GSAP), se agregan desde generar.py. Sin IA."
+  },
+  "version_3": {
+    "exportado": "exportados/dh-navidad-v3.mp4",
+    "cambio": "Igual a la v2 aprobada, con la música más baja para que solo destaque la voz (trabajo/audio/musica_duck_suave.wav)."
   }
 }

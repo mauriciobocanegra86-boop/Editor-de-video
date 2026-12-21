@@ -81,3 +81,11 @@ Solo vale para este negocio.
     - "¡Feliz Navidad!": los dos se despiden.
 - Ojo técnico: un elemento SVG que escala desde 0 con GSAP se descoloca. Los objetos que escalan (como el corazón) van como capa HTML encima del SVG.
 - **Video 3 aprobado en la v2 (2026-12-17).** Para la próxima vez, en DH sirve esta receta: la v1 navideña más personajes de apoyo (Papá Noel y muñeco de nieve) con un gesto ligado a cada frase.
+
+### Video 3 · corrección de audio en la v2 aprobada (2026-12-21)
+- Corrección: la música se escuchaba demasiado; tiene que destacar solo la voz de la presentadora.
+- Cómo se hizo (v3): música base a volume 0.5 y ducking más fuerte. Filtro: `sidechaincompress=threshold=0.03:ratio=5:attack=20:release=500`. Archivo: `trabajo/audio/musica_duck_suave.wav`.
+- Resultado:
+  - Mientras ella habla, la voz queda unos 22 dB por encima de la música (antes 14 dB), y nunca menos de 12 dB (antes 3).
+  - En las pausas la música queda en −31 dB (antes −23).
+- Aprendizaje: en DH, la música de fondo va bien baja. Medir que la voz quede al menos 20 dB por encima de la música (mediana) antes de exportar.

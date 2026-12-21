@@ -130,7 +130,7 @@ for k, (cid, arch, a, b) in enumerate(CLIPS):
     an.append(f'tl.set("#s-{cid}", {{ x: {tr[0][1]}, y: {tr[0][2]}, scale: {tr[0][3]} }}, 0);')
     for (ta, *_), (tb, xb, yb, sb) in zip(tr, tr[1:]):
         an.append(f'tl.to("#s-{cid}", {{ x: {xb}, y: {yb}, scale: {sb}, duration: {round(tb - ta, 3)}, ease: "sine.inOut" }}, {A(cid, ta)});')
-el.append(f'<audio id="musica" class="clip" src="assets/voz/musica_duck.wav" data-start="0" data-duration="{TOTAL}" '
+el.append(f'<audio id="musica" class="clip" src="assets/voz/musica_duck_suave.wav" data-start="0" data-duration="{TOTAL}" '
           f'data-track-index="8" data-volume="1"></audio>')
 
 PUNCH = [("c1", 1.84, 1.07, 0.5), ("c2", 1.12, 1.08, 0.5), ("c2", 4.8, 1.07, 0.5), ("c3", 5.2, 1.06, 0.5),
