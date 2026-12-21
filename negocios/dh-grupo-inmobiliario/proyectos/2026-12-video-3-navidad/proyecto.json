@@ -1,7 +1,7 @@
 {
   "nombre": "Video 3 · Navidad (agradecimiento a clientes)",
   "fecha": "2026-12-17",
-  "estado": "v2 aprobada; v5 (música baja + pack de efectos del usuario) entregada",
+  "estado": "aprobado (v5: exportados/dh-navidad-v5.mp4)",
   "formato": "9:16 vertical 1080x1920, 30 fps, sin outro, sin logo",
   "duracion_segundos": 33.1,
   "musica": "Jingle Bells (dominio público), arreglo propio generado por código en edicion/musica.py; se baja sola cuando ella habla",

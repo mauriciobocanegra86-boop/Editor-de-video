@@ -118,3 +118,4 @@ Solo vale para este negocio.
     - texto-1 / texto-2: textos y palabras clave.
   - Se mantuvieron solo los acentos navideños propios (campanitas de las esferas, cascabeles, brillo, latido del corazón).
 - Próxima vez en DH: si el usuario pide efectos de sonido, usar primero su pack (`marca/sonidos/pack/`).
+- **Video 3 aprobado en la v5 (2026-12-21):** música bien baja, pack de efectos del usuario en todos los movimientos y acentos navideños propios (campanitas, cascabeles, brillo, latido).
