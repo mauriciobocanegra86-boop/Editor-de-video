@@ -2,23 +2,14 @@
 
 ## Texto de la publicación (Instagram / TikTok / Facebook)
 
-Esta Navidad queremos decirte algo muy importante: ¡GRACIAS! 🎄❤️
+Esta Navidad solo queremos decirte: ¡GRACIAS! 🎄❤️
 
-Gracias por confiar en DH y permitirnos acompañarte en una decisión tan importante como invertir en tu futuro. Sabemos lo que significa poner tus sueños y tu inversión en nuestras manos 🏡
+Gracias por confiar en DH y dejarnos acompañarte en tu inversión. Tu confianza es un compromiso que asumimos contigo 🤝
 
-Por eso trabajamos cada día con:
-✨ Compromiso
-✨ Dedicación
-✨ Responsabilidad
-
-Tu confianza no es cualquier cosa: es un compromiso que asumimos contigo 🤝
-
-De todo el equipo de DH Grupo Inmobiliario, te deseamos una feliz Navidad y un próspero año nuevo 🎁✨
-
-👉 Etiqueta a alguien que haya hecho parte de tu camino este año y compártele este mensaje.
+¡Feliz Navidad de parte de todo el equipo de DH Grupo Inmobiliario! 🎁✨
 
 ## Hashtags
-#FelizNavidad #Navidad2026 #Gracias #InmobiliariaColombia #BienesRaices #InversionInmobiliaria #Propietarios #Arriendo #DHGrupoInmobiliario
+#FelizNavidad #Gracias #InmobiliariaColombia #BienesRaices #DHGrupoInmobiliario
 
 ## Ganchos alternativos (primera línea o texto en pantalla)
 1. Hoy no venimos a venderte nada, venimos a decirte gracias 🎄
