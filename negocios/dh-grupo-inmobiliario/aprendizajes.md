@@ -130,3 +130,9 @@ Solo vale para este negocio.
   - La mano queda "presentando" el texto.
   - Se quitaron los copos de nieve que caían sobre la cara.
 - Próxima vez en DH: pedir la foto propia para la miniatura antes de sacar un cuadro del video (pasó en el video 2 y en el 3).
+- Corrección (2026-12-21): el texto tiene que ir **en la mano**, que se vea real y que tenga sentido por qué ella tiene la mano en esa posición.
+  - Cómo se hizo: "¡Gracias!" se volvió un cartel 3D rojo con capa de nieve, que flota justo sobre la palma.
+    - Inclinación leve (rotateX 12, rotateY −7, rotate −3) y grosor con capas de sombra.
+    - Sombra de contacto sobre la palma, luz cálida y destellos.
+  - "Esta Navidad / queremos decirte" va arriba, a la izquierda de la cara, y "Por tu confianza • Feliz Navidad" abajo.
+  - Aprendizaje: si en la foto la persona señala o presenta con la mano, el texto principal va donde apunta o sobre la palma, como un objeto que sostiene.
