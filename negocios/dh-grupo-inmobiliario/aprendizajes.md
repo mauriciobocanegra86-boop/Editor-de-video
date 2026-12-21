@@ -136,3 +136,4 @@ Solo vale para este negocio.
     - Sombra de contacto sobre la palma, luz cálida y destellos.
   - "Esta Navidad / queremos decirte" va arriba, a la izquierda de la cara, y "Por tu confianza • Feliz Navidad" abajo.
   - Aprendizaje: si en la foto la persona señala o presenta con la mano, el texto principal va donde apunta o sobre la palma, como un objeto que sostiene.
+- **Miniatura del video 3 aprobada (2026-12-21):** foto del usuario con "¡Gracias!" como cartel 3D sobre la palma. Queda como receta para miniaturas de DH en las que la persona presenta con la mano.

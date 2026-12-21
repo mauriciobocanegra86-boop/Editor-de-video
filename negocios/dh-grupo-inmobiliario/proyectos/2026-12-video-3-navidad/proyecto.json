@@ -43,6 +43,7 @@
       "exportados/dh-navidad-miniatura.jpg",
       "exportados/dh-navidad-miniatura-perfil-3x4.jpg"
     ],
-    "foto": "material/miniatura-foto.jpg (foto del usuario)"
+    "foto": "material/miniatura-foto.jpg (foto del usuario)",
+    "estado": "aprobada"
   }
 }
